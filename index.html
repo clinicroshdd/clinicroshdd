@@ -761,8 +761,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
     msgText.textContent = lastMsg;
     waSend.href = waLink(lastMsg);
     out.classList.add('show');
-    // One-click fast path: open WhatsApp immediately with the form pre-filled
-    window.open(waLink(lastMsg), '_blank', 'noopener');
+    out.scrollIntoView({behavior:'smooth', block:'nearest'});
   });
   copyMsg.addEventListener('click', function(){ if (lastMsg) copyText(lastMsg, copyMsg); });
   baleSend.addEventListener('click', function(){
