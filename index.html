@@ -225,6 +225,16 @@ form.book input:focus,form.book select:focus,form.book textarea:focus{outline:2p
 .wa-float svg{width:32px;height:32px}
 .wa-float:active{transform:scale(.96)}
 
+/* Instagram */
+.insta-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:36px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.insta-ic{width:76px;height:76px;border-radius:22px;background:var(--primary-soft);display:grid;place-items:center;flex:none;color:var(--primary)}
+.insta-ic svg{width:40px;height:40px}
+.insta-card h2{font-size:clamp(22px,3vw,30px);font-weight:900}
+.insta-card p{color:var(--muted);margin-top:8px;max-width:56ch}
+.insta-name{direction:ltr;display:inline-block;font-weight:900;font-size:clamp(24px,3.4vw,34px);color:var(--primary);text-decoration:none;line-height:1.4;margin-top:10px}
+.insta-name:hover{color:var(--primary-dark);text-decoration:underline}
+@media (max-width:640px){.insta-card{padding:26px 20px}}
+
 /* FAQ */
 .faq{max-width:760px}
 details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:4px 20px}
@@ -531,6 +541,21 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
     </div>
   </section>
 
+  <!-- Instagram -->
+  <section id="instagram" style="padding-top:0">
+    <div class="wrap">
+      <div class="insta-card">
+        <span class="insta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <div style="flex:1;min-width:240px">
+          <h2>ما را در اینستاگرام دنبال کنید</h2>
+          <p>آموزش‌های روزانه‌ی رشد قد کودک، نتیجه‌ی مراجعان و پاسخ پرسش‌هایتان را در پیج اینستاگرام کلینیک رشد ببینید. روی نام پیج بزنید تا مستقیم وارد اینستاگرام شوید:</p>
+          <a class="insta-name" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">Porkar.kids</a>
+        </div>
+        <a class="btn btn-primary" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">دنبال کردن پیج</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -543,7 +568,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
         </a>
         <p>افزایش قد کودک در ۴ قدم: خواب، تغذیه اختصاصی، ورزش خانگی و مکمل — بدون داروهای شیمیایی، هورمونی و کورتون. بیش از ۸ سال سابقه و بیش از ۸۰۰۰ پرونده موفق. قد، صبر نمی‌کنه.</p>
         <div class="foot-links">
-          <a href="https://www.instagram.com/porkar.kids" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span style="direction:ltr">porkar.kids</span></a>
+          <a href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span style="direction:ltr">Porkar.kids</span></a>
           <a href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>پشتیبانی بله</a>
           <a href="https://survey.porsline.ir/s/6PgOJgly" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>فرم مشاوره</a>
         </div>
