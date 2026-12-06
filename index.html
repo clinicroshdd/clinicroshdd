@@ -548,6 +548,12 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
         <input id="fPhone" type="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="09xxxxxxxxx" autocomplete="tel" required />
         <label for="fChild">سن و قد فعلی کودک</label>
         <input id="fChild" type="text" placeholder="مثلاً: ۸ سال، ۱۲۰ سانتی‌متر" />
+        <label for="fGender">جنسیت کودک *</label>
+        <select id="fGender" required>
+          <option value="" disabled selected>انتخاب کنید</option>
+          <option>پسر</option>
+          <option>دختر</option>
+        </select>
         <label for="fService">درخواست شما</label>
         <select id="fService">
           <option>شروع دوره افزایش قد (روش سلنیوم پلاس)</option>
@@ -748,12 +754,14 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
     var name = document.getElementById('fName').value.trim();
     var phone = document.getElementById('fPhone').value.trim();
     var child = document.getElementById('fChild').value.trim();
+    var gender = document.getElementById('fGender').value;
     var svc = document.getElementById('fService').value;
     var note = document.getElementById('fNote').value.trim();
     var lines = ['سلام، برای کلینیک رشد (افزایش قد کودک) درخواست نوبت دارم.'];
     if (name) lines.push('نام والد: ' + name);
     if (phone) lines.push('شماره موبایل: ' + phone);
     if (child) lines.push('سن و قد کودک: ' + child);
+    if (gender) lines.push('جنسیت کودک: ' + gender);
     lines.push('درخواست: ' + svc);
     if (note) lines.push('توضیح: ' + note);
     lines.push('لطفاً برای شروع مشاوره با من هماهنگ کنید. ممنون');
