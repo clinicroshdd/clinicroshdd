@@ -316,11 +316,48 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   .hero-card{right:10px;left:10px;bottom:10px}
   .msg-actions{flex-direction:column}
 }
+
+/* ===== Animations: hero entrance, reveal on scroll, gentle motion ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeScale{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes slideUpBar{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(14,107,94,.35)}70%{box-shadow:0 0 0 12px rgba(14,107,94,0)}100%{box-shadow:0 0 0 0 rgba(14,107,94,0)}}
+@keyframes pulseGlowBar{0%{box-shadow:0 6px 18px rgba(0,0,0,.22),0 0 0 0 rgba(14,107,94,.4)}70%{box-shadow:0 6px 18px rgba(0,0,0,.22),0 0 0 12px rgba(14,107,94,0)}100%{box-shadow:0 6px 18px rgba(0,0,0,.22),0 0 0 0 rgba(14,107,94,0)}}
+/* Hero entrance (plays on load) */
+.hero .hero-tag{animation:fadeUp .7s ease both}
+.hero h1{animation:fadeUp .7s .1s ease both}
+.hero-sub{animation:fadeUp .7s .2s ease both}
+.hero-cta{animation:fadeUp .7s .3s ease both}
+.hero-points{animation:fadeUp .7s .4s ease both}
+.hero-img{animation:fadeScale .8s .15s ease both}
+.hero-card{animation:floatY 4.5s 1s ease-in-out infinite}
+.hero-cta .btn-primary{animation:pulseGlow 2.6s 1.2s ease-out infinite}
+/* Reveal on scroll (JS adds .in; hidden state only when JS is on) */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:translateY(0);transition:opacity .7s ease,transform .25s ease;transition-delay:0s}
+.steps .reveal:nth-child(2){transition-delay:.08s}
+.steps .reveal:nth-child(3){transition-delay:.16s}
+.steps .reveal:nth-child(4){transition-delay:.24s}
+.stats .reveal:nth-child(2){transition-delay:.08s}
+.stats .reveal:nth-child(3){transition-delay:.16s}
+.stats .reveal:nth-child(4){transition-delay:.24s}
+/* Hover lift on cards */
+.step,.stat,.info-row{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.step:hover,.stat:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(28,42,36,.14)}
+/* Sticky bar + WhatsApp float motion */
+.sticky-bar{animation:slideUpBar .6s .3s ease both}
+.sticky-bar .bar-consult{animation:pulseGlowBar 2.6s 1.6s ease-out infinite}
+.wa-float{animation:bob 3.2s 1s ease-in-out infinite}
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
   .btn{transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
 }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -382,28 +419,28 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   <!-- Stats -->
   <div class="wrap" style="padding-bottom:8px">
     <div class="stats">
-      <div class="stat"><b>+۸</b><span>سال سابقه تخصصی</span></div>
-      <div class="stat"><b>+۸۰۰۰</b><span>پرونده موفق</span></div>
-      <div class="stat"><b>۴ قدم</b><span>روش سلنیوم پلاس</span></div>
-      <div class="stat"><b>بدون دارو</b><span>بدون هورمون و کورتون</span></div>
+      <div class="stat reveal"><b>+۸</b><span>سال سابقه تخصصی</span></div>
+      <div class="stat reveal"><b>+۸۰۰۰</b><span>پرونده موفق</span></div>
+      <div class="stat reveal"><b>۴ قدم</b><span>روش سلنیوم پلاس</span></div>
+      <div class="stat reveal"><b>بدون دارو</b><span>بدون هورمون و کورتون</span></div>
     </div>
   </div>
 
   <!-- Method: Selenium Plus 4 steps -->
   <section id="method">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="kicker">روش سلنیوم پلاس</p>
         <h2>افزایش قد کودک در ۴ قدم</h2>
         <p>کلینیک رشد فقط افزایش قد کودک انجام می‌دهد و روش کارش همین ۴ قدم است؛ به همین ترتیب، از خواب شروع می‌شود و مکمل قدم آخر است.</p>
       </div>
       <div class="steps">
-        <div class="step"><div class="num">۱</div><h3>خواب</h3><p>خواب سر ساعت ۹ تا ۱۰ شب، به مدت ۹ تا ۱۰ ساعت. بیشتر ترشح هورمون رشد در خواب عمیق شبانه اتفاق می‌افتد، پس قدم اول، درست‌کردن خواب کودک است.</p></div>
-        <div class="step"><div class="num">۲</div><h3>برنامه تغذیه اختصاصی</h3><p>برای هر کودک، بر اساس شرایط و اشتهای خودش، یک برنامه غذایی اختصاصی تنظیم می‌شود تا مواد لازم برای رشد قد به بدنش برسد.</p></div>
-        <div class="step"><div class="num">۳</div><h3>ورزش تخصصی خانگی</h3><p>حرکت‌ها و ورزش‌های تخصصی ساده و قابل انجام در خانه، بدون نیاز به باشگاه؛ طوری طراحی شده که کودک با علاقه انجامش دهد.</p></div>
-        <div class="step"><div class="num">۴</div><h3>مکمل غذایی و تقویتی</h3><p>در قدم آخر، مکمل‌های غذایی و تقویتی به برنامه اضافه می‌شود تا سه قدم قبلی کامل شود و نتیجه بهتر دیده شود.</p></div>
+        <div class="step reveal"><div class="num">۱</div><h3>خواب</h3><p>خواب سر ساعت ۹ تا ۱۰ شب، به مدت ۹ تا ۱۰ ساعت. بیشتر ترشح هورمون رشد در خواب عمیق شبانه اتفاق می‌افتد، پس قدم اول، درست‌کردن خواب کودک است.</p></div>
+        <div class="step reveal"><div class="num">۲</div><h3>برنامه تغذیه اختصاصی</h3><p>برای هر کودک، بر اساس شرایط و اشتهای خودش، یک برنامه غذایی اختصاصی تنظیم می‌شود تا مواد لازم برای رشد قد به بدنش برسد.</p></div>
+        <div class="step reveal"><div class="num">۳</div><h3>ورزش تخصصی خانگی</h3><p>حرکت‌ها و ورزش‌های تخصصی ساده و قابل انجام در خانه، بدون نیاز به باشگاه؛ طوری طراحی شده که کودک با علاقه انجامش دهد.</p></div>
+        <div class="step reveal"><div class="num">۴</div><h3>مکمل غذایی و تقویتی</h3><p>در قدم آخر، مکمل‌های غذایی و تقویتی به برنامه اضافه می‌شود تا سه قدم قبلی کامل شود و نتیجه بهتر دیده شود.</p></div>
       </div>
-      <div class="nodrug">
+      <div class="nodrug reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg>
         <p><b>بدون دارو:</b> در تمام این مسیر هیچ داروی شیمیایی، هورمونی یا کورتونی استفاده نمی‌شود.</p>
       </div>
@@ -413,8 +450,8 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   <!-- About -->
   <section id="about" class="alt">
     <div class="wrap about-grid">
-      <div>
-        <div class="sec-head" style="margin-bottom:0">
+      <div class="reveal">
+        <div class="sec-head reveal" style="margin-bottom:0">
           <p class="kicker">درباره کلینیک رشد</p>
           <h2>یک تمرکز، یک تخصص: رشد قد کودک</h2>
           <p>ما کارهای مختلف انجام نمی‌دهیم؛ بیش از ۸ سال است که فقط روی افزایش قد کودکان کار می‌کنیم و با روش سلنیوم پلاس، برای هر کودک برنامه‌ای اختصاصی می‌چینیم. همه‌چیز هم آنلاین است، از هر شهری که باشید.</p>
@@ -425,18 +462,18 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
           <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><span><b>پشتیبانی در کنار شما</b><span>در طول دوره از طریق بله و اینستاگرام پاسخ‌گوی پرسش‌هایتان هستیم و پیشرفت قد کودک پیگیری می‌شود.</span></span></li>
         </ul>
       </div>
-      <img src="assets/hero.jpg" alt="تصویر همراهی کارشناس کلینیک رشد با کودک در فضای آرام و کودک‌پسند کلینیک" loading="lazy" decoding="async" />
+      <img class="reveal" src="assets/hero.jpg" alt="تصویر همراهی کارشناس کلینیک رشد با کودک در فضای آرام و کودک‌پسند کلینیک" loading="lazy" decoding="async" />
     </div>
   </section>
 
   <!-- Result / testimonial -->
   <section id="result">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="kicker">رضایت مراجعان</p>
         <h2>نتیجه‌ای که با چشم دیده می‌شود</h2>
       </div>
-      <div class="result-card">
+      <div class="result-card reveal">
         <h3 style="font-size:19px;font-weight:800">ارغوان — یک ماه با روش سلنیوم پلاس</h3>
         <div class="result-nums">
           <div class="from"><b>۱۱۹٫۵</b><span>سانتی‌متر — شروع دوره</span></div>
@@ -452,18 +489,18 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   <!-- Consultation -->
   <section id="consult" class="alt">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="kicker">مشاوره تخصصی</p>
         <h2>در مشاوره دقیقاً چه چیزی مشخص می‌شود؟</h2>
         <p>کافی است فرم مشاوره را پر کنید. بعد از آن وضعیت بچه‌تان قدم‌به‌قدم بررسی می‌شود تا معلوم شود کجای مسیر رشد ایستاده و چه برنامه‌ای برای او لازم است.</p>
       </div>
       <div class="steps">
-        <div class="step"><div class="num">۱</div><h3>مقایسه با جدول مرجع جهانی</h3><p>سن و وضعیت قد و وزن بچه‌تان با جدول مرجع جهانی مقایسه می‌شود تا فاصله‌اش از مسیر طبیعی رشد و جای دقیقش در نمودار رشد مشخص شود.</p></div>
-        <div class="step"><div class="num">۲</div><h3>سنجش نشانه‌های بدنی</h3><p>نشانه‌هایی مثل طبع بدنی گرم بررسی می‌شود؛ چون همین نشانه‌هاست که باعث می‌شود برنامه‌ی هر بچه با بچه‌ی دیگر فرق داشته باشد.</p></div>
-        <div class="step"><div class="num">۳</div><h3>گلدن‌تایم رشد قد</h3><p>به‌تان می‌گوییم فرصت طلایی — گلدن‌تایم — رشد قد بچه‌تان چقدر است و چقدر از آن باقی مانده؛ همان فرصتی که نباید از دست برود، چون قد، صبر نمی‌کنه.</p></div>
-        <div class="step"><div class="num">۴</div><h3>انتخاب از چهار پارامتر درمان</h3><p>مشخص می‌شود از چهار پارامتر درمان — مکمل ارگانیک سلنیوم پلاس، خواب، رژیم اختصاصی و حرکات اصلاحی — چه چیزی و با چه ترکیبی برای بچه‌ی شما لازم است.</p></div>
+        <div class="step reveal"><div class="num">۱</div><h3>مقایسه با جدول مرجع جهانی</h3><p>سن و وضعیت قد و وزن بچه‌تان با جدول مرجع جهانی مقایسه می‌شود تا فاصله‌اش از مسیر طبیعی رشد و جای دقیقش در نمودار رشد مشخص شود.</p></div>
+        <div class="step reveal"><div class="num">۲</div><h3>سنجش نشانه‌های بدنی</h3><p>نشانه‌هایی مثل طبع بدنی گرم بررسی می‌شود؛ چون همین نشانه‌هاست که باعث می‌شود برنامه‌ی هر بچه با بچه‌ی دیگر فرق داشته باشد.</p></div>
+        <div class="step reveal"><div class="num">۳</div><h3>گلدن‌تایم رشد قد</h3><p>به‌تان می‌گوییم فرصت طلایی — گلدن‌تایم — رشد قد بچه‌تان چقدر است و چقدر از آن باقی مانده؛ همان فرصتی که نباید از دست برود، چون قد، صبر نمی‌کنه.</p></div>
+        <div class="step reveal"><div class="num">۴</div><h3>انتخاب از چهار پارامتر درمان</h3><p>مشخص می‌شود از چهار پارامتر درمان — مکمل ارگانیک سلنیوم پلاس، خواب، رژیم اختصاصی و حرکات اصلاحی — چه چیزی و با چه ترکیبی برای بچه‌ی شما لازم است.</p></div>
       </div>
-      <div class="nodrug">
+      <div class="nodrug reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         <p><b>سنین تحت پوشش: ۲ تا ۱۸ سال.</b> و در تمام طول روند، خانواده هر روز در ارتباط مستقیم با تیم کلینیک است؛ سؤالی بی‌جواب نمی‌ماند و پیشرفت بچه‌تان قدم‌به‌قدم پیگیری می‌شود.</p>
       </div>
@@ -476,12 +513,12 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   <!-- Average height -->
   <section id="avg-height">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="kicker">میانگین قد کودکان</p>
         <h2>قد بچه‌تان در چه حدی است؟</h2>
         <p>این جدول میانگین قد کودکان را در هر سن نشان می‌دهد؛ بر اساس استاندارد رشد کودک سازمان جهانی بهداشت (۰ تا ۵ سال) و مرجع رشد این سازمان (۵ تا ۱۹ سال). اعداد جدول، میانه (صدک ۵۰) هستند؛ یعنی نیمی از کودکان هم‌سن بلندتر و نیمی کوتاه‌تر از این عددند.</p>
       </div>
-      <div class="avg-table-wrap">
+      <div class="avg-table-wrap reveal">
         <table class="avg">
           <thead>
             <tr><th>سن کودک</th><th>میانگین قد پسر (سانتی‌متر)</th><th>میانگین قد دختر (سانتی‌متر)</th></tr>
@@ -517,8 +554,8 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   <!-- Appointment -->
   <section id="book">
     <div class="wrap appt">
-      <div class="appt-info">
-        <div class="sec-head" style="margin-bottom:0">
+      <div class="appt-info reveal">
+        <div class="sec-head reveal" style="margin-bottom:0">
           <p class="kicker">نوبت‌دهی و مشاوره</p>
           <h2>درخواست نوبت — روش ارسال را خودتان انتخاب کنید</h2>
           <p>فرم روبه‌رو را پر کنید؛ متن درخواست‌تان آماده می‌شود و خودتان انتخاب می‌کنید آن را با واتساپ بفرستید، با بله، یا مستقیم در فرم مشاوره ثبت کنید؛ بدون نیاز به نصب هیچ برنامه‌ای. قد، صبر نمی‌کنه — همین امروز شروع کنید.</p>
@@ -546,7 +583,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
           </a>
         </div>
       </div>
-      <form class="book" id="bookForm">
+      <form class="book reveal" id="bookForm">
         <label for="fName">نام و نام خانوادگی والد *</label>
         <input id="fName" type="text" placeholder="مثلاً: سارا محمدی" autocomplete="name" required />
         <label for="fPhone">شماره موبایل والد *</label>
@@ -587,11 +624,11 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="kicker">پرسش‌های پرتکرار</p>
         <h2>قبل از شروع بدانید</h2>
       </div>
-      <div class="faq">
+      <div class="faq reveal">
         <details>
           <summary>روش سلنیوم پلاس چطور به افزایش قد کودک کمک می‌کند؟</summary>
           <p>روش سلنیوم پلاس ۴ قدم دارد: ۱) خواب منظم از ساعت ۹ تا ۱۰ شب به مدت ۹ تا ۱۰ ساعت، ۲) برنامه تغذیه اختصاصی برای هر کودک، ۳) ورزش تخصصی خانگی، ۴) در قدم آخر مکمل غذایی و تقویتی. این چهار قدم کنار هم شرایط رشد قد کودک را فراهم می‌کنند.</p>
@@ -639,7 +676,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
   <!-- Instagram -->
   <section id="instagram" style="padding-top:0">
     <div class="wrap">
-      <div class="insta-card">
+      <div class="insta-card reveal">
         <span class="insta-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
         <div style="flex:1;min-width:240px">
           <h2>ما را در اینستاگرام دنبال کنید</h2>
@@ -648,7 +685,7 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
         </div>
         <a class="btn btn-primary" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">دنبال کردن پیج</a>
       </div>
-      <div class="highlights">
+      <div class="highlights reveal">
         <h3>هایلایت‌های پیج</h3>
         <p>مهم‌ترین چیزها را در هایلایت‌های پیج گذاشته‌ایم؛ روی هر کدام بزنید تا مستقیم در اینستاگرام باز شود:</p>
         <div class="hl-row">
@@ -783,6 +820,19 @@ footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:36px 0
     copyText(lastMsg, baleSend);
     window.open(BALE_BOT, '_blank', 'noopener');
   });
+
+  // Reveal on scroll
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: .12, rootMargin: '0px 0px -8% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
 })();
 </script>
 </body>
