@@ -609,6 +609,22 @@ table.avg.wide th,table.avg.wide td{padding:9px 6px;font-size:.9rem}
 .heat-ctas .btn svg{width:22px;height:22px;flex:none}
 @media(max-width:520px){.heat-card{border-radius:30px}.heat-point{padding:14px 16px;font-size:1rem}
   .heat-ctas .btn{flex:1;text-align:center}}
+
+/* ---------- why online ---------- */
+.why-online{background:linear-gradient(160deg,#f2f8f7,var(--teal-soft));
+  border:2px solid #bcdcd8;border-radius:22px;padding:24px;margin-bottom:20px}
+.why-online h4{font-family:"Lalezar",sans-serif;font-weight:400;font-size:1.65rem;
+  color:var(--teal-d);line-height:1.5;margin:0 0 4px}
+.why-online .wo-sub{color:var(--ink2);margin-bottom:16px}
+.why-online .wo-sub b{color:var(--ink)}
+.wo-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.wo-list li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #d7e9e6;
+  border-radius:16px;padding:13px 16px;color:var(--ink2);font-size:.96rem;line-height:1.8}
+.wo-list li b{color:var(--ink)}
+.wo-check{width:26px;height:26px;flex:none;border-radius:50%;background:var(--teal);
+  display:flex;align-items:center;justify-content:center;margin-top:3px}
+.wo-check svg{width:15px;height:15px;stroke:#fff}
+@media(max-width:640px){.why-online{padding:20px 16px}.wo-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1347,6 +1363,18 @@ table.avg.wide th,table.avg.wide td{padding:9px 6px;font-size:.9rem}
             <b>پشتیبانی و پیگیری، کاملاً آنلاین</b>
             <p>از هر شهری که باشید، مشاوره، ثبت‌نام، پشتیبانی و پیگیری <b>آنلاین</b> انجام می‌شود و <b>مکمل‌ها به سراسر ایران ارسال می‌شوند</b>؛ نیازی به مراجعه حضوری نیست.</p>
           </div>
+        </div>
+        <div class="why-online">
+          <h4>چرا آنلاین؟</h4>
+          <p class="wo-sub">همه کارها <b>آنلاین</b> انجام می‌شود؛ یعنی بدون دردسر رفت‌وآمد، از خانه خودتان:</p>
+          <ul class="wo-list">
+            <li><span class="wo-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>بدون رفت‌وآمد، ترافیک و صف انتظار؛</b> دیگر لازم نیست برای هر جلسه راه بیفتید و ساعت‌ها منتظر بمانید.</span></li>
+            <li><span class="wo-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>از هر شهری که باشید؛</b> حتی شهرهای کوچک و روستاها که متخصص رشد در آن‌ها نیست.</span></li>
+            <li><span class="wo-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>مشاوره، ثبت‌نام، پشتیبانی و پیگیری</b> همه از خانه و با گوشی انجام می‌شود.</span></li>
+            <li><span class="wo-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>مکمل‌ها به سراسر ایران ارسال می‌شوند</b> و به دستتان می‌رسد؛ نیازی به مراجعه حضوری نیست.</span></li>
+            <li><span class="wo-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>پیگیری ماهانه قد و وزن از خانه</b> انجام می‌شود تا رشد فرزندتان قدم‌به‌قدم دیده شود.</span></li>
+            <li><span class="wo-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>وقت مادر تلف نمی‌شود</b> و کنار فرزندش می‌ماند؛ همه‌چیز در آرامش خانه پیش می‌رود.</span></li>
+          </ul>
         </div>
         <div class="tongue-note support-tongue">
           <span class="tn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span>
