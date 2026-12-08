@@ -193,7 +193,7 @@ footer .f-slogan{font-family:"Marhey","Lalezar",sans-serif;font-weight:700;font-
 .seg button:focus-visible{outline:3px solid var(--clay-soft)}
 .date-row{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-select,input[type=text],input[type=number]{width:100%;min-height:54px;padding:12px 14px;
+select,input[type=text],input[type=number],input[type=tel]{width:100%;min-height:54px;padding:12px 14px;
   border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-weight:700}
 select:focus,input:focus{outline:none;border-color:var(--teal)}
 .age-line{display:none;margin-top:10px;background:var(--peach2);color:var(--clay-d);
@@ -639,6 +639,170 @@ table.avg.wide th,table.avg.wide td{padding:9px 6px;font-size:.9rem}
   display:flex;align-items:center;justify-content:center;margin-top:3px}
 .wo-check svg{width:15px;height:15px;stroke:#fff}
 @media(max-width:640px){.why-online{padding:20px 16px}.wo-list{grid-template-columns:1fr}}
+</style>
+<style>
+/* ===== Glass theme (glassmorphism) — style only, content unchanged ===== */
+:root{
+  --bg:#fdf1e3; --bg2:transparent;
+  --card:rgba(255,255,255,.52);
+  --peach:rgba(249,227,208,.65); --peach2:rgba(255,238,222,.58);
+  --clay-soft:rgba(246,221,203,.75);
+  --teal-soft:rgba(205,234,230,.58);
+  --line:rgba(255,255,255,.65);
+  --shadow:0 22px 48px -22px rgba(150,84,47,.38);
+}
+/* colorful fixed backdrop for the glass to blur */
+body{background:#fdf1e3}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 88% -6%, rgba(47,127,122,.42), transparent 62%),
+    radial-gradient(820px 580px at 6% 10%, rgba(249,169,116,.62), transparent 62%),
+    radial-gradient(720px 720px at 96% 42%, rgba(201,111,74,.36), transparent 64%),
+    radial-gradient(780px 640px at 0% 74%, rgba(47,127,122,.34), transparent 62%),
+    radial-gradient(680px 560px at 68% 104%, rgba(244,152,132,.48), transparent 62%),
+    radial-gradient(560px 460px at 30% 55%, rgba(255,214,170,.55), transparent 65%),
+    linear-gradient(180deg,#fdf3e7 0%,#fbe9d8 42%,#e7f1ee 100%)}
+
+/* frosted glass surfaces */
+.topbar,.sticky-bar{background:rgba(255,248,241,.52);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  border-color:rgba(255,255,255,.6)}
+.mobile-nav{background:rgba(255,248,241,.72);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.stats-card,.step,.why-card,.panel,.res-card,.chan,.social,.contact-card,
+.course-how,.course-support,.course-price,.cpoint,.pre-qa,.puberty-card,
+.heat-card,.heat-point,.peer-card,.online-note,.ig-hero,.time-banner,
+.course-time,.short-answer,.final-calc,.related a,details,table.cmp,table.avg,
+.nodrug,.article-cta,.why-online,.wo-list li,.tongue-note{
+  background:linear-gradient(150deg,rgba(255,255,255,.64),rgba(255,255,255,.36));
+  -webkit-backdrop-filter:blur(16px) saturate(1.55);backdrop-filter:blur(16px) saturate(1.55);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 20px 44px -22px rgba(150,84,47,.38),inset 0 1px 0 rgba(255,255,255,.85)}
+.step,.why-card,.res-card,.chan,.social,.cpoint,.heat-point,.wo-list li{
+  box-shadow:0 16px 36px -20px rgba(150,84,47,.34),inset 0 1px 0 rgba(255,255,255,.85)}
+.step:hover,.chan:hover,.social:hover{
+  box-shadow:0 24px 46px -20px rgba(150,84,47,.42),inset 0 1px 0 rgba(255,255,255,.9)}
+.res-card.hero-res{background:linear-gradient(165deg,rgba(255,255,255,.7),rgba(251,227,208,.42))}
+.heat-card{background:linear-gradient(165deg,rgba(255,255,255,.62),rgba(251,227,208,.4))}
+.course{background:linear-gradient(160deg,rgba(205,234,230,.5),rgba(242,248,247,.3));
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 26px 56px -26px rgba(34,98,93,.45),inset 0 1px 0 rgba(255,255,255,.85)}
+.why-online{background:linear-gradient(160deg,rgba(242,248,247,.55),rgba(205,234,230,.42))}
+.tongue-note{background:linear-gradient(150deg,rgba(220,238,234,.6),rgba(255,255,255,.36))}
+.nodrug{background:linear-gradient(150deg,rgba(205,234,230,.62),rgba(255,255,255,.34))}
+.article-cta{background:linear-gradient(150deg,rgba(205,234,230,.6),rgba(255,255,255,.36))}
+.pre-qa details{background:linear-gradient(150deg,rgba(255,238,222,.62),rgba(255,255,255,.38));
+  border-color:rgba(255,255,255,.7)}
+.course-support .online-note{background:linear-gradient(150deg,rgba(255,238,222,.6),rgba(255,255,255,.36))}
+
+/* dark / saturated glass panels */
+.cost{background:linear-gradient(160deg,rgba(143,69,38,.88),rgba(176,90,52,.8));
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,220,195,.45);
+  box-shadow:0 28px 60px -26px rgba(143,69,38,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.cost-card{background:rgba(255,248,241,.16);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.cost-time{background:rgba(255,248,241,.16);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.course-result,.cmp-banner{background:linear-gradient(150deg,rgba(47,127,122,.9),rgba(34,98,93,.88));
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 22px 48px -22px rgba(34,98,93,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.heat-result{background:linear-gradient(150deg,rgba(201,111,74,.92),rgba(168,85,47,.9));
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 40px -18px rgba(168,85,47,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+footer{background:rgba(67,48,42,.88);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  border-top:1px solid rgba(255,255,255,.25)}
+
+/* hero */
+.hero{background:transparent}
+.hero::before{background:radial-gradient(circle at 50% 50%,rgba(249,169,116,.8),rgba(201,111,74,.35) 55%,transparent 72%);opacity:.8}
+.hero::after{background:radial-gradient(circle at 50% 50%,rgba(140,205,198,.8),rgba(47,127,122,.32) 55%,transparent 72%);opacity:.8}
+.arch{background:linear-gradient(180deg,rgba(249,227,208,.55),rgba(247,211,180,.35));
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 24px 50px -22px rgba(150,84,47,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+.slogan,.ig-top,.trust-chips span,.btn-ghost,.burger{
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.45));
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 14px 30px -16px rgba(150,84,47,.4),inset 0 1px 0 rgba(255,255,255,.9)}
+.trust-chips span.teal{border-color:rgba(255,255,255,.8)}
+.btn-ghost{border-color:rgba(255,255,255,.85)}
+.btn-ghost:hover{border-color:var(--teal)}
+.ig-top:hover,.ig-hero:hover{border-color:rgba(255,255,255,.95)}
+
+/* buttons: glossy saturated glass */
+.btn-clay{background:linear-gradient(150deg,rgba(216,130,92,.95),rgba(201,111,74,.92));
+  box-shadow:0 16px 32px -12px rgba(201,111,74,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-clay:hover{background:linear-gradient(150deg,rgba(201,111,74,.97),rgba(168,85,47,.95))}
+.btn-teal{background:linear-gradient(150deg,rgba(62,151,144,.95),rgba(47,127,122,.92));
+  box-shadow:0 16px 32px -12px rgba(47,127,122,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-teal:hover{background:linear-gradient(150deg,rgba(47,127,122,.97),rgba(34,98,93,.95))}
+.msg-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 30px -14px rgba(67,48,42,.55)}
+.msg-btn.wa{background:linear-gradient(150deg,rgba(38,190,102,.95),rgba(29,168,81,.92))}
+.msg-btn.bale{background:linear-gradient(150deg,rgba(20,168,156,.95),rgba(14,143,134,.92))}
+.msg-btn.rub{background:linear-gradient(135deg,rgba(139,63,191,.94),rgba(194,58,143,.92))}
+.supp-badge,.how-step .hn,.heat-point .hn,.wo-check{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 20px -10px rgba(150,84,47,.55)}
+
+/* form controls */
+.seg button,select,input[type=text],input[type=number],input[type=tel],.send-btn{
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px -14px rgba(150,84,47,.4)}
+.seg button.selected{background:rgba(205,234,230,.75);border-color:var(--teal)}
+select:focus,input:focus{border-color:var(--teal);background:rgba(255,255,255,.85)}
+.send-btn:hover{background:rgba(205,234,230,.7);border-color:var(--teal)}
+.progress i{background:rgba(255,255,255,.55)}
+.progress i.on{background:var(--teal)}
+
+/* inner chips, tiles, results */
+.r-num,.summary-box,.age-line,.flavors span,.nutri div,.peer-points div,
+.support-phone,.src-note,.step .tag,.course-facts span,.supp-slogan,
+summary .pm,.res-card .gain,.fixed-rx,.warn-box,.result.warn,.result.ok,
+.final-calc .fc-result,.tongue-note .flavors span,.online-note .on-ic,
+.support-ic,.tongue-note .tn-ic,.course-support .online-note .on-ic,
+.step .ic,details summary .sum-badge{
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.r-num{background:rgba(255,255,255,.66)}
+.summary-box,.age-line,.flavors span,.nutri div,.peer-points div,.support-phone,
+.src-note,.step .tag,.supp-slogan,summary .pm,.fixed-rx{
+  background:rgba(255,238,222,.6)}
+.flavors.teal span,.peer-points div.teal,.course-facts span,.supp-slogan.teal,
+.res-card .gain,.final-calc .fc-result,details summary .sum-badge{
+  background:rgba(205,234,230,.62)}
+.result.ok{background:rgba(205,234,230,.55)}
+.result.warn,.warn-box{background:rgba(251,227,211,.6)}
+.online-note .on-ic,.tongue-note .tn-ic{background:rgba(205,234,230,.65)}
+.support-ic,.course-support .online-note .on-ic{background:rgba(255,238,222,.65)}
+.step:nth-child(odd) .ic{background:rgba(255,238,222,.62)}
+.step:nth-child(even) .ic{background:rgba(205,234,230,.62)}
+.tongue-note .flavors span{background:rgba(255,255,255,.6)}
+details[open] summary .pm{background:rgba(205,234,230,.7)}
+
+/* tables */
+table.cmp thead th,table.avg thead th{background:rgba(255,238,222,.62)}
+table.cmp thead th.us{background:rgba(47,127,122,.88)}
+table.cmp td.us{background:rgba(220,238,234,.45)}
+table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,255,255,.55)}
+@media(max-width:720px){table.cmp tbody th{background:rgba(255,238,222,.62)}}
+
+/* posters & photos in glass frames */
+.supp-grid .poster{border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 20px 44px -22px rgba(150,84,47,.45)}
+.supp-grid .poster small{background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toast span{background:rgba(34,98,93,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.35)}
 </style>
 </head>
 <body>
@@ -1423,9 +1587,19 @@ table.avg.wide th,table.avg.wide td{padding:9px 6px;font-size:.9rem}
 
       <div class="step-pane on" data-step="1">
         <div class="step-title">قدم اول: مشخصات فرزندتان</div>
+        <div class="two">
+          <div class="field">
+            <label for="fName">نام <span style="color:var(--ink2);font-weight:700">(اختیاری)</span></label>
+            <input type="text" id="fName" placeholder="مثلاً ارغوان" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fFamily">نام خانوادگی</label>
+            <input type="text" id="fFamily" placeholder="مثلاً محمدی" autocomplete="off" required>
+          </div>
+        </div>
         <div class="field">
-          <label for="fName">نام کودک <span style="color:var(--ink2);font-weight:700">(اختیاری)</span></label>
-          <input type="text" id="fName" placeholder="مثلاً ارغوان" autocomplete="off">
+          <label for="fPhone">شماره تماس</label>
+          <input type="tel" id="fPhone" inputmode="tel" dir="ltr" placeholder="09123456789" autocomplete="tel" required>
         </div>
         <div class="field">
           <label>جنسیت</label>
@@ -2896,9 +3070,17 @@ function showStep(n){
 document.querySelectorAll("[data-back]").forEach(function(btn){
   btn.addEventListener("click",function(){showStep(+btn.getAttribute("data-back"))});
 });
+function normalizePhone(v){
+  return String(v||"")
+    .replace(/[۰-۹]/g,function(d){return FA.indexOf(d)})
+    .replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})
+    .replace(/[\s-]/g,"");
+}
 function formData(){
   return{
     name:$("fName").value.trim(),
+    family:$("fFamily").value.trim(),
+    phone:normalizePhone($("fPhone").value),
     gender:genderOf("fGenderSeg"),
     birth:readBirth($("fDay"),$("fMonth"),$("fYear")),
     height:numVal("fHeight"),weight:numVal("fWeight")
@@ -2907,20 +3089,25 @@ function formData(){
 $("toStep2").addEventListener("click",function(){
   var err=$("err1");err.classList.remove("show");
   var d=formData();
+  if(!d.family){err.textContent="نام خانوادگی را وارد کنید.";err.classList.add("show");$("fFamily").focus();return}
+  if(!/^09\d{9}$/.test(d.phone)){err.textContent="شماره تماس معتبر وارد کنید؛ موبایل ۱۱ رقمی با ۰۹ (مثلاً ۰۹۱۲۳۴۵۶۷۸۹).";err.classList.add("show");$("fPhone").focus();return}
   if(!d.gender){err.textContent="جنسیت فرزندتان را انتخاب کنید.";err.classList.add("show");return}
   if(!d.birth){err.textContent="تاریخ تولد را کامل وارد کنید.";err.classList.add("show");return}
   if(d.birth.invalid){err.textContent="تاریخ تولد معتبر نیست؛ روز و ماه را بررسی کنید.";err.classList.add("show");return}
   if(!d.height||d.height<60||d.height>210){err.textContent="قد را به سانتی‌متر وارد کنید (مثلاً ۱۲۵).";err.classList.add("show");return}
   if(!d.weight||d.weight<8||d.weight>120){err.textContent="وزن را به کیلوگرم وارد کنید (مثلاً ۲۴).";err.classList.add("show");return}
-  $("fSummary").innerHTML="درخواست مشاوره برای <b>"+(d.name?d.name:"فرزندتان")+"</b> — "
+  $("fSummary").innerHTML="درخواست مشاوره برای <b>"+(d.name?d.name+" "+d.family:"فرزندتان ("+d.family+")")+"</b> — "
     +(d.gender==="boy"?"پسر":"دختر")+"، "+ageText(d.birth)
-    +"، قد "+faNum(d.height)+" سانتی‌متر، وزن "+faNum(d.weight)+" کیلوگرم";
+    +"، قد "+faNum(d.height)+" سانتی‌متر، وزن "+faNum(d.weight)+" کیلوگرم"
+    +"، شماره تماس "+fa(d.phone);
   showStep(2);
 });
 function requestText(){
   var d=formData();
   var lines=["سلام، درخواست مشاوره کلینیک رشد دارم."];
-  if(d.name)lines.push("نام کودک: "+d.name);
+  if(d.name)lines.push("نام: "+d.name);
+  lines.push("نام خانوادگی: "+d.family);
+  lines.push("شماره تماس: "+d.phone);
   lines.push("جنسیت: "+(d.gender==="boy"?"پسر":"دختر"));
   lines.push("تاریخ تولد: "+fa(d.birth.jy)+"/"+fa(d.birth.jm)+"/"+fa(d.birth.jd)+" (سن دقیق: "+ageText(d.birth)+")");
   lines.push("قد: "+faNum(d.height)+" سانتی‌متر");

@@ -15,7 +15,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>مقاله‌های کلینیک رشد؛ رشد قد، وزنگیری و افزایش اشتهای کودک | کلینیک رشد</title>
-<meta name="description" content="۲۷ مقاله کلینیک رشد بر اساس پرتکرارترین سرچ‌های مادرهای ایرانی: جدول قد و وزن، علت کوتاهی قد، وزنگیری و افزایش اشتهای کودک.">
+<meta name="description" content="۳۱ مقاله کلینیک رشد بر اساس پرتکرارترین سرچ‌های مادرهای ایرانی: جدول قد و وزن، علت کوتاهی قد، طبع گرم، وزنگیری و افزایش اشتهای کودک.">
 <link rel="canonical" href="https://clinicroshdd.github.io/clinicroshdd/maghaleha/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -633,6 +633,170 @@ table.avg.wide th,table.avg.wide td{padding:9px 6px;font-size:.9rem}
 .idx-item:hover{border-color:var(--clay)}
 @media (max-width:760px){.topbar-in{flex-wrap:wrap;row-gap:6px}.nav{flex-wrap:wrap}.nav a{padding:8px 10px}}
 </style>
+<style>
+/* ===== Glass theme (glassmorphism) — style only, content unchanged ===== */
+:root{
+  --bg:#fdf1e3; --bg2:transparent;
+  --card:rgba(255,255,255,.52);
+  --peach:rgba(249,227,208,.65); --peach2:rgba(255,238,222,.58);
+  --clay-soft:rgba(246,221,203,.75);
+  --teal-soft:rgba(205,234,230,.58);
+  --line:rgba(255,255,255,.65);
+  --shadow:0 22px 48px -22px rgba(150,84,47,.38);
+}
+/* colorful fixed backdrop for the glass to blur */
+body{background:#fdf1e3}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(900px 620px at 88% -6%, rgba(47,127,122,.42), transparent 62%),
+    radial-gradient(820px 580px at 6% 10%, rgba(249,169,116,.62), transparent 62%),
+    radial-gradient(720px 720px at 96% 42%, rgba(201,111,74,.36), transparent 64%),
+    radial-gradient(780px 640px at 0% 74%, rgba(47,127,122,.34), transparent 62%),
+    radial-gradient(680px 560px at 68% 104%, rgba(244,152,132,.48), transparent 62%),
+    radial-gradient(560px 460px at 30% 55%, rgba(255,214,170,.55), transparent 65%),
+    linear-gradient(180deg,#fdf3e7 0%,#fbe9d8 42%,#e7f1ee 100%)}
+
+/* frosted glass surfaces */
+.topbar,.sticky-bar{background:rgba(255,248,241,.52);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+  border-color:rgba(255,255,255,.6)}
+.mobile-nav{background:rgba(255,248,241,.72);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.stats-card,.step,.why-card,.panel,.res-card,.chan,.social,.contact-card,
+.course-how,.course-support,.course-price,.cpoint,.pre-qa,.puberty-card,
+.heat-card,.heat-point,.peer-card,.online-note,.ig-hero,.time-banner,
+.course-time,.short-answer,.final-calc,.related a,details,table.cmp,table.avg,
+.nodrug,.article-cta,.why-online,.wo-list li,.tongue-note{
+  background:linear-gradient(150deg,rgba(255,255,255,.64),rgba(255,255,255,.36));
+  -webkit-backdrop-filter:blur(16px) saturate(1.55);backdrop-filter:blur(16px) saturate(1.55);
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:0 20px 44px -22px rgba(150,84,47,.38),inset 0 1px 0 rgba(255,255,255,.85)}
+.step,.why-card,.res-card,.chan,.social,.cpoint,.heat-point,.wo-list li{
+  box-shadow:0 16px 36px -20px rgba(150,84,47,.34),inset 0 1px 0 rgba(255,255,255,.85)}
+.step:hover,.chan:hover,.social:hover{
+  box-shadow:0 24px 46px -20px rgba(150,84,47,.42),inset 0 1px 0 rgba(255,255,255,.9)}
+.res-card.hero-res{background:linear-gradient(165deg,rgba(255,255,255,.7),rgba(251,227,208,.42))}
+.heat-card{background:linear-gradient(165deg,rgba(255,255,255,.62),rgba(251,227,208,.4))}
+.course{background:linear-gradient(160deg,rgba(205,234,230,.5),rgba(242,248,247,.3));
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 26px 56px -26px rgba(34,98,93,.45),inset 0 1px 0 rgba(255,255,255,.85)}
+.why-online{background:linear-gradient(160deg,rgba(242,248,247,.55),rgba(205,234,230,.42))}
+.tongue-note{background:linear-gradient(150deg,rgba(220,238,234,.6),rgba(255,255,255,.36))}
+.nodrug{background:linear-gradient(150deg,rgba(205,234,230,.62),rgba(255,255,255,.34))}
+.article-cta{background:linear-gradient(150deg,rgba(205,234,230,.6),rgba(255,255,255,.36))}
+.pre-qa details{background:linear-gradient(150deg,rgba(255,238,222,.62),rgba(255,255,255,.38));
+  border-color:rgba(255,255,255,.7)}
+.course-support .online-note{background:linear-gradient(150deg,rgba(255,238,222,.6),rgba(255,255,255,.36))}
+
+/* dark / saturated glass panels */
+.cost{background:linear-gradient(160deg,rgba(143,69,38,.88),rgba(176,90,52,.8));
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,220,195,.45);
+  box-shadow:0 28px 60px -26px rgba(143,69,38,.65),inset 0 1px 0 rgba(255,255,255,.28)}
+.cost-card{background:rgba(255,248,241,.16);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.cost-time{background:rgba(255,248,241,.16);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.course-result,.cmp-banner{background:linear-gradient(150deg,rgba(47,127,122,.9),rgba(34,98,93,.88));
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 22px 48px -22px rgba(34,98,93,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.heat-result{background:linear-gradient(150deg,rgba(201,111,74,.92),rgba(168,85,47,.9));
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 18px 40px -18px rgba(168,85,47,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+footer{background:rgba(67,48,42,.88);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+  border-top:1px solid rgba(255,255,255,.25)}
+
+/* hero */
+.hero{background:transparent}
+.hero::before{background:radial-gradient(circle at 50% 50%,rgba(249,169,116,.8),rgba(201,111,74,.35) 55%,transparent 72%);opacity:.8}
+.hero::after{background:radial-gradient(circle at 50% 50%,rgba(140,205,198,.8),rgba(47,127,122,.32) 55%,transparent 72%);opacity:.8}
+.arch{background:linear-gradient(180deg,rgba(249,227,208,.55),rgba(247,211,180,.35));
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 24px 50px -22px rgba(150,84,47,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+.slogan,.ig-top,.trust-chips span,.btn-ghost,.burger{
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,255,255,.45));
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 14px 30px -16px rgba(150,84,47,.4),inset 0 1px 0 rgba(255,255,255,.9)}
+.trust-chips span.teal{border-color:rgba(255,255,255,.8)}
+.btn-ghost{border-color:rgba(255,255,255,.85)}
+.btn-ghost:hover{border-color:var(--teal)}
+.ig-top:hover,.ig-hero:hover{border-color:rgba(255,255,255,.95)}
+
+/* buttons: glossy saturated glass */
+.btn-clay{background:linear-gradient(150deg,rgba(216,130,92,.95),rgba(201,111,74,.92));
+  box-shadow:0 16px 32px -12px rgba(201,111,74,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-clay:hover{background:linear-gradient(150deg,rgba(201,111,74,.97),rgba(168,85,47,.95))}
+.btn-teal{background:linear-gradient(150deg,rgba(62,151,144,.95),rgba(47,127,122,.92));
+  box-shadow:0 16px 32px -12px rgba(47,127,122,.65),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-teal:hover{background:linear-gradient(150deg,rgba(47,127,122,.97),rgba(34,98,93,.95))}
+.msg-btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 30px -14px rgba(67,48,42,.55)}
+.msg-btn.wa{background:linear-gradient(150deg,rgba(38,190,102,.95),rgba(29,168,81,.92))}
+.msg-btn.bale{background:linear-gradient(150deg,rgba(20,168,156,.95),rgba(14,143,134,.92))}
+.msg-btn.rub{background:linear-gradient(135deg,rgba(139,63,191,.94),rgba(194,58,143,.92))}
+.supp-badge,.how-step .hn,.heat-point .hn,.wo-check{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 20px -10px rgba(150,84,47,.55)}
+
+/* form controls */
+.seg button,select,input[type=text],input[type=number],input[type=tel],.send-btn{
+  background:rgba(255,255,255,.62);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px -14px rgba(150,84,47,.4)}
+.seg button.selected{background:rgba(205,234,230,.75);border-color:var(--teal)}
+select:focus,input:focus{border-color:var(--teal);background:rgba(255,255,255,.85)}
+.send-btn:hover{background:rgba(205,234,230,.7);border-color:var(--teal)}
+.progress i{background:rgba(255,255,255,.55)}
+.progress i.on{background:var(--teal)}
+
+/* inner chips, tiles, results */
+.r-num,.summary-box,.age-line,.flavors span,.nutri div,.peer-points div,
+.support-phone,.src-note,.step .tag,.course-facts span,.supp-slogan,
+summary .pm,.res-card .gain,.fixed-rx,.warn-box,.result.warn,.result.ok,
+.final-calc .fc-result,.tongue-note .flavors span,.online-note .on-ic,
+.support-ic,.tongue-note .tn-ic,.course-support .online-note .on-ic,
+.step .ic,details summary .sum-badge{
+  -webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.r-num{background:rgba(255,255,255,.66)}
+.summary-box,.age-line,.flavors span,.nutri div,.peer-points div,.support-phone,
+.src-note,.step .tag,.supp-slogan,summary .pm,.fixed-rx{
+  background:rgba(255,238,222,.6)}
+.flavors.teal span,.peer-points div.teal,.course-facts span,.supp-slogan.teal,
+.res-card .gain,.final-calc .fc-result,details summary .sum-badge{
+  background:rgba(205,234,230,.62)}
+.result.ok{background:rgba(205,234,230,.55)}
+.result.warn,.warn-box{background:rgba(251,227,211,.6)}
+.online-note .on-ic,.tongue-note .tn-ic{background:rgba(205,234,230,.65)}
+.support-ic,.course-support .online-note .on-ic{background:rgba(255,238,222,.65)}
+.step:nth-child(odd) .ic{background:rgba(255,238,222,.62)}
+.step:nth-child(even) .ic{background:rgba(205,234,230,.62)}
+.tongue-note .flavors span{background:rgba(255,255,255,.6)}
+details[open] summary .pm{background:rgba(205,234,230,.7)}
+
+/* tables */
+table.cmp thead th,table.avg thead th{background:rgba(255,238,222,.62)}
+table.cmp thead th.us{background:rgba(47,127,122,.88)}
+table.cmp td.us{background:rgba(220,238,234,.45)}
+table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,255,255,.55)}
+@media(max-width:720px){table.cmp tbody th{background:rgba(255,238,222,.62)}}
+
+/* posters & photos in glass frames */
+.supp-grid .poster{border:1px solid rgba(255,255,255,.8);
+  box-shadow:0 20px 44px -22px rgba(150,84,47,.45)}
+.supp-grid .poster small{background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toast span{background:rgba(34,98,93,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.35)}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -652,7 +816,7 @@ table.avg.wide th,table.avg.wide td{padding:9px 6px;font-size:.9rem}
   <div class="wrap article-wrap">
     <div class="eyebrow">مقاله‌های کلینیک رشد</div>
     <h1>مقاله‌ها</h1>
-    <p class="lead">پاسخ پرتکرارترین سوال‌های مادرهای ایرانی درباره رشد قد، وزنگیری و افزایش اشتهای کودک؛ با پاسخ کوتاه و مستقیم در ابتدای هر مقاله.</p>
+    <p class="lead">پاسخ پرتکرارترین سوال‌های مادرهای ایرانی درباره رشد قد، طبع گرم، وزنگیری و افزایش اشتهای کودک؛ با پاسخ کوتاه و مستقیم در ابتدای هر مقاله.</p>
     <h2>مهم‌ترین مقاله‌ها، به ترتیب اولویت</h2>
     <a class="idx-item" href="jadval-ghad-vazn-koodakan.html"><b>جدول قد و وزن کودکان بر اساس سن و جنسیت؛ قد نرمال کودک چقدر است؟</b><span>جدول کامل قد و وزن کودکان ۲ تا ۱۸ سال بر اساس سن و جنسیت، میانگین قد دختر و پسر در هر سن و اینکه کی کوتاهی قد نگران‌کننده است.</span></a>
     <a class="idx-item" href="ghad-vazn-koodak-10-sale.html"><b>قد و وزن کودک ۱۰ ساله چقدر باید باشد؟ قد نرمال دختر و پسر ۱۰ ساله</b><span>قد نرمال دختر ۱۰ ساله و پسر ۱۰ ساله چقدر است؟ میانگین قد و وزن ۹ تا ۱۲ سال، نشانه‌های کوتاهی قد در آستانه بلوغ و کاری که باید کرد.</span></a>
@@ -665,6 +829,11 @@ table.avg.wide th,table.avg.wide td{padding:9px 6px;font-size:.9rem}
     <a class="idx-item" href="hormoon-roshd-koodak.html"><b>هورمون رشد کودک؛ آمپول افزایش قد برای چه کسانی است و عوارضش چیست؟</b><span>هورمون رشد کودک و آمپول افزایش قد برای چه کودکانی تجویز می‌شود؟ عوارض، سن مناسب، آزمایش‌ها و روش طبیعی و بدون عوارض جایگزین.</span></a>
     <a class="idx-item" href="sen-ostokhani-koodak.html"><b>سن استخوانی کودک چیست؟ بلوغ زودرس و کوتاهی قد چه رابطه‌ای دارند؟</b><span>سن استخوانی کودک یعنی چه؟ عکس مچ دست چه چیزی را نشان می‌دهد، بلوغ زودرس چطور قد نهایی را کم می‌کند و کی باید اقدام کرد.</span></a>
     <a class="idx-item" href="pishbini-ghad-koodak.html"><b>محاسبه قد کودک؛ پیش‌بینی قد کودک در بزرگسالی و قد نهایی چقدر است؟</b><span>پیش‌بینی قد کودک در بزرگسالی با فرمول قد والدین، محاسبه آنلاین قد نهایی دختر و پسر و اینکه چطور کودک به بهترین قد ممکن خودش برسد.</span></a>
+    <h2>طبع گرم</h2>
+    <a class="idx-item" href="tabe-garm-koodak.html"><b>طبع گرم کودک چیست؟ طبع گرم و توقف رشد قد</b><span>طبع گرم کودک چیست و چطور قد بچه را متوقف می‌کند؟ ضعف هضم و جذب، زود سیر شدن و خواب بد؛ راه کنترل طبع گرم برای رشد قد.</span></a>
+    <a class="idx-item" href="neshanehaye-tabe-garm-koodakan.html"><b>نشانه‌های طبع گرم در کودکان؛ از کجا بفهمم بچه‌ام طبعش گرمه؟</b><span>نشانه‌های طبع گرم در کودکان چیست؟ لگد زدن به پتو، عرق سر و گردن، بی‌قراری شبانه و کم‌اشتهایی؛ از کجا بفهمیم طبع بچه گرم است.</span></a>
+    <a class="idx-item" href="tabe-garm-bi-eshtehayi-koodak.html"><b>طبع گرم و بی‌اشتهایی کودک؛ چرا بچه با طبع گرم غذا نمی‌خورد؟</b><span>طبع گرم و بی‌اشتهایی کودک چه رابطه‌ای دارند؟ چرا بچه با طبع گرم غذا نمی‌خورد و برای برگرداندن اشتها چه باید کرد.</span></a>
+    <a class="idx-item" href="tabe-garm-khab-koodak.html"><b>طبع گرم و خواب کودک؛ چرا بچه گرم‌مزاج بد می‌خوابد؟</b><span>طبع گرم و خواب کودک چه رابطه‌ای دارند؟ بی‌قراری و عرق شبانه خواب عمیق را کم می‌کند؛ خواب خوب و رشد قد.</span></a>
     <h2>رشد قد کودک</h2>
     <a class="idx-item" href="jadval-ghad-vazn-koodakan.html"><b>جدول قد و وزن کودکان بر اساس سن و جنسیت؛ قد نرمال کودک چقدر است؟</b><span>جدول کامل قد و وزن کودکان ۲ تا ۱۸ سال بر اساس سن و جنسیت، میانگین قد دختر و پسر در هر سن و اینکه کی کوتاهی قد نگران‌کننده است.</span></a>
     <a class="idx-item" href="ghad-vazn-koodak-10-sale.html"><b>قد و وزن کودک ۱۰ ساله چقدر باید باشد؟ قد نرمال دختر و پسر ۱۰ ساله</b><span>قد نرمال دختر ۱۰ ساله و پسر ۱۰ ساله چقدر است؟ میانگین قد و وزن ۹ تا ۱۲ سال، نشانه‌های کوتاهی قد در آستانه بلوغ و کاری که باید کرد.</span></a>
