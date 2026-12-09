@@ -329,20 +329,13 @@ table.cmp td.us{background:#f2f8f7;font-weight:700}
 .step-title{font-size:1.2rem;font-weight:900;margin-bottom:18px}
 .form-nav{display:flex;gap:12px;margin-top:8px}
 .form-nav .btn{flex:1}
-.send-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.send-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .send-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 12px;
   border-radius:20px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:900;
   transition:all .15s ease;min-height:44px;text-align:center}
 .send-btn small{color:var(--ink2);font-weight:700;font-size:.83rem}
 .send-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
 .send-btn svg{width:30px;height:30px;flex:none}
-.send-btn:disabled{opacity:.65;cursor:default}
-.send-btn:disabled:hover{border-color:var(--line);background:#fff}
-.send-status{display:none;margin-top:14px;font-weight:800;text-align:center;
-  border-radius:14px;padding:12px 16px}
-.send-status.show{display:block}
-.send-status.ok{background:var(--teal-soft);color:var(--teal-d)}
-.send-status.bad{background:#fbe3d3;color:#b3372a}
 .summary-box{background:var(--peach2);border-radius:18px;padding:16px 20px;margin-bottom:20px;font-weight:700}
 .summary-box b{color:var(--clay-d)}
 @media(max-width:640px){.send-grid{grid-template-columns:1fr}}
@@ -1671,18 +1664,13 @@ table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,2
         <div class="send-grid">
           <button class="send-btn" id="sendWhats">
             <svg viewBox="0 0 24 24" fill="none" stroke="#2f7f7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-16.6 4.8L3 21l4.3-1.3A9 9 0 0 1 21 12Z"/></svg>
-            واتساپ<small>متن آماده ارسال می‌شود</small>
+            مشاوره از طریق واتساپ<small>متن آماده ارسال می‌شود</small>
           </button>
           <button class="send-btn" id="sendPorsline">
             <svg viewBox="0 0 24 24" fill="none" stroke="#c96f4a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
-            پرس‌لاین<small>متن درخواست کپی و فرم باز می‌شود</small>
-          </button>
-          <button class="send-btn" id="sendSite" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#2f7f7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
-            <span id="sendSiteLabel">ثبت درخواست در سایت</span><small>بدون واتساپ هم می‌شود</small>
+            ثبت مشاوره در سایت<small>بدون واتساپ هم می‌شود</small>
           </button>
         </div>
-        <p class="send-status" id="sendSiteStatus" role="status" aria-live="polite"></p>
         <div class="form-nav" style="margin-top:16px">
           <button class="btn btn-ghost" data-back="1">بازگشت و ویرایش</button>
         </div>
@@ -3140,7 +3128,6 @@ $("toStep2").addEventListener("click",function(){
     +"، قد "+faNum(d.height)+" سانتی‌متر، وزن "+faNum(d.weight)+" کیلوگرم"
     +"، شماره تماس "+fa(d.phone);
   showStep(2);
-  resetSiteSubmit();
 });
 function requestText(){
   var d=formData();
@@ -3157,7 +3144,7 @@ function requestText(){
 function copyThenOpen(url){
   var text=requestText();
   function done(){
-    toast("متن درخواست کپی شد؛ حالا تو فرم پرس‌لاین اطلاعات رو وارد کنید.");
+    toast("متن درخواست کپی شد؛ حالا تو فرم مشاوره اطلاعات رو وارد کن.");
     window.open(url,"_blank","noopener");
   }
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -3182,32 +3169,6 @@ $("sendWhats").addEventListener("click",function(){
   window.open("https://wa.me/989333118571?text="+encodeURIComponent(requestText()),"_blank","noopener");
 });
 $("sendPorsline").addEventListener("click",function(){logConsult("پرس‌لاین");copyThenOpen("https://survey.porsline.ir/s/6PgOJgly")});
-/* ---------- submit via prefilled Google Form (no WhatsApp needed) ---------- */
-function resetSiteSubmit(){
-  var btn=$("sendSite"),status=$("sendSiteStatus");
-  if(!btn||!status)return;
-  btn.disabled=false;
-  $("sendSiteLabel").textContent="ثبت درخواست در سایت";
-  status.className="send-status";
-  status.textContent="";
-}
-$("sendSite").addEventListener("click",function(){
-  var d=formData();
-  var status=$("sendSiteStatus");
-  var url="https://docs.google.com/forms/d/e/1FAIpQLSe-nu1EhQx59qWvt0RGC3GvF8hWiuv-n_vO6YIq4VoQOQH-4w/viewform?usp=pp_url"
-    +"&entry.889587548="+encodeURIComponent(d.name||"—")
-    +"&entry.187349698="+encodeURIComponent(d.family)
-    +"&entry.1305869686="+encodeURIComponent(d.phone)
-    +"&entry.1212417358="+encodeURIComponent(d.gender==="boy"?"پسر":"دختر")
-    +"&entry.634778205="+encodeURIComponent(d.birth.jy+"/"+d.birth.jm+"/"+d.birth.jd)
-    +"&entry.1226623515="+encodeURIComponent(ageText(d.birth))
-    +"&entry.1663186466="+encodeURIComponent(d.height+" سانتی‌متر")
-    +"&entry.2023560461="+encodeURIComponent(d.weight+" کیلوگرم");
-  window.open(url,"_blank","noopener");
-  status.className="send-status show ok";
-  status.textContent="فرم مشاوره باز شد؛ اطلاعاتت پر شده، فقط دکمه ارسال رو بزن";
-  toast("فرم مشاوره باز شد؛ اطلاعاتت پر شده، فقط دکمه ارسال رو بزن");
-});
 /* ---------- articles: separate hash pages, linked only from the menu bar ---------- */
 var HOME_TITLE=document.title;
 var metaDesc=document.querySelector('meta[name="description"]');
