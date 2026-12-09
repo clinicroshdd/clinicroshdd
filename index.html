@@ -326,6 +326,14 @@ table.cmp td.us{background:#f2f8f7;font-weight:700}
 #consultErr.show{margin-bottom:14px}
 .send-success{margin:14px 0 0;background:var(--teal-soft);color:var(--teal-d);
   border-radius:16px;padding:14px 18px;font-weight:900;text-align:center}
+.buy-course{margin-top:22px}
+.buy-open{width:100%;min-height:64px;font-size:1.2rem}
+.buy-form-wrap{margin-top:18px;background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,248,241,.4));
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.75);border-radius:26px;padding:28px;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.85)}
+.buy-statement{font-weight:900;font-size:1.12rem;color:var(--clay-d);text-align:center;margin-bottom:20px}
+#buyErr.show{margin-bottom:14px}
 
 /* ---------- supplements / course / contact ---------- */
 .trust-chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 auto 26px;max-width:860px}
@@ -1532,6 +1540,25 @@ table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,2
         <a class="msg-btn bale" href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg><span>پیام در بله<small dir="ltr">@clinic_roshs</small></span></a>
         <a class="msg-btn rub" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg><span>پیام در روبیکا<small dir="ltr">clinic_roshdd</small></span></a>
       </div>
+        </div>
+      </div>
+      <div class="buy-course">
+        <button class="btn btn-clay buy-open" type="button" id="buyOpen" aria-expanded="false" aria-controls="buyFormWrap">می‌خوام دوره رو تهیه کنم ✅</button>
+        <div class="buy-form-wrap" id="buyFormWrap" hidden>
+          <form id="buyForm" novalidate>
+            <p class="buy-statement">تمام توضیحات دوره را خواندم، می‌خواهم دوره را تهیه کنم</p>
+            <div class="field">
+              <label for="buyName">نام</label>
+              <input type="text" id="buyName" placeholder="مثلاً مریم" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="buyPhone">شماره تماس</label>
+              <input type="tel" id="buyPhone" inputmode="tel" dir="ltr" placeholder="09123456789" autocomplete="tel" required>
+            </div>
+            <p class="err" id="buyErr"></p>
+            <button class="btn btn-clay consult-submit" type="submit" id="submitBuy">ثبت درخواست خرید دوره</button>
+            <p class="send-success" id="buySuccess" role="status" aria-live="polite" hidden>درخواست خرید دوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</p>
+          </form>
         </div>
       </div>
       <div class="course-support" id="support">
@@ -3084,9 +3111,9 @@ function formData(){
   };
 }
 var AUTO_LOG_URL="https://script.google.com/macros/s/AKfycbztRY8wXDpaCNlbVSIkm1m9hvfUGwWNg96F2iaH6C3lHAPI6CHOxE9VCEVIr_MYfxl-/exec";
-function logConsult(source){
+function logConsult(source,override){
   try{
-    var d=formData();
+    var d=override||formData();
     var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:d.gender||"",birth:d.birth||"",age:d.age||"",height:(d.height?d.height+" سانتی‌متر":""),weight:(d.weight?d.weight+" کیلوگرم":""),source:source};
     fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
   }catch(e){}
@@ -3109,6 +3136,26 @@ $("consultForm").addEventListener("submit",function(e){
   btn.disabled=true;
   logConsult("سایت");
   $("sendSuccess").hidden=false;
+});
+/* ---------- buy course: name + phone, same auto-log ---------- */
+$("buyOpen").addEventListener("click",function(){
+  var wrap=$("buyFormWrap"),open=wrap.hidden;
+  wrap.hidden=!open;
+  this.setAttribute("aria-expanded",open?"true":"false");
+  if(open)$("buyName").focus();
+});
+$("buyForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var btn=$("submitBuy"),err=$("buyErr");
+  if(btn.disabled)return;
+  err.classList.remove("show");
+  var name=$("buyName").value.trim(),phone=normalizePhone($("buyPhone").value);
+  function fail(msg,focusEl){err.textContent=msg;err.classList.add("show");if(focusEl)focusEl.focus()}
+  if(!name)return fail("نام را وارد کنید.",$("buyName"));
+  if(!/^09\d{9}$/.test(phone))return fail("شماره تماس معتبر وارد کنید؛ موبایل ۱۱ رقمی با ۰۹ (مثلاً ۰۹۱۲۳۴۵۶۷۸۹).",$("buyPhone"));
+  btn.disabled=true;
+  logConsult("خرید دوره — توضیحات دوره را خواندم، می‌خواهم دوره را تهیه کنم",{name:name,phone:phone});
+  $("buySuccess").hidden=false;
 });
 /* ---------- articles: separate hash pages, linked only from the menu bar ---------- */
 var HOME_TITLE=document.title;
