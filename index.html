@@ -315,9 +315,22 @@ table.cmp td.us{background:#f2f8f7;font-weight:700}
 .chan{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 12px;
   text-align:center;font-weight:900;transition:transform .18s ease,box-shadow .18s ease;min-height:44px}
 .chan:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.chan .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.chan .ic svg{width:26px;height:26px}
+.chan .ic,.social .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -10px rgba(67,48,42,.45)}
+.chan .ic svg,.social .ic svg{width:27px;height:27px}
 .chan small{display:block;color:var(--ink2);font-weight:700;font-size:.82rem;direction:ltr}
+.ic-ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+.ic-bale{background:linear-gradient(150deg,#14a89c,#0e8f86)}
+.ic-eitaa{background:linear-gradient(150deg,#ff8a00,#f24e1e)}
+.ic-rub{background:linear-gradient(135deg,#8b3fbf,#c23a8f)}
+.ic-tg{background:linear-gradient(150deg,#37aee2,#1e96c8)}
+.ic-letter{color:#fff;font-size:1.55rem;font-weight:900;line-height:1}
+.ic-letter-sm{font-size:1.2rem}
+.id-tag{display:block;font-size:.78rem;font-weight:700;color:var(--ink2);margin-top:2px}
+.dual-main{display:block;color:inherit}
+.dual-sub{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:.85rem;font-weight:800;color:var(--teal-d);min-height:44px}
+.dual-sub span{direction:ltr;unicode-bidi:embed}
 @media(max-width:860px){.channels{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.channels{grid-template-columns:repeat(2,1fr)}}
 /* ---------- consult form ---------- */
@@ -423,6 +436,7 @@ footer .f-socials a:hover{color:#fff}
 .msg-btn:hover{transform:translateY(-3px);filter:brightness(1.07)}
 .msg-btn:active{transform:scale(.97)}
 .msg-btn svg{width:27px;height:27px;flex:none}
+.msg-btn .msg-letter{width:27px;flex:none;text-align:center;font-size:1.4rem;font-weight:900;line-height:1}
 .msg-btn small{display:block;font-size:.8rem;font-weight:700;opacity:.88}
 .msg-btn.wa{background:#1da851;box-shadow:0 12px 26px -12px rgba(29,168,81,.8)}
 .msg-btn.bale{background:#0e8f86;box-shadow:0 12px 26px -12px rgba(14,143,134,.8)}
@@ -1424,24 +1438,27 @@ table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,2
     </div>
     <div class="channels reveal">
       <a class="chan" href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener">
-        <span class="ic" style="background:var(--teal-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#22625d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg></span>
-        بله<small>clinicroshdd</small>
+        <span class="ic ic-bale"><span class="ic-letter" aria-hidden="true">ب</span></span>
+        بله<small>@clinic_roshs</small>
       </a>
-      <a class="chan" href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener">
-        <span class="ic" style="background:var(--peach2)"><svg viewBox="0 0 24 24" fill="none" stroke="#a8552f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg></span>
-        ایتا<small>Porkarkids</small>
-      </a>
+      <div class="chan">
+        <a class="dual-main" href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener">
+          <span class="ic ic-eitaa"><span class="ic-letter ic-letter-sm" aria-hidden="true">ای</span></span>
+          ایتا<small>Porkarkids</small><span class="id-tag">کانال</span>
+        </a>
+        <a class="dual-sub" href="https://eitaa.com/Porkarkids_pv" target="_blank" rel="noopener">پی‌وی پشتیبانی: <span dir="ltr">@Porkarkids_pv</span></a>
+      </div>
       <a class="chan" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener">
-        <span class="ic" style="background:var(--teal-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#22625d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg></span>
+        <span class="ic ic-rub"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z" fill="#fff"/></svg></span>
         روبیکا<small>clinic_roshdd</small>
       </a>
       <a class="chan" href="https://t.me/Clinicroshdd" target="_blank" rel="noopener">
-        <span class="ic" style="background:var(--peach2)"><svg viewBox="0 0 24 24" fill="none" stroke="#a8552f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.5L11 20l3.5-4.5L19 19l2-15Z"/></svg></span>
+        <span class="ic ic-tg"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11 20l3.5-4.5L19 19l2-15Z"/></svg></span>
         تلگرام<small>@Clinicroshdd</small>
       </a>
       <a class="chan" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">
-        <span class="ic" style="background:var(--teal-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="#22625d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="#22625d"/></svg></span>
-        اینستاگرام<small>porkar.kids</small>
+        <span class="ic ic-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="#fff" stroke="none"/></svg></span>
+        اینستاگرام<small>@porkar.kids</small>
       </a>
     </div>
   </div>
@@ -1683,17 +1700,20 @@ table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,2
       <a class="phone-num" href="tel:+989333118571">09333118571</a>
       <p class="sub">روی پیام‌رسان دلخواهتان بزنید و مستقیم به همین شماره پیام بدهید؛ در واتساپ، بله یا روبیکا، هر کدام که راحت‌ترید.</p>
 <div class="msg-btns ">
-        <a class="msg-btn wa" href="https://wa.me/989333118571" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-16.6 4.8L3 21l4.3-1.3A9 9 0 0 1 21 12Z"/></svg><span>پیام در واتساپ<small dir="ltr">09333118571</small></span></a>
-        <a class="msg-btn bale" href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg><span>پیام در بله<small dir="ltr">@clinic_roshs</small></span></a>
-        <a class="msg-btn rub" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z"/></svg><span>پیام در روبیکا<small dir="ltr">clinic_roshdd</small></span></a>
+        <a class="msg-btn wa" href="https://wa.me/989333118571" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-16.6 4.8L3 21l4.3-1.3A9 9 0 0 1 21 12Z"/><path transform="translate(6.6 6.6) scale(.45)" fill="#fff" stroke="none" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>پیام در واتساپ<small dir="ltr">09333118571</small></span></a>
+        <a class="msg-btn bale" href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener"><span class="msg-letter" aria-hidden="true">ب</span><span>پیام در بله<small dir="ltr">@clinic_roshs</small></span></a>
+        <a class="msg-btn rub" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z" fill="#fff"/></svg><span>پیام در روبیکا<small dir="ltr">clinic_roshdd</small></span></a>
       </div>
     </div>
     <div class="socials reveal">
-      <a class="social" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">اینستاگرام<small>porkar.kids</small></a>
-      <a class="social" href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener">بله<small>@clinic_roshs</small></a>
-      <a class="social" href="https://eitaa.com/Porkarkids_pv" target="_blank" rel="noopener">ایتا<small>@Porkarkids_pv</small></a>
-      <a class="social" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener">روبیکا<small>clinic_roshdd</small></a>
-      <a class="social" href="https://t.me/Clinicroshdd" target="_blank" rel="noopener">تلگرام<small>@Clinicroshdd</small></a>
+      <a class="social" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><span class="ic ic-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="#fff" stroke="none"/></svg></span>اینستاگرام<small>@porkar.kids</small></a>
+      <a class="social" href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener"><span class="ic ic-bale"><span class="ic-letter" aria-hidden="true">ب</span></span>بله<small>@clinic_roshs</small></a>
+      <div class="social">
+        <a class="dual-main" href="https://eitaa.com/Porkarkids_pv" target="_blank" rel="noopener"><span class="ic ic-eitaa"><span class="ic-letter ic-letter-sm" aria-hidden="true">ای</span></span>ایتا<small>@Porkarkids_pv</small><span class="id-tag">پی‌وی پشتیبانی</span></a>
+        <a class="dual-sub" href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener">کانال: <span dir="ltr">Porkarkids</span></a>
+      </div>
+      <a class="social" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener"><span class="ic ic-rub"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5Z" fill="#fff"/></svg></span>روبیکا<small>clinic_roshdd</small></a>
+      <a class="social" href="https://t.me/Clinicroshdd" target="_blank" rel="noopener"><span class="ic ic-tg"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21 4 3 11l6 2.5L11 20l3.5-4.5L19 19l2-15Z"/></svg></span>تلگرام<small>@Clinicroshdd</small></a>
     </div>
   </div>
 </section>
