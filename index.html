@@ -3169,10 +3169,19 @@ function copyThenOpen(url){
     document.body.removeChild(ta);done();
   }
 }
+var AUTO_LOG_URL="https://script.google.com/macros/s/AKfycbztRY8wXDpaCNlbVSIkm1m9hvfUGwWNg96F2iaH6C3lHAPI6CHOxE9VCEVIr_MYfxl-/exec";
+function logConsult(source){
+  try{
+    var d=formData();
+    var payload={name:d.name||"",family:d.family||"",phone:d.phone||"",gender:(d.gender==="boy"?"پسر":"دختر"),birth:(d.birth.jy+"/"+d.birth.jm+"/"+d.birth.jd),age:ageText(d.birth),height:(d.height+" سانتی‌متر"),weight:(d.weight+" کیلوگرم"),source:source};
+    fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
+  }catch(e){}
+}
 $("sendWhats").addEventListener("click",function(){
+  logConsult("واتساپ");
   window.open("https://wa.me/989333118571?text="+encodeURIComponent(requestText()),"_blank","noopener");
 });
-$("sendPorsline").addEventListener("click",function(){copyThenOpen("https://survey.porsline.ir/s/6PgOJgly")});
+$("sendPorsline").addEventListener("click",function(){logConsult("پرس‌لاین");copyThenOpen("https://survey.porsline.ir/s/6PgOJgly")});
 /* ---------- submit via prefilled Google Form (no WhatsApp needed) ---------- */
 function resetSiteSubmit(){
   var btn=$("sendSite"),status=$("sendSiteStatus");
