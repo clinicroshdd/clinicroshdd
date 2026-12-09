@@ -3173,7 +3173,7 @@ var AUTO_LOG_URL="https://script.google.com/macros/s/AKfycbztRY8wXDpaCNlbVSIkm1m
 function logConsult(source){
   try{
     var d=formData();
-    var payload={name:d.name||"",family:d.family||"",phone:d.phone||"",gender:(d.gender==="boy"?"پسر":"دختر"),birth:(d.birth.jy+"/"+d.birth.jm+"/"+d.birth.jd),age:ageText(d.birth),height:(d.height+" سانتی‌متر"),weight:(d.weight+" کیلوگرم"),source:source};
+    var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:(d.gender==="boy"?"پسر":"دختر"),birth:(d.birth.jy+"/"+d.birth.jm+"/"+d.birth.jd),age:ageText(d.birth),height:(d.height+" سانتی‌متر"),weight:(d.weight+" کیلوگرم"),source:source};
     fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
   }catch(e){}
 }
