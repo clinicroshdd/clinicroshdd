@@ -320,29 +320,12 @@ table.cmp td.us{background:#f2f8f7;font-weight:700}
 .chan small{display:block;color:var(--ink2);font-weight:700;font-size:.82rem;direction:ltr}
 @media(max-width:860px){.channels{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:520px){.channels{grid-template-columns:repeat(2,1fr)}}
-/* ---------- form steps ---------- */
-.progress{display:flex;gap:8px;margin-bottom:26px}
-.progress i{flex:1;height:7px;border-radius:7px;background:var(--peach);transition:background .3s ease}
-.progress i.on{background:var(--teal)}
-.step-pane{display:none}
-.step-pane.on{display:block;animation:pop .3s ease}
-.step-title{font-size:1.2rem;font-weight:900;margin-bottom:18px}
-.form-nav{display:flex;gap:12px;margin-top:8px}
-.form-nav .btn{flex:1}
-.send-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.send-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 12px;
-  border-radius:20px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:900;
-  transition:all .15s ease;min-height:44px;text-align:center}
-.send-btn small{color:var(--ink2);font-weight:700;font-size:.83rem}
-.send-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
-.send-btn:disabled{opacity:.55;cursor:default}
-.send-btn:disabled:hover{border-color:var(--line);background:#fff}
-.send-btn svg{width:30px;height:30px;flex:none}
+/* ---------- consult form ---------- */
+.consult-submit{width:100%;min-height:60px;font-size:1.15rem}
+.consult-submit:disabled{opacity:.55;cursor:default}
+#consultErr.show{margin-bottom:14px}
 .send-success{margin:14px 0 0;background:var(--teal-soft);color:var(--teal-d);
   border-radius:16px;padding:14px 18px;font-weight:900;text-align:center}
-.summary-box{background:var(--peach2);border-radius:18px;padding:16px 20px;margin-bottom:20px;font-weight:700}
-.summary-box b{color:var(--clay-d)}
-@media(max-width:640px){.send-grid{grid-template-columns:1fr}}
 
 /* ---------- supplements / course / contact ---------- */
 .trust-chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 auto 26px;max-width:860px}
@@ -521,7 +504,7 @@ footer p{color:#c9a892;font-size:.93rem;margin-top:8px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal.in{animation:none}
-  .result.show,.step-pane.on{animation:none}
+  .result.show{animation:none}
   *{transition:none!important}
 }
 
@@ -782,19 +765,16 @@ footer{background:rgba(67,48,42,.88);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 20px -10px rgba(150,84,47,.55)}
 
 /* form controls */
-.seg button,select,input[type=text],input[type=number],input[type=tel],.send-btn{
+.seg button,select,input[type=text],input[type=number],input[type=tel]{
   background:rgba(255,255,255,.62);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-color:rgba(255,255,255,.85);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px -14px rgba(150,84,47,.4)}
 .seg button.selected{background:rgba(205,234,230,.75);border-color:var(--teal)}
 select:focus,input:focus{border-color:var(--teal);background:rgba(255,255,255,.85)}
-.send-btn:hover{background:rgba(205,234,230,.7);border-color:var(--teal)}
-.progress i{background:rgba(255,255,255,.55)}
-.progress i.on{background:var(--teal)}
 
 /* inner chips, tiles, results */
-.r-num,.summary-box,.age-line,.flavors span,.nutri div,.peer-points div,
+.r-num,.age-line,.flavors span,.nutri div,.peer-points div,
 .support-phone,.src-note,.step .tag,.course-facts span,.supp-slogan,
 summary .pm,.res-card .gain,.fixed-rx,.warn-box,.result.warn,.result.ok,
 .final-calc .fc-result,.tongue-note .flavors span,.online-note .on-ic,
@@ -804,7 +784,7 @@ summary .pm,.res-card .gain,.fixed-rx,.warn-box,.result.warn,.result.ok,
   border:1px solid rgba(255,255,255,.65);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
 .r-num{background:rgba(255,255,255,.66)}
-.summary-box,.age-line,.flavors span,.nutri div,.peer-points div,.support-phone,
+.age-line,.flavors span,.nutri div,.peer-points div,.support-phone,
 .src-note,.step .tag,.supp-slogan,summary .pm,.fixed-rx{
   background:rgba(255,238,222,.6)}
 .flavors.teal span,.peer-points div.teal,.course-facts span,.supp-slogan.teal,
@@ -1610,76 +1590,25 @@ table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,2
   <div class="wrap">
     <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
       <div class="eyebrow">شروع کنید</div>
-      <h2>فرم <span class="accent">مشاوره رایگان</span></h2>
-      <p>دو قدم کوتاه؛ کمتر از یک دقیقه. هر ماه تأخیر یعنی یک ماه از دوره طلایی رشد کمتر؛ همین حالا بفرستید.</p>
+      <h2>شماره‌ت رو بذار، <span class="accent">ما زنگ می‌زنیم</span></h2>
+      <p>کمتر از یک دقیقه طول می‌کشد. هر ماه تأخیر یعنی یک ماه از دوره طلایی رشد کمتر؛ همین حالا بفرستید.</p>
     </div>
     <div class="panel reveal">
-      <div class="progress" aria-hidden="true"><i class="on"></i><i></i></div>
-
-      <div class="step-pane on" data-step="1">
-        <div class="step-title">قدم اول: مشخصات فرزندتان</div>
+      <form id="consultForm" novalidate>
         <div class="two">
           <div class="field">
-            <label for="fName">نام <span style="color:var(--ink2);font-weight:700">(اختیاری)</span></label>
-            <input type="text" id="fName" placeholder="مثلاً ارغوان" autocomplete="off">
+            <label for="fName">نام</label>
+            <input type="text" id="fName" placeholder="مثلاً مریم محمدی" autocomplete="name">
           </div>
           <div class="field">
-            <label for="fFamily">نام خانوادگی</label>
-            <input type="text" id="fFamily" placeholder="مثلاً محمدی" autocomplete="off" required>
+            <label for="fPhone">شماره تماس</label>
+            <input type="tel" id="fPhone" inputmode="tel" dir="ltr" placeholder="09123456789" autocomplete="tel" required>
           </div>
         </div>
-        <div class="field">
-          <label for="fPhone">شماره تماس</label>
-          <input type="tel" id="fPhone" inputmode="tel" dir="ltr" placeholder="09123456789" autocomplete="tel" required>
-        </div>
-        <div class="field">
-          <label>جنسیت</label>
-          <div class="seg" id="fGenderSeg" role="group" aria-label="جنسیت کودک">
-            <button type="button" data-gender="boy" aria-pressed="false">پسر</button>
-            <button type="button" data-gender="girl" aria-pressed="false">دختر</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>تاریخ تولد (شمسی)</label>
-          <div class="date-row">
-            <select class="jday" id="fDay" aria-label="روز تولد"></select>
-            <select class="jmonth" id="fMonth" aria-label="ماه تولد"></select>
-            <select class="jyear" id="fYear" aria-label="سال تولد"></select>
-          </div>
-          <div class="age-line" id="fAge"></div>
-        </div>
-        <div class="two">
-          <div class="field">
-            <label for="fHeight">قد فعلی (سانتی‌متر)</label>
-            <input type="number" id="fHeight" inputmode="decimal" placeholder="مثلاً ۱۲۵" min="60" max="210" step="0.1" required>
-          </div>
-          <div class="field">
-            <label for="fWeight">وزن فعلی (کیلوگرم)</label>
-            <input type="number" id="fWeight" inputmode="decimal" placeholder="مثلاً ۲۴" min="8" max="120" step="0.1" required>
-          </div>
-        </div>
-        <p class="err" id="err1"></p>
-        <div class="form-nav"><button class="btn btn-clay" id="toStep2">ادامه</button></div>
-      </div>
-
-      <div class="step-pane" data-step="2">
-        <div class="step-title">قدم دوم: چطور بفرستیم؟</div>
-        <div class="summary-box" id="fSummary"></div>
-        <div class="send-grid">
-          <button class="send-btn" id="sendWhats">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#2f7f7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-16.6 4.8L3 21l4.3-1.3A9 9 0 0 1 21 12Z"/></svg>
-            مشاوره از طریق واتساپ<small>متن آماده ارسال می‌شود</small>
-          </button>
-          <button class="send-btn" id="sendPorsline">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#c96f4a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
-            ثبت مشاوره در سایت<small>بدون واتساپ هم می‌شود</small>
-          </button>
-        </div>
+        <p class="err" id="consultErr"></p>
+        <button class="btn btn-clay consult-submit" type="submit" id="submitConsult">ثبت مشاوره</button>
         <p class="send-success" id="sendSuccess" role="status" aria-live="polite" hidden>درخواست مشاوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</p>
-        <div class="form-nav" style="margin-top:16px">
-          <button class="btn btn-ghost" data-back="1">بازگشت و ویرایش</button>
-        </div>
-      </div>
+      </form>
     </div>
     <div style="text-align:center;margin-top:22px">
       <a class="btn btn-teal" href="#course">چطور دوره تهیه کنم؟</a>
@@ -3024,7 +2953,7 @@ function setGender(segId,g){
     b.setAttribute("aria-pressed",on?"true":"false");
   });
 }
-["calcGenderSeg","fGenderSeg"].forEach(function(segId){
+["calcGenderSeg"].forEach(function(segId){
   document.querySelectorAll("#"+segId+" button").forEach(function(b){
     b.addEventListener("click",function(){setGender(segId,b.getAttribute("data-gender"))});
   });
@@ -3072,36 +3001,12 @@ $("calcBtn").addEventListener("click",function(){
   res.className="result show "+(below?"warn":"ok");
   res.innerHTML=html;
   $("calcToForm").addEventListener("click",function(){
-    prefillForm(g,b,h,w);
     document.getElementById("consult").scrollIntoView({behavior:reduced?"auto":"smooth"});
   });
   res.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
 });
 
-/* ---------- stepped form ---------- */
-fillDateSelects($("fDay"),$("fMonth"),$("fYear"));
-var fAgeUpdate=watchAge($("fDay"),$("fMonth"),$("fYear"),$("fAge"));
-function prefillForm(g,b,h,w){
-  setGender("fGenderSeg",g);
-  $("fDay").value=b.jd;$("fMonth").value=b.jm;$("fYear").value=b.jy;
-  $("fHeight").value=h;$("fWeight").value=w;
-  fAgeUpdate();
-}
-/* keep the consult form's height/weight in step with the calculator */
-[["calcHeight","fHeight"],["calcWeight","fWeight"]].forEach(function(pair){
-  $(pair[0]).addEventListener("input",function(){$(pair[1]).value=$(pair[0]).value});
-});
-function showStep(n){
-  document.querySelectorAll(".step-pane").forEach(function(p){
-    p.classList.toggle("on",+p.getAttribute("data-step")===n);
-  });
-  document.querySelectorAll(".progress i").forEach(function(bar,i){
-    bar.classList.toggle("on",i<n);
-  });
-}
-document.querySelectorAll("[data-back]").forEach(function(btn){
-  btn.addEventListener("click",function(){showStep(+btn.getAttribute("data-back"))});
-});
+/* ---------- consult form: name + phone only ---------- */
 function normalizePhone(v){
   return String(v||"")
     .replace(/[۰-۹]/g,function(d){return FA.indexOf(d)})
@@ -3109,60 +3014,32 @@ function normalizePhone(v){
     .replace(/[\s-]/g,"");
 }
 function formData(){
+  /* height/weight already typed into the calculator ride along, no re-typing */
+  var h=numVal("calcHeight"),w=numVal("calcWeight");
   return{
     name:$("fName").value.trim(),
-    family:$("fFamily").value.trim(),
     phone:normalizePhone($("fPhone").value),
-    gender:genderOf("fGenderSeg"),
-    birth:readBirth($("fDay"),$("fMonth"),$("fYear")),
-    height:numVal("fHeight"),weight:numVal("fWeight")
+    height:(h&&h>=60&&h<=210)?h:null,
+    weight:(w&&w>=8&&w<=120)?w:null
   };
-}
-$("toStep2").addEventListener("click",function(){
-  var err=$("err1");err.classList.remove("show");
-  var d=formData();
-  if(!d.family){err.textContent="نام خانوادگی را وارد کنید.";err.classList.add("show");$("fFamily").focus();return}
-  if(!/^09\d{9}$/.test(d.phone)){err.textContent="شماره تماس معتبر وارد کنید؛ موبایل ۱۱ رقمی با ۰۹ (مثلاً ۰۹۱۲۳۴۵۶۷۸۹).";err.classList.add("show");$("fPhone").focus();return}
-  if(!d.gender){err.textContent="جنسیت فرزندتان را انتخاب کنید.";err.classList.add("show");return}
-  if(!d.birth){err.textContent="تاریخ تولد را کامل وارد کنید.";err.classList.add("show");return}
-  if(d.birth.invalid){err.textContent="تاریخ تولد معتبر نیست؛ روز و ماه را بررسی کنید.";err.classList.add("show");return}
-  if(!d.height||d.height<60||d.height>210){err.textContent="قد را به سانتی‌متر وارد کنید (مثلاً ۱۲۵).";err.classList.add("show");return}
-  if(!d.weight||d.weight<8||d.weight>120){err.textContent="وزن را به کیلوگرم وارد کنید (مثلاً ۲۴).";err.classList.add("show");return}
-  $("fSummary").innerHTML="درخواست مشاوره برای <b>"+(d.name?d.name+" "+d.family:"فرزندتان ("+d.family+")")+"</b> — "
-    +(d.gender==="boy"?"پسر":"دختر")+"، "+ageText(d.birth)
-    +"، قد "+faNum(d.height)+" سانتی‌متر، وزن "+faNum(d.weight)+" کیلوگرم"
-    +"، شماره تماس "+fa(d.phone);
-  showStep(2);
-});
-function requestText(){
-  var d=formData();
-  var lines=["سلام، درخواست مشاوره کلینیک رشد دارم."];
-  if(d.name)lines.push("نام: "+d.name);
-  lines.push("نام خانوادگی: "+d.family);
-  lines.push("شماره تماس: "+d.phone);
-  lines.push("جنسیت: "+(d.gender==="boy"?"پسر":"دختر"));
-  lines.push("تاریخ تولد: "+fa(d.birth.jy)+"/"+fa(d.birth.jm)+"/"+fa(d.birth.jd)+" (سن دقیق: "+ageText(d.birth)+")");
-  lines.push("قد: "+faNum(d.height)+" سانتی‌متر");
-  lines.push("وزن: "+faNum(d.weight)+" کیلوگرم");
-  return lines.join("\n");
 }
 var AUTO_LOG_URL="https://script.google.com/macros/s/AKfycbztRY8wXDpaCNlbVSIkm1m9hvfUGwWNg96F2iaH6C3lHAPI6CHOxE9VCEVIr_MYfxl-/exec";
 function logConsult(source){
   try{
     var d=formData();
-    var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:(d.gender==="boy"?"پسر":"دختر"),birth:(d.birth.jy+"/"+d.birth.jm+"/"+d.birth.jd),age:ageText(d.birth),height:(d.height+" سانتی‌متر"),weight:(d.weight+" کیلوگرم"),source:source};
+    var payload={name:d.name||"",family:"",phone:(d.phone?"'"+d.phone:""),gender:"",birth:"",age:"",height:(d.height?d.height+" سانتی‌متر":""),weight:(d.weight?d.weight+" کیلوگرم":""),source:source};
     fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
   }catch(e){}
 }
-$("sendWhats").addEventListener("click",function(){
-  logConsult("واتساپ");
-  window.open("https://wa.me/989333118571?text="+encodeURIComponent(requestText()),"_blank","noopener");
-});
-$("sendPorsline").addEventListener("click",function(){
-  var btn=$("sendPorsline");
+$("consultForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var btn=$("submitConsult"),err=$("consultErr");
   if(btn.disabled)return;
+  err.classList.remove("show");
+  var d=formData();
+  if(!/^09\d{9}$/.test(d.phone)){err.textContent="شماره تماس معتبر وارد کنید؛ موبایل ۱۱ رقمی با ۰۹ (مثلاً ۰۹۱۲۳۴۵۶۷۸۹).";err.classList.add("show");$("fPhone").focus();return}
   btn.disabled=true;
-  logConsult("پرس‌لاین");
+  logConsult("سایت");
   $("sendSuccess").hidden=false;
 });
 /* ---------- articles: separate hash pages, linked only from the menu bar ---------- */
