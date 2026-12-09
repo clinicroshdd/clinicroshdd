@@ -335,7 +335,11 @@ table.cmp td.us{background:#f2f8f7;font-weight:700}
   transition:all .15s ease;min-height:44px;text-align:center}
 .send-btn small{color:var(--ink2);font-weight:700;font-size:.83rem}
 .send-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
+.send-btn:disabled{opacity:.55;cursor:default}
+.send-btn:disabled:hover{border-color:var(--line);background:#fff}
 .send-btn svg{width:30px;height:30px;flex:none}
+.send-success{margin:14px 0 0;background:var(--teal-soft);color:var(--teal-d);
+  border-radius:16px;padding:14px 18px;font-weight:900;text-align:center}
 .summary-box{background:var(--peach2);border-radius:18px;padding:16px 20px;margin-bottom:20px;font-weight:700}
 .summary-box b{color:var(--clay-d)}
 @media(max-width:640px){.send-grid{grid-template-columns:1fr}}
@@ -1671,6 +1675,7 @@ table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,2
             ثبت مشاوره در سایت<small>بدون واتساپ هم می‌شود</small>
           </button>
         </div>
+        <p class="send-success" id="sendSuccess" role="status" aria-live="polite" hidden>درخواست مشاوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</p>
         <div class="form-nav" style="margin-top:16px">
           <button class="btn btn-ghost" data-back="1">بازگشت و ویرایش</button>
         </div>
@@ -3141,21 +3146,6 @@ function requestText(){
   lines.push("وزن: "+faNum(d.weight)+" کیلوگرم");
   return lines.join("\n");
 }
-function copyThenOpen(url){
-  var text=requestText();
-  function done(){
-    toast("متن درخواست کپی شد؛ حالا تو فرم مشاوره اطلاعات رو وارد کن.");
-    window.open(url,"_blank","noopener");
-  }
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done,done);
-  }else{
-    var ta=document.createElement("textarea");
-    ta.value=text;document.body.appendChild(ta);ta.select();
-    try{document.execCommand("copy")}catch(e){}
-    document.body.removeChild(ta);done();
-  }
-}
 var AUTO_LOG_URL="https://script.google.com/macros/s/AKfycbztRY8wXDpaCNlbVSIkm1m9hvfUGwWNg96F2iaH6C3lHAPI6CHOxE9VCEVIr_MYfxl-/exec";
 function logConsult(source){
   try{
@@ -3168,7 +3158,13 @@ $("sendWhats").addEventListener("click",function(){
   logConsult("واتساپ");
   window.open("https://wa.me/989333118571?text="+encodeURIComponent(requestText()),"_blank","noopener");
 });
-$("sendPorsline").addEventListener("click",function(){logConsult("پرس‌لاین");copyThenOpen("https://survey.porsline.ir/s/6PgOJgly")});
+$("sendPorsline").addEventListener("click",function(){
+  var btn=$("sendPorsline");
+  if(btn.disabled)return;
+  btn.disabled=true;
+  logConsult("پرس‌لاین");
+  $("sendSuccess").hidden=false;
+});
 /* ---------- articles: separate hash pages, linked only from the menu bar ---------- */
 var HOME_TITLE=document.title;
 var metaDesc=document.querySelector('meta[name="description"]');
