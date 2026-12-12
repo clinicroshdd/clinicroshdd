@@ -170,6 +170,18 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .tl-ig{background:linear-gradient(92deg,#FF8FAB,var(--coral));color:#fff;box-shadow:0 12px 26px rgba(255,122,89,.32)}
 .tl-lic{background:#EEF6F0;color:var(--emerald);border:1.5px solid #BFE0CD}
 .tl-tel{background:#FBF0CC;color:#7A5E08;border:1.5px solid #E7D48F;direction:ltr}
+
+/* course voice player */
+.voicebtn{display:inline-flex;align-items:center;gap:10px;justify-content:center;border:2px solid #C9A227;background:linear-gradient(135deg,#FFF7E8,#FFE9B8);color:#104A36;font-family:inherit;font-weight:800;font-size:18px;padding:16px 26px;border-radius:999px;cursor:pointer;box-shadow:0 10px 28px rgba(201,162,39,.35);min-height:60px}
+.voicebtn:active{transform:scale(.98)}
+.course .voicewrap{text-align:center;margin:6px 0 20px}
+.voicemodal{position:fixed;inset:0;z-index:999;background:rgba(6,40,28,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.voicemodal.open{display:flex}
+.voicecard{background:linear-gradient(160deg,#FFF7E8,#fff);border:2px solid #C9A227;border-radius:30px;padding:30px 24px;max-width:480px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.voicecard h3{color:#104A36;font-size:24px;margin:0 0 8px}
+.voicecard p{color:#5a6b60;margin:0 0 20px;line-height:1.9}
+.voicecard audio{width:100%;height:54px}
+.voiceclose{margin-top:20px;border:0;background:#104A36;color:#fff;font-family:inherit;font-weight:800;font-size:17px;padding:14px 34px;border-radius:999px;cursor:pointer;min-height:54px}
 </style>
 </head>
 <body>
@@ -464,6 +476,7 @@ footer a{color:#FFE9A8;font-weight:800}
     <div class="whybtns">
       <a class="btn btn-emerald" href="#course">👀 توضیحات دوره رو ببین</a>
       <a class="btn btn-gold" href="#buy">🛒 تهیه دوره</a>
+      <button class="voicebtn" type="button" data-open-voice>🎧 توضیحات دوره رو با صدای جناب پرکار بشنو</button>
     </div>
   </div>
 </section>
@@ -494,6 +507,7 @@ footer a{color:#FFE9A8;font-weight:800}
       <span class="tag">نهایت ۳ دوره نیاز است</span>
       <span class="tag">بعد از آن مکمل نمی‌خواهد</span>
     </div>
+    <div class="voicewrap"><button class="voicebtn" type="button" data-open-voice>🎧 توضیحات دوره رو با صدای جناب پرکار بشنو</button></div>
     <button class="buybtn" id="buy" type="button" aria-expanded="false" aria-controls="buyform">می‌خوام دوره رو تهیه کنم ✅</button>
     <div class="microtrust"><span>✅ سیب سلامت و مجوزات</span><span>🍬 بدون داروی شیمیایی و هورمونی</span><span>💬 پشتیبانی واقعی: 09333118571</span><span>👨‍👩‍👧 بیش از ۸۰۰۰ پرونده موفق</span></div>
     <form class="buyform" id="buyform" novalidate>
@@ -941,6 +955,24 @@ $("consultForm").addEventListener("submit",function(e){
  drawer.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setOpen(false)})});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false)});
 })();
+</script>
+
+<div class="voicemodal" id="voiceModal" role="dialog" aria-modal="true" aria-label="توضیحات دوره با صدای جناب پرکار">
+  <div class="voicecard">
+    <h3>🎧 توضیحات دوره</h3>
+    <p>چهار پارامتر دوره و مکمل‌ها، با صدای جناب پرکار — حدود یک دقیقه</p>
+    <audio id="courseVoice" controls preload="none" src="assets/course-voice.mp3"></audio>
+    <br><button class="voiceclose" type="button" id="voiceClose">بستن ✕</button>
+  </div>
+</div>
+<script>
+(function(){var m=document.getElementById('voiceModal'),a=document.getElementById('courseVoice');
+function open(){m.classList.add('open');a.play().catch(function(){});}
+function close(){m.classList.remove('open');a.pause();}
+document.querySelectorAll('[data-open-voice]').forEach(function(b){b.addEventListener('click',open);});
+document.getElementById('voiceClose').addEventListener('click',close);
+m.addEventListener('click',function(e){if(e.target===m)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
 </script>
 </body>
 </html>
