@@ -439,6 +439,15 @@ details p b{color:var(--emerald)}
 .r-diff{font-weight:900;font-size:19px;color:var(--emerald)}
 .r-diff.down{color:#B34A1F}
 .result .btn{margin-top:18px}
+.pct-big{font-size:clamp(21px,5vw,27px);font-weight:900;line-height:1.7;color:#B34A1F;background:#fff;border:2px dashed #FFB59A;border-radius:22px;padding:16px 18px;margin:16px auto;max-width:640px}
+.result.ok .pct-big{color:var(--emerald);border-color:#9FD3B4}
+.gauge{max-width:640px;margin:18px auto 6px;text-align:right}
+.gauge-track{position:relative;height:18px;border-radius:999px;background:linear-gradient(to left,#F27059,#F6C453 45%,#57B87E 75%,#1E7A55)}
+.gauge-dot{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--emerald);transform:translate(50%,-50%);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.gauge-labels{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:7px}
+.next-steps{text-align:right;max-width:640px;margin:16px auto;background:rgba(255,255,255,.75);border:1px solid #EFE3C2;border-radius:22px;padding:16px 20px}
+.next-steps b{color:var(--emerald)} .next-steps ol{margin:8px 18px 0;padding:0;line-height:2;color:var(--mut);font-weight:700}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 /* ---------- supplements ---------- */
 .supp-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;align-items:center;margin-top:8px}
 .supp-photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
@@ -939,6 +948,12 @@ var WHO={
 };
 function median(age,arr){var a=Math.max(2,Math.min(18,age)),i=Math.floor(a)-2,f=a-Math.floor(a);
  if(i>=16)return arr[16];return arr[i]+(arr[i+1]-arr[i])*f}
+/* approx WHO height SD by age 2..18 for percentile (تقریبی) */
+var SD={boy:[3.4,3.8,4.2,4.6,5.0,5.4,5.9,6.4,7.0,7.6,8.2,8.4,8.0,7.4,7.0,6.8,6.7],
+girl:[3.3,3.7,4.1,4.5,4.9,5.3,5.8,6.3,6.7,6.8,6.6,6.2,5.9,5.7,5.6,5.6,5.6]};
+function normCdf(z){var t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),
+ p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+ return z>0?1-p:p}
 function genderOf(segId){var el=document.querySelector("#"+segId+" button.selected");return el?el.getAttribute("data-gender"):null}
 function setGender(segId,g){document.querySelectorAll("#"+segId+" button").forEach(function(b){
  var on=b.getAttribute("data-gender")===g;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",on?"true":"false")})}
@@ -982,21 +997,39 @@ $("calcBtn").addEventListener("click",function(){
  var avgH=median(b.ageYears,WHO[g].h),avgW=median(b.ageYears,WHO[g].w);
  var diff=h-avgH,diffW=w-avgW,below=diff<-0.5;
  var diffTxt=(diff>=0?faNum(diff)+" سانتی‌متر بالاتر از میانگین":faNum(Math.abs(diff))+" سانتی‌متر پایین‌تر از میانگین");
+ var sd=median(b.ageYears,SD[g]),pct=Math.max(1,Math.min(99,Math.round(normCdf(diff/sd)*100)));
+ var taller=100-pct,shorter=pct;
  var html="";
  if(below){
   html+='<div class="r-title">قد، صبر نمی‌کنه!</div>';
-  html+="<p>فرزندتان ("+ageText(b)+") از میانگین هم‌سن‌هایش کوتاه‌تر است. دوره طلایی رشد محدود است و هر ماه تأخیر یعنی قد کمتر؛ هرچه زودتر مسیر رشد اصلاح شود، جبرانش راحت‌تر است. اصلاً نباید عقب بیفته!</p>";
+  html+="<p>فرزندتان ("+ageText(b)+") از میانگین هم‌سن‌هایش کوتاه‌تر است. دوره طلایی رشد محدود است؛ هرچه زودتر مسیر رشد اصلاح شود، جبرانش راحت‌تر است. همین حالا اقدام کنید، عقبش نندازید!</p>";
  }else{
   html+='<div class="r-title">وضعیت رشد فرزندتان خوب است</div>';
   html+="<p>قد فرزندتان ("+ageText(b)+") در محدوده میانگین هم‌سن‌هاست. با خواب، تغذیه و ورزش درست، همین مسیر خوب را حفظ کنید.</p>";
  }
+ html+='<div class="pct-big">از هر ۱۰۰ کودک هم‌سن، <b>'+fa(taller)+' نفر</b> از فرزند شما بلندترند'+(below?"؛ یعنی فرزندتان در صدک تقریبی "+fa(pct)+" قرار دارد.":" و فرزندتان در صدک تقریبی "+fa(pct)+" است.")+'</div>';
+ html+='<div class="gauge" aria-label="صدک تقریبی '+fa(pct)+'"><div class="gauge-track"><div class="gauge-dot" style="right:'+pct+'%"></div></div>'
+  +'<div class="gauge-labels"><span>کوتاه‌تر</span><span>صدک '+fa(pct)+' (تقریبی)</span><span>بلندتر</span></div></div>';
  html+='<div class="r-nums">'
   +'<div class="r-num"><div class="v">'+faNum(avgH)+' سانتی‌متر</div><div class="k">میانگین قد هم‌سن‌ها</div></div>'
+  +'<div class="r-num"><div class="v">'+fa(pct)+'</div><div class="k">صدک تقریبی قد</div></div>'
   +'<div class="r-num"><div class="v">'+faNum(avgW)+' کیلوگرم</div><div class="k">میانگین وزن هم‌سن‌ها</div></div></div>';
  html+='<div class="r-diff '+(below?"down":"up")+'">اختلاف قد: '+diffTxt+"</div>";
  html+="<p>اختلاف وزن: "+(diffW>=0?faNum(diffW)+" کیلوگرم بالاتر":faNum(Math.abs(diffW))+" کیلوگرم پایین‌تر")+" از میانگین</p>";
- html+='<button class="btn '+(below?"btn-coral":"btn-emerald")+'" id="calcToForm" type="button">'
-  +(below?"همین حالا مشاوره رایگان بگیرید":"دریافت برنامه رشد اختصاصی")+"</button>";
+ if(below){
+  html+='<div class="next-steps"><b>حالا چه کار کنید؟</b><ol>'
+   +'<li>همین حالا فرم مشاوره رایگان را پر کنید تا وضعیت فرزندتان دقیق بررسی شود.</li>'
+   +'<li>خواب زود و کافی، صبحانه کامل و ورزش روزانه را از امروز شروع کنید.</li>'
+   +'<li>برای جبران عقب‌ماندگی، دوره سلنیوم پلاس متناسب با بدن فرزندتان آماده می‌شود؛ توضیحات دوره را ببینید.</li></ol></div>';
+ }else{
+  html+='<div class="next-steps"><b>برای حفظ این مسیر:</b><ol>'
+   +'<li>خواب زود و کافی، صبحانه کامل و ورزش روزانه را ادامه دهید.</li>'
+   +'<li>قد فرزندتان را هر چند ماه یک‌بار اندازه بگیرید.</li>'
+   +'<li>اگر سؤالی دارید، مشاوره رایگان بگیرید.</li></ol></div>';
+ }
+ html+='<div class="cta-row"><button class="btn '+(below?"btn-coral":"btn-emerald")+'" id="calcToForm" type="button">'
+  +(below?"همین حالا مشاوره رایگان بگیرید":"دریافت برنامه رشد اختصاصی")+'</button>'
+  +'<a class="btn btn-gold" href="#course">توضیحات دوره رو ببین</a></div>';
  res.className="result show "+(below?"warn":"ok");res.innerHTML=html;
  $("calcToForm").addEventListener("click",function(){syncCalcToForm();
   document.getElementById("consult").scrollIntoView({behavior:reduced?"auto":"smooth"})});
