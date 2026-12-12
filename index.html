@@ -171,17 +171,6 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .tl-lic{background:#EEF6F0;color:var(--emerald);border:1.5px solid #BFE0CD}
 .tl-tel{background:#FBF0CC;color:#7A5E08;border:1.5px solid #E7D48F;direction:ltr}
 
-/* course voice player */
-.voicebtn{display:inline-flex;align-items:center;gap:10px;justify-content:center;border:2px solid #C9A227;background:linear-gradient(135deg,#FFF7E8,#FFE9B8);color:#104A36;font-family:inherit;font-weight:800;font-size:18px;padding:16px 26px;border-radius:999px;cursor:pointer;box-shadow:0 10px 28px rgba(201,162,39,.35);min-height:60px}
-.voicebtn:active{transform:scale(.98)}
-.course .voicewrap{text-align:center;margin:6px 0 20px}
-.voicemodal{position:fixed;inset:0;z-index:999;background:rgba(6,40,28,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
-.voicemodal.open{display:flex}
-.voicecard{background:linear-gradient(160deg,#FFF7E8,#fff);border:2px solid #C9A227;border-radius:30px;padding:30px 24px;max-width:480px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.voicecard h3{color:#104A36;font-size:24px;margin:0 0 8px}
-.voicecard p{color:#5a6b60;margin:0 0 20px;line-height:1.9}
-.voicecard audio{width:100%;height:54px}
-.voiceclose{margin-top:20px;border:0;background:#104A36;color:#fff;font-family:inherit;font-weight:800;font-size:17px;padding:14px 34px;border-radius:999px;cursor:pointer;min-height:54px}
 </style>
 </head>
 <body>
@@ -295,6 +284,36 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .whybtns .btn{min-width:min(320px,100%)}
 @media(max-width:900px){.whygrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.why{padding:32px 20px;border-radius:34px}.whygrid{grid-template-columns:1fr}.why-card{padding:22px 18px}.whybtns .btn{width:100%}}
+
+/* ---------- explanation buttons / chemical / compare ---------- */
+.explain{margin-top:34px;background:linear-gradient(160deg,#082E22,#104A36 60%,#0F5240);border:1.5px solid rgba(227,197,101,.6);border-radius:42px;padding:36px 30px;box-shadow:0 30px 68px rgba(11,61,46,.34);text-align:center;color:#FFF8E6}
+.explain h2{color:#FFF8E6}.explain h2 .accent,.chem h2 .accent,.compare h2 .accent{white-space:normal}.explain .sub{color:#EFE7CF;margin-inline:auto}
+.expgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+.expbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(165deg,#FFFDF6,#FBF3DC);color:#104A36;border:2px solid #E7D48F;border-radius:28px;padding:24px 14px;font-weight:900;font-size:18px;line-height:1.7;min-height:132px;box-shadow:0 16px 34px rgba(0,0,0,.25);transition:transform .16s,border-color .16s}
+.expbtn:hover{transform:translateY(-4px);border-color:#C9A227}
+.expbtn .ic{font-size:36px;line-height:1}
+.expbtn small{font-size:13.5px;font-weight:700;color:#5a6b60;line-height:1.7}
+.chem,.compare{position:relative;border-radius:42px;padding:42px 38px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
+.chem{background:radial-gradient(440px 280px at 0% 0%,rgba(255,122,89,.22),transparent 62%),linear-gradient(165deg,#FFFDF6,#FFF3E8);border:1.5px solid #F3C6A5}
+.chem .sub,.compare .sub{margin-inline:auto}
+.chemgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 8px;text-align:right}
+.chem-card{background:rgba(255,255,255,.95);border:1px solid #F0D9C4;border-top:5px solid var(--coral);border-radius:28px;padding:24px 20px;box-shadow:var(--shadow-sm)}
+.chem-card .ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 32% 28%,#FFE9DC,#FFD9C4);border:1px solid #F3C6A5;margin-bottom:10px}
+.chem-card b{display:block;color:var(--emerald);font-size:19px;line-height:1.7;margin-bottom:4px}
+.chem-card p{color:var(--mut);font-size:15.5px;line-height:1.95}
+.compare{background:radial-gradient(440px 280px at 100% 0%,rgba(43,179,163,.25),transparent 62%),linear-gradient(165deg,#FFFDF6,#EEF8F1);border:1.5px solid #BFE0CD}
+.cmpwrap{overflow-x:auto;margin-top:28px;border-radius:28px;border:1.5px solid #BFE0CD;background:#fff;box-shadow:var(--shadow-sm)}
+table.cmp{width:100%;border-collapse:collapse;min-width:560px;text-align:right;font-size:16px}
+table.cmp th,table.cmp td{padding:16px 18px;border-bottom:1px solid #E6EFE8;line-height:1.9;vertical-align:top}
+table.cmp thead th{background:#104A36;color:#FFE9A8;font-size:18px;font-weight:900}
+table.cmp tbody th{color:#104A36;font-weight:900;background:#F6FBF7;white-space:nowrap}
+table.cmp td{color:#3d4f44}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
+.cmpbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.cmpbtns .btn{min-width:min(320px,100%)}
+@media(max-width:900px){.expgrid{grid-template-columns:repeat(2,1fr)}.expgrid .expbtn:last-child{grid-column:span 2}.chemgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.explain,.chem,.compare{padding:32px 20px;border-radius:34px}.expbtn{font-size:17px;min-height:120px}.cmpbtns .btn{width:100%}}
+
 /* ---------- course ---------- */
 .course{position:relative;background:
  radial-gradient(480px 300px at 100% 0%,rgba(255,201,60,.35),transparent 60%),
@@ -458,6 +477,23 @@ footer a{color:#FFE9A8;font-weight:800}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 
+
+<!-- دکمه‌های توضیحی: همه‌چیز دم دست مادر -->
+<section id="explain">
+  <div class="explain">
+    <span class="eyebrow">🧭 قبل از تصمیم، همه توضیحات اینجاست</span>
+    <h2>هر سوالی داری، <span class="accent">با یک ضربه جوابش اینجاست</span></h2>
+    <p class="sub">برای اینکه سریع و راحت تصمیم بگیری، دلیل‌های خرید دوره، توضیح داروهای شیمیایی، مقایسه دوره ما، مکمل‌ها و توضیحات کامل دوره را جدا جدا گذاشتیم؛ روی هر دکمه بزن تا همان بخش باز شود.</p>
+    <div class="expgrid">
+      <a class="expbtn" href="#why-course"><span class="ic">💛</span>چرا دوره ما رو تهیه کنی؟<small>دلیل‌های روشن خرید دوره</small></a>
+      <a class="expbtn" href="#no-chemical"><span class="ic">🚫</span>چرا داروهای شیمیایی رو مصرف نکنی؟<small>موضع کلینیک، ساده و شفاف</small></a>
+      <a class="expbtn" href="#compare"><span class="ic">⚖️</span>چرا دوره ما بهتره؟<small>مقایسه ساده دو مسیر</small></a>
+      <a class="expbtn" href="#supplements"><span class="ic">🍬</span>توضیحات مکمل‌ها<small>تنقلات ویتامینه، نه دارو</small></a>
+      <a class="expbtn" href="#course"><span class="ic">⭐</span>توضیحات دوره<small>دوره سلنیوم پلاس و قیمت</small></a>
+    </div>
+  </div>
+</section>
+
 <!-- چرا دوره ما؟ -->
 <section id="why-course">
   <div class="why">
@@ -472,11 +508,57 @@ footer a{color:#FFE9A8;font-weight:800}
       <div class="why-card"><div class="ic">🏠</div><b>همه‌چیز در خانه و آنلاین</b><p>فیلم حرکات ورزشی افزایش قد در منزل را می‌گیرید، کارها آنلاین انجام می‌شود و مکمل‌ها به سراسر ایران ارسال می‌شوند.</p></div>
       <div class="why-card"><div class="ic">🍽️</div><b>برنامه کامل، قدم‌به‌قدم</b><p>برنامه غذایی اختصاصی، تنظیم خواب و ۴ تا ۶ نوع مکمل غذایی مخصوص کودک، همراه با دستور مصرف روشن هرکدام.</p></div>
       <div class="why-card"><div class="ic">🤝</div><b>پشتیبانی و سابقه روشن</b><p>در تمام مدت دوره پشتیبانی کنار شماست؛ با بیش از ۸ سال سابقه، بیش از ۸۰۰۰ پرونده و سیب سلامت و مجوزات.</p></div>
+      <div class="why-card"><div class="ic">📏</div><b>پیگیری قدم‌به‌قدم</b><p>قد فرزندتان در طول دوره اندازه‌گیری و پیگیری می‌شود تا روند رشد را خودتان با عدد ببینید و در هیچ مرحله‌ای تنها نمانید.</p></div>
+      <div class="why-card"><div class="ic">👧</div><b>برای ۲ تا ۱۸ سال</b><p>برنامه بر اساس سن، وزن، طبع و شرایط همان کودک چیده می‌شود؛ از کودک خردسال تا نوجوان، هرکدام برنامه مخصوص خودش را دارد.</p></div>
+      <div class="why-card"><div class="ic">💬</div><b>شروع آسان با مشاوره</b><p>قبل از تهیه دوره می‌توانید مشاوره بگیرید، سوال‌هایتان را بپرسید و با خیال راحت تصمیم بگیرید؛ قیمت دوره هم از همان اول شفاف است.</p></div>
     </div>
     <div class="whybtns">
       <a class="btn btn-emerald" href="#course">👀 توضیحات دوره رو ببین</a>
       <a class="btn btn-gold" href="#buy">🛒 تهیه دوره</a>
-      <button class="voicebtn" type="button" data-open-voice>🎧 توضیحات دوره رو با صدای جناب پرکار بشنو</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- چرا داروهای شیمیایی نه؟ -->
+<section id="no-chemical">
+  <div class="chem">
+    <span class="eyebrow dark">🚫 موضع شفاف کلینیک رشد</span>
+    <h2>چرا داروهای شیمیایی رو <span class="accent">مصرف نکنی؟</span></h2>
+    <p class="sub">در کلینیک رشد برای رشد قد کودک داروی شیمیایی، هورمونی و کورتونی داده نمی‌شود. مسیر ما خواب درست، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی شخصی‌سازی‌شده است.</p>
+    <div class="chemgrid">
+      <div class="chem-card"><div class="ic">💉</div><b>آمپول هورمون، راه میان‌بُر نیست</b><p>آمپول هورمون رشد فقط با نسخه پزشک و برای کمبود اثبات‌شده هورمون یا شرایط خاص، زیر نظر فوق‌تخصص غدد کودکان مطرح است؛ برای کوتاهی قد معمولی، راه حل آماده و همگانی نیست.</p></div>
+      <div class="chem-card"><div class="ic">🧪</div><b>بدون داروی شیمیایی و کورتونی</b><p>در دوره ما هیچ داروی شیمیایی، هورمونی و کورتونی به کودک داده نمی‌شود؛ فقط مکمل غذایی شخصی‌سازی‌شده طبق شرایط بدن خودش، کنار خواب و تغذیه و ورزش.</p></div>
+      <div class="chem-card"><div class="ic">🌱</div><b>رشد از راه طبیعی بدن</b><p>به جای فشار آوردن به بدن با دارو، شرایط رشد را کامل می‌کنیم: خواب عمیق، غذای درست، حرکت و ورزش و مواد مغذی لازم؛ همان چهار پارامتری که بدن کودک برای رشد لازم دارد.</p></div>
+    </div>
+    <div class="cmpbtns">
+      <a class="btn btn-emerald" href="#compare">⚖️ مقایسه دوره ما با مسیر شیمیایی</a>
+      <a class="btn btn-gold" href="#course">⭐ توضیحات دوره رو ببین</a>
+    </div>
+  </div>
+</section>
+
+<!-- چرا دوره ما بهتره؟ مقایسه -->
+<section id="compare">
+  <div class="compare">
+    <span class="eyebrow dark">⚖️ مقایسه ساده و شفاف</span>
+    <h2>چرا دوره ما <span class="accent">بهتره؟</span></h2>
+    <p class="sub">خودتان مقایسه کنید: دوره سلنیوم پلاس برای بدن خود فرزندتان چیده می‌شود و هر چهار پارامتر رشد را با هم جلو می‌برد؛ بدون داروی شیمیایی و هورمونی.</p>
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead><tr><th></th><th>⭐ دوره ما (سلنیوم پلاس)</th><th>مسیر شیمیایی</th></tr></thead>
+        <tbody>
+          <tr><th>مبنا</th><td>خواب، تغذیه، ورزش و مکمل غذایی؛ هر ۴ پارامتر با هم</td><td>تکیه بر دارو یا آمپول</td></tr>
+          <tr><th>شخصی‌سازی</th><td>برنامه مخصوص بدن همان کودک، با آنالیز عکس سطح زبان</td><td>نسخه دارویی، نه برنامه کامل زندگی کودک</td></tr>
+          <tr><th>دارو</th><td>بدون داروی شیمیایی، هورمونی و کورتونی؛ فقط مکمل غذایی</td><td>داروی شیمیایی یا هورمونی</td></tr>
+          <tr><th>اجرا</th><td>آنلاین و در خانه؛ فیلم ورزش خانگی و ارسال مکمل به سراسر ایران</td><td>مراجعه و تزریق‌های مکرر در مسیر آمپول</td></tr>
+          <tr><th>پشتیبانی</th><td>پشتیبانی در تمام مدت دوره و پیگیری قدم‌به‌قدم قد</td><td>بدون برنامه خواب، تغذیه و ورزش کنار دارو</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cmpbtns">
+      <a class="btn btn-emerald" href="#course">👀 توضیحات دوره رو ببین</a>
+      <a class="btn btn-gold" href="#buy">🛒 تهیه دوره</a>
     </div>
   </div>
 </section>
@@ -507,7 +589,6 @@ footer a{color:#FFE9A8;font-weight:800}
       <span class="tag">نهایت ۳ دوره نیاز است</span>
       <span class="tag">بعد از آن مکمل نمی‌خواهد</span>
     </div>
-    <div class="voicewrap"><button class="voicebtn" type="button" data-open-voice>🎧 توضیحات دوره رو با صدای جناب پرکار بشنو</button></div>
     <button class="buybtn" id="buy" type="button" aria-expanded="false" aria-controls="buyform">می‌خوام دوره رو تهیه کنم ✅</button>
     <div class="microtrust"><span>✅ سیب سلامت و مجوزات</span><span>🍬 بدون داروی شیمیایی و هورمونی</span><span>💬 پشتیبانی واقعی: 09333118571</span><span>👨‍👩‍👧 بیش از ۸۰۰۰ پرونده موفق</span></div>
     <form class="buyform" id="buyform" novalidate>
@@ -957,22 +1038,5 @@ $("consultForm").addEventListener("submit",function(e){
 })();
 </script>
 
-<div class="voicemodal" id="voiceModal" role="dialog" aria-modal="true" aria-label="توضیحات دوره با صدای جناب پرکار">
-  <div class="voicecard">
-    <h3>🎧 توضیحات دوره</h3>
-    <p>چهار پارامتر دوره و مکمل‌ها، با صدای جناب پرکار — حدود یک دقیقه</p>
-    <audio id="courseVoice" controls preload="none" src="assets/course-voice.mp3"></audio>
-    <br><button class="voiceclose" type="button" id="voiceClose">بستن ✕</button>
-  </div>
-</div>
-<script>
-(function(){var m=document.getElementById('voiceModal'),a=document.getElementById('courseVoice');
-function open(){m.classList.add('open');a.play().catch(function(){});}
-function close(){m.classList.remove('open');a.pause();}
-document.querySelectorAll('[data-open-voice]').forEach(function(b){b.addEventListener('click',open);});
-document.getElementById('voiceClose').addEventListener('click',close);
-m.addEventListener('click',function(e){if(e.target===m)close();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();
-</script>
 </body>
 </html>
