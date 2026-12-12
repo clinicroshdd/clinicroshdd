@@ -268,6 +268,21 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
   </div>
 </div>
 <style>
+/* ---------- why course ---------- */
+.why{position:relative;background:radial-gradient(440px 280px at 100% 0%,rgba(255,201,60,.34),transparent 62%),radial-gradient(400px 300px at 0% 100%,rgba(43,179,163,.24),transparent 62%),linear-gradient(165deg,#FFFDF6,#FBF3DC);border:1.5px solid #E7D48F;border-radius:42px;padding:42px 38px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
+.why .sub{margin-inline:auto}
+.whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 28px;text-align:right}
+.why-card{background:rgba(255,255,255,.94);border:1px solid #EFE3C2;border-top:5px solid var(--gold2);border-radius:28px;padding:24px 20px;box-shadow:var(--shadow-sm)}
+.why-card:nth-child(2){border-top-color:#6C5CE7}.why-card:nth-child(3){border-top-color:var(--coral)}
+.why-card:nth-child(4){border-top-color:var(--teal)}.why-card:nth-child(5){border-top-color:var(--sunny)}
+.why-card:nth-child(6){border-top-color:#FF8FAB}
+.why-card .ic{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 32% 28%,#FFF3C4,#F3E5B8);border:1px solid #E7D48F;margin-bottom:10px}
+.why-card b{display:block;color:var(--emerald);font-size:19px;line-height:1.7;margin-bottom:4px}
+.why-card p{color:var(--mut);font-size:15.5px;line-height:1.95}
+.whybtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.whybtns .btn{min-width:min(320px,100%)}
+@media(max-width:900px){.whygrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.why{padding:32px 20px;border-radius:34px}.whygrid{grid-template-columns:1fr}.why-card{padding:22px 18px}.whybtns .btn{width:100%}}
 /* ---------- course ---------- */
 .course{position:relative;background:
  radial-gradient(480px 300px at 100% 0%,rgba(255,201,60,.35),transparent 60%),
@@ -430,6 +445,28 @@ footer a{color:#FFE9A8;font-weight:800}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+
+<!-- چرا دوره ما؟ -->
+<section id="why-course">
+  <div class="why">
+    <span class="star" style="top:24px;inset-inline-end:30px">✦</span>
+    <span class="eyebrow dark">💛 قبل از تهیه دوره بخوانید</span>
+    <h2>چرا دوره ما رو <span class="accent">تهیه کنی؟</span></h2>
+    <p class="sub">چون اینجا نسخه آماده برای همه داده نمی‌شود؛ دوره سلنیوم پلاس برای بدن خود فرزندتان چیده می‌شود و هر چهار بخش رشد، کنار هم و با پشتیبانی جلو می‌رود.</p>
+    <div class="whygrid">
+      <div class="why-card"><div class="ic">👅</div><b>مخصوص بدن فرزندتان</b><p>بعد از ثبت‌نام، عکس سطح زبان کودک آنالیز می‌شود و برنامه بر اساس شرایط بدن خودش شخصی‌سازی می‌شود؛ نه یک نسخه ثابت برای همه بچه‌ها.</p></div>
+      <div class="why-card"><div class="ic">🧩</div><b>هر ۴ پارامتر با هم</b><p>خواب، تغذیه، ورزش و مکمل غذایی کنار هم تنظیم می‌شوند تا هیچ بخش مهمی از مسیر رشد جا نماند.</p></div>
+      <div class="why-card"><div class="ic">🍬</div><b>بدون داروی شیمیایی و هورمونی</b><p>در دوره داروی شیمیایی، هورمونی و کورتونی داده نمی‌شود؛ فقط مکمل غذایی شخصی‌سازی‌شده و برنامه خواب، تغذیه و ورزش.</p></div>
+      <div class="why-card"><div class="ic">🏠</div><b>همه‌چیز در خانه و آنلاین</b><p>فیلم حرکات ورزشی افزایش قد در منزل را می‌گیرید، کارها آنلاین انجام می‌شود و مکمل‌ها به سراسر ایران ارسال می‌شوند.</p></div>
+      <div class="why-card"><div class="ic">🍽️</div><b>برنامه کامل، قدم‌به‌قدم</b><p>برنامه غذایی اختصاصی، تنظیم خواب و ۴ تا ۶ نوع مکمل غذایی مخصوص کودک، همراه با دستور مصرف روشن هرکدام.</p></div>
+      <div class="why-card"><div class="ic">🤝</div><b>پشتیبانی و سابقه روشن</b><p>در تمام مدت دوره پشتیبانی کنار شماست؛ با بیش از ۸ سال سابقه، بیش از ۸۰۰۰ پرونده و سیب سلامت و مجوزات.</p></div>
+    </div>
+    <div class="whybtns">
+      <a class="btn btn-emerald" href="#course">👀 توضیحات دوره رو ببین</a>
+      <a class="btn btn-gold" href="#buy">🛒 تهیه دوره</a>
+    </div>
+  </div>
+</section>
 
 <!-- ۴) دوره، اول و چشمگیر -->
 <section id="course">
