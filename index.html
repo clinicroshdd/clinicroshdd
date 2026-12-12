@@ -268,6 +268,43 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
     <a class="tl-tel" href="tel:+989333118571">📞 09333118571</a>
   </div>
 </div>
+
+<!-- آدرس پیج و کانال‌ها -->
+<style>
+.social{margin-top:26px;background:linear-gradient(165deg,#082E22,var(--emerald) 55%,#0F5240);border:1.5px solid rgba(227,197,101,.55);border-radius:42px;padding:38px 34px;box-shadow:var(--shadow);text-align:center;color:#FFF8E6;position:relative;overflow:hidden}
+.social::before{content:"✦";position:absolute;top:18px;inset-inline-start:26px;color:var(--sunny);font-size:24px}
+.social::after{content:"✦";position:absolute;bottom:18px;inset-inline-end:26px;color:var(--coral);font-size:20px}
+.social h2{color:#FFF8E6}
+.social .sub{color:#EFE7CF;margin-inline:auto}
+.social .ig-big{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 18px;max-width:560px;min-height:76px;padding:16px 28px;border-radius:999px;background:linear-gradient(92deg,#833AB4,#FD1D1D 55%,#FCB045);color:#fff;font-weight:900;font-size:clamp(20px,4.6vw,27px);box-shadow:0 20px 42px rgba(253,29,29,.38);transition:transform .16s}
+.social .ig-big:hover{transform:translateY(-3px) scale(1.01)}
+.social .ig-big small{display:block;font-size:15px;font-weight:700;direction:ltr;letter-spacing:.4px}
+.social .ig-ic{flex:0 0 52px;width:52px;height:52px;border-radius:16px;border:3px solid #fff;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.16)}
+.socialgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:0 auto}
+.socbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 12px 16px;border-radius:28px;background:rgba(255,248,230,.08);border:1.5px solid rgba(227,197,101,.45);color:#FFF8E6;font-weight:900;font-size:18px;min-height:118px;justify-content:center;transition:transform .16s,background .16s}
+a.socbtn:hover{transform:translateY(-4px);background:rgba(255,201,60,.16)}
+.socbtn .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;margin-bottom:6px;border:1px solid rgba(255,255,255,.5)}
+.socbtn small{font-size:12px;font-weight:700;color:var(--goldsoft);direction:ltr;line-height:1.7;white-space:nowrap;letter-spacing:-.3px}
+.socbtn .note{font-size:12.5px;font-weight:500;color:#D8E4D2;direction:rtl}
+@media(max-width:640px){.social{padding:32px 18px}.socialgrid{grid-template-columns:repeat(2,1fr)}.socbtn{font-size:16.5px;min-height:112px}}
+</style>
+<section class="social" id="social" style="padding-top:38px">
+  <span class="eyebrow">📱 پیج و کانال‌های کلینیک رشد</span>
+  <h2>ما را در <span class="accent">اینستاگرام</span> دنبال کنید</h2>
+  <p class="sub">آموزش روزانه رشد قد، رضایت مادرها و نتایج دوره در پیج اینستاگرام؛ کانال‌های ما در بله، تلگرام، روبیکا و ایتا هم اینجاست.</p>
+  <a class="ig-big" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">
+    <span class="ig-ic">📷</span>
+    <span>وارد اینستاگرام شو<small>@Porkar.kids</small></span>
+  </a>
+  <div class="socialgrid">
+    <a class="socbtn" href="https://ble.ir/clinicroshdd" target="_blank" rel="noopener"><span class="ic" style="background:#1FA89A">💬</span>کانال بله<small>ble.ir/clinicroshdd</small></a>
+    <a class="socbtn" href="https://t.me/Clinicroshdd" target="_blank" rel="noopener"><span class="ic" style="background:#229ED9">✈️</span>کانال تلگرام<small>@Clinicroshdd</small></a>
+    <a class="socbtn" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener"><span class="ic" style="background:#7B61D6">🟣</span>کانال روبیکا<small>rubika.ir/clinic_roshdd</small></a>
+    <a class="socbtn" href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener"><span class="ic" style="background:#E85D3D">🟠</span>کانال ایتا<small>eitaa.com/Porkarkids</small></a>
+    <div class="socbtn"><span class="ic" style="background:#B04FE0">🎬</span>روبینو<small>Porkarkids</small><span class="note">در اپ روبیکا، بخش روبینو جستجو کنید</span></div>
+    <a class="socbtn" href="https://wa.me/989333118571" target="_blank" rel="noopener"><span class="ic" style="background:#1FAF57">🟢</span>واتساپ پشتیبانی<small>09333118571</small></a>
+  </div>
+</section>
 <style>
 /* ---------- why course ---------- */
 .why{position:relative;background:radial-gradient(440px 280px at 100% 0%,rgba(255,201,60,.34),transparent 62%),radial-gradient(400px 300px at 0% 100%,rgba(43,179,163,.24),transparent 62%),linear-gradient(165deg,#FFFDF6,#FBF3DC);border:1.5px solid #E7D48F;border-radius:42px;padding:42px 38px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
@@ -810,7 +847,15 @@ footer a{color:#FFE9A8;font-weight:800}
 <footer>
   <div class="flogo">🌱 کلینیک رشد</div>
   <p>افزایش قد کودک ۲ تا ۱۸ سال — خواب، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی؛<br>بدون داروی شیمیایی، هورمونی و کورتون.</p>
-  <p style="margin-top:12px"><b>قد، صبر نمی‌کنه!</b> &nbsp;•&nbsp; اینستاگرام: <a href="https://instagram.com/porkar.kids" target="_blank" rel="noopener" dir="ltr">porkar.kids</a> &nbsp;•&nbsp; <a href="tel:+989333118571" dir="ltr">09333118571</a></p>
+  <p style="margin-top:12px"><b>قد، صبر نمی‌کنه!</b> &nbsp;•&nbsp; <a href="tel:+989333118571" dir="ltr">09333118571</a></p>
+  <p style="margin-top:10px;line-height:2.3">
+    📷 اینستاگرام: <a href="https://instagram.com/porkar.kids" target="_blank" rel="noopener" dir="ltr">@Porkar.kids</a><br>
+    💬 بله: <a href="https://ble.ir/clinicroshdd" target="_blank" rel="noopener" dir="ltr">ble.ir/clinicroshdd</a> &nbsp;•&nbsp;
+    ✈️ تلگرام: <a href="https://t.me/Clinicroshdd" target="_blank" rel="noopener" dir="ltr">@Clinicroshdd</a><br>
+    🟣 روبیکا: <a href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener" dir="ltr">rubika.ir/clinic_roshdd</a> &nbsp;•&nbsp;
+    🟠 ایتا: <a href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener" dir="ltr">eitaa.com/Porkarkids</a> &nbsp;•&nbsp;
+    🎬 روبینو: <span dir="ltr">Porkarkids</span>
+  </p>
 </footer>
 
 <!-- ۱۳) نوار چسبان پایین -->
