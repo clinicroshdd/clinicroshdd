@@ -44,6 +44,24 @@
   window.trackEvent = function (name, params) {
     try { gtag('event', name, params || {}); } catch (e) {}
   };
+  /* lead channel: utm_source on landing (or referrer), kept for the session so
+     every form submission records which channel the mother came from */
+  window.leadChannel = (function () {
+    try {
+      var q = (new URLSearchParams(location.search).get('utm_source') || '')
+        .toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+      if (q) { sessionStorage.setItem('leadChannel', q); return q; }
+      var s = sessionStorage.getItem('leadChannel');
+      if (s) return s;
+      var m = (document.referrer || '').match(/instagram|facebook|ble\.ir|t\.me|rubika|eitaa/);
+      if (m) {
+        var v = m[0] === 'ble.ir' ? 'bale' : m[0] === 't.me' ? 'telegram' : m[0];
+        sessionStorage.setItem('leadChannel', v);
+        return v;
+      }
+    } catch (e) {}
+    return '';
+  })();
   window.addEventListener('hashchange', function () {
     gtag('event', 'page_view', {
       page_path: location.pathname + location.hash,
@@ -1119,7 +1137,7 @@ var AUTO_LOG_URL="https://script.google.com/macros/s/AKfycbztRY8wXDpaCNlbVSIkm1m
 function logConsult(source,override){
  try{
   var d=override||formData();
-  var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:d.gender||"",birth:d.birth||"",age:d.age||"",height:(d.height?d.height+" سانتی‌متر":""),weight:(d.weight?d.weight+" کیلوگرم":""),source:source};
+  var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:d.gender||"",birth:d.birth||"",age:d.age||"",height:(d.height?d.height+" سانتی‌متر":""),weight:(d.weight?d.weight+" کیلوگرم":""),source:source+(window.leadChannel?" | از: "+window.leadChannel:"")};
   fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
  }catch(e){}
 }
