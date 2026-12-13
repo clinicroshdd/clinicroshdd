@@ -524,6 +524,19 @@ footer a{color:#FFE9A8;font-weight:800}
 .quickconsult .qc-err.show{display:block}
 .quickconsult .qc-ok{display:none;color:var(--emerald);font-weight:900;margin-top:12px;font-size:17px}
 .quickconsult .qc-ok.show{display:block}
+/* ---------- quick consult popup ---------- */
+.qcpop{position:fixed;inset-inline:14px;bottom:86px;z-index:120;background:linear-gradient(120deg,#FFF3D6,#FFE9A8);border:1.5px solid #E3C565;border-radius:28px;padding:22px;box-shadow:0 24px 60px rgba(11,61,46,.35);transform:translateY(24px);opacity:0;pointer-events:none;transition:.35s;max-width:520px;margin-inline:auto}
+.qcpop.show{transform:none;opacity:1;pointer-events:auto}
+.qcpop h3{font-size:20px;margin-bottom:4px;color:var(--ink)}
+.qcpop p{color:#5A4A12;font-size:14.5px;margin-bottom:12px}
+.qcpop form{display:flex;gap:8px;flex-wrap:wrap}
+.qcpop input{flex:1 1 140px;padding:13px 16px;border-radius:999px;border:1.5px solid #D9BE6A;font:inherit;font-size:15.5px;background:#FFFDF6;color:var(--ink)}
+.qcpop button[type=submit]{padding:13px 24px;border-radius:999px;border:0;background:var(--emerald);color:#FFE9A8;font:inherit;font-weight:900;cursor:pointer;min-height:50px}
+.qcpop .qc-close{position:absolute;top:10px;inset-inline-end:14px;background:none;border:0;font-size:22px;cursor:pointer;color:#5A4A12;line-height:1}
+.qcpop .qc-err{display:none;color:#B3261E;font-weight:700;margin-top:8px;font-size:14px}
+.qcpop .qc-err.show{display:block}
+.qcpop .qc-ok{display:none;color:var(--emerald);font-weight:900;margin-top:10px}
+.qcpop .qc-ok.show{display:block}
 /* ---------- responsive ---------- */
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}
@@ -663,8 +676,10 @@ footer a{color:#FFE9A8;font-weight:800}
       <span class="tag">کمترین دوره: ۲ ماهه</span>
       <span class="tag">نهایت ۳ دوره نیاز است</span>
       <span class="tag">بعد از آن مکمل نمی‌خواهد</span>
+      <span class="tag">یعنی روزی حدود ۱۵۳ هزار تومان برای رشد فرزندتان</span>
     </div>
     <button class="buybtn" id="buy" type="button" aria-expanded="false" aria-controls="buyform">می‌خوام دوره رو تهیه کنم ✅</button>
+    <p style="text-align:center;margin-top:12px"><a href="#consult" style="color:#FFE9A8;font-weight:800">هنوز مطمئن نیستی؟ اول مشاوره رایگان بگیر، بعد تصمیم بگیر ←</a></p>
     <div class="microtrust"><span>✅ سیب سلامت و مجوزات</span><span>🍬 بدون داروی شیمیایی و هورمونی</span><span>💬 پشتیبانی واقعی: 09333118571</span><span>👨‍👩‍👧 بیش از ۸۰۰۰ پرونده موفق</span></div>
     <form class="buyform" id="buyform" novalidate>
       <div class="stmt">تمام توضیحات دوره را خواندم، می‌خواهم دوره را تهیه کنم</div>
@@ -871,7 +886,8 @@ footer a{color:#FFE9A8;font-weight:800}
       <div><label for="fHeight">قد فعلی (سانتی‌متر)</label><input id="fHeight" required inputmode="decimal" placeholder="مثلاً ۱۲۵"></div>
       <div><label for="fWeight">وزن فعلی (کیلوگرم)</label><input id="fWeight" required inputmode="decimal" placeholder="مثلاً ۲۴"></div>
     </div>
-    <button class="btn btn-emerald" id="submitConsult" type="submit" style="width:100%;margin-top:8px">ثبت مشاوره</button>
+    <button class="btn btn-emerald" id="submitConsult" type="submit" style="width:100%;margin-top:8px">ثبت مشاوره رایگان</button>
+    <p style="text-align:center;color:var(--mut);font-size:13.5px;margin-top:10px">🔒 شماره‌ت فقط برای تماس مشاوره‌ست؛ به هیچ‌کس داده نمی‌شه.</p>
     <div class="form-msg" id="sendSuccess" style="margin-top:16px">درخواست مشاوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
   </form>
 </section>
@@ -910,10 +926,22 @@ footer a{color:#FFE9A8;font-weight:800}
 </footer>
 
 <!-- ۱۳) نوار چسبان پایین -->
+<div class="qcpop" id="qcPop" role="dialog" aria-label="مشاوره سریع">
+  <button class="qc-close" id="qcClose" type="button" aria-label="بستن">✕</button>
+  <h3>قبل از رفتن، یه مشاوره رایگان بگیر 📞</h3>
+  <p>فقط اسم و شماره‌ت رو بذار؛ خودمون تماس می‌گیریم و شرایط قد فرزندت رو بررسی می‌کنیم.</p>
+  <form id="popForm" novalidate>
+    <input id="popName" placeholder="اسمت" autocomplete="name" aria-label="نام">
+    <input id="popPhone" placeholder="شماره موبایل 09xxxxxxxxx" inputmode="tel" autocomplete="tel" aria-label="شماره تماس">
+    <button type="submit" id="submitPop">تماس بگیرید</button>
+  </form>
+  <div class="qc-err" id="popErr"></div>
+  <div class="qc-ok" id="popSuccess">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+</div>
 <div class="sticky">
-  <a class="s1" href="#buy">🛒 تهیه دوره</a>
+  <a class="s1" href="#consult">💬 مشاوره رایگان</a>
   <a class="s2" href="#faq">❓ سوالات متداول</a>
-  <a class="s3" href="#consult">مشاوره رایگان</a>
+  <a class="s3" href="#buy">🛒 تهیه دوره</a>
 </div>
 
 <script>
@@ -1127,7 +1155,7 @@ $("quickForm").addEventListener("submit",function(e){
  if(!/^09\d{9}$/.test(phone)){err.textContent="شماره موبایل معتبر بنویس؛ ۱۱ رقمی با ۰۹.";err.classList.add("show");$("quickPhone").focus();return}
  var btn=$("submitQuick");if(btn.disabled)return;btn.disabled=true;
  logConsult("مشاوره سریع سایت",{name:name,phone:phone});
- trackEvent("quick_consult_submit",{});
+ trackEvent("quick_consult_submit",{placement:"strip"});
  $("quickSuccess").classList.add("show");
 });
 
@@ -1191,6 +1219,38 @@ document.addEventListener('click', function (e) {
     trackEvent('outbound_click', { destination: dest });
   }
 });
+/* quick consult popup: once per session, after 45s or 55% scroll */
+(function(){
+  var pop=document.getElementById('qcPop'); if(!pop) return;
+  var shown=false;
+  function done(){ try{return sessionStorage.getItem('qcDone')==='1'}catch(e){return false} }
+  function mark(){ try{sessionStorage.setItem('qcDone','1')}catch(e){} }
+  function show(){
+    if(shown||done())return; shown=true; mark();
+    pop.classList.add('show'); trackEvent('popup_show',{});
+  }
+  document.getElementById('qcClose').addEventListener('click',function(){
+    pop.classList.remove('show'); trackEvent('popup_close',{});
+  });
+  setTimeout(show,45000);
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    if(d.scrollHeight>0 && (window.scrollY+window.innerHeight)/d.scrollHeight>0.55) show();
+  },{passive:true});
+  document.getElementById('popForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=document.getElementById('popErr'); err.classList.remove('show');
+    var name=document.getElementById('popName').value.trim();
+    var phone=String(document.getElementById('popPhone').value||'').replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[\s-]/g,'');
+    if(!name){err.textContent='اسمت را بنویس.';err.classList.add('show');return}
+    if(!/^09\d{9}$/.test(phone)){err.textContent='شماره موبایل معتبر بنویس؛ ۱۱ رقمی با ۰۹.';err.classList.add('show');return}
+    var btn=document.getElementById('submitPop'); if(btn.disabled)return; btn.disabled=true;
+    if(window.logConsult) logConsult('مشاوره سریع سایت',{name:name,phone:phone});
+    trackEvent('quick_consult_submit',{placement:'popup'});
+    document.getElementById('popSuccess').classList.add('show');
+    setTimeout(function(){pop.classList.remove('show')},3500);
+  });
+})();
 </script>
 </body>
 </html>
