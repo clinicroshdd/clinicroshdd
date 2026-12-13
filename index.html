@@ -302,6 +302,7 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
   </form>
   <div class="qc-err" id="quickErr"></div>
   <div class="qc-ok" id="quickSuccess">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+    <div class="nextsteps" id="ns-quickSuccess"></div>
 </section>
 
 <!-- آدرس پیج و کانال‌ها -->
@@ -555,6 +556,14 @@ footer a{color:#FFE9A8;font-weight:800}
 .qcpop .qc-err.show{display:block}
 .qcpop .qc-ok{display:none;color:var(--emerald);font-weight:900;margin-top:10px}
 .qcpop .qc-ok.show{display:block}
+/* ---------- post-submit next steps ---------- */
+.nextsteps{display:none;margin-top:16px;background:#FFFDF6;border:1.5px solid #E3C565;border-radius:24px;padding:20px;text-align:right}
+.nextsteps.show{display:block}
+.nextsteps h4{font-size:18px;margin-bottom:6px;color:var(--ink)}
+.nextsteps p{color:var(--mut);font-size:14.5px;margin-bottom:14px}
+.nextsteps a{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;color:var(--ink);font-weight:800;text-decoration:none}
+.nextsteps a small{display:block;color:var(--mut);font-weight:600;font-size:13px;margin-top:2px}
+.nextsteps a .ns-ic{font-size:24px}
 /* ---------- responsive ---------- */
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}
@@ -708,6 +717,7 @@ footer a{color:#FFE9A8;font-weight:800}
       <input id="buyPhone" required inputmode="tel" placeholder="09xxxxxxxxx" autocomplete="tel">
       <button class="btn btn-coral" type="submit" id="submitBuy">ثبت درخواست خرید دوره</button>
       <div class="form-msg" id="buySuccess" style="margin-top:16px">درخواست خرید دوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+    <div class="nextsteps" id="ns-buySuccess"></div>
     </form>
   </div>
 </section>
@@ -907,6 +917,7 @@ footer a{color:#FFE9A8;font-weight:800}
     <button class="btn btn-emerald" id="submitConsult" type="submit" style="width:100%;margin-top:8px">ثبت مشاوره رایگان</button>
     <p style="text-align:center;color:var(--mut);font-size:13.5px;margin-top:10px">🔒 شماره‌ت فقط برای تماس مشاوره‌ست؛ به هیچ‌کس داده نمی‌شه.</p>
     <div class="form-msg" id="sendSuccess" style="margin-top:16px">درخواست مشاوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+    <div class="nextsteps" id="ns-sendSuccess"></div>
   </form>
 </section>
 
@@ -955,6 +966,7 @@ footer a{color:#FFE9A8;font-weight:800}
   </form>
   <div class="qc-err" id="popErr"></div>
   <div class="qc-ok" id="popSuccess">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+    <div class="nextsteps" id="ns-popSuccess"></div>
 </div>
 <div class="sticky">
   <a class="s1" href="#consult">💬 مشاوره رایگان</a>
@@ -1160,7 +1172,7 @@ $("buyform").addEventListener("submit",function(e){
  var btn=$("submitBuy");if(btn.disabled)return;btn.disabled=true;
  logConsult("خرید دوره — توضیحات دوره را خواندم، می‌خواهم دوره را تهیه کنم",{name:name,phone:phone});
  trackEvent("buy_submit",{});
- $("buySuccess").classList.add("show");
+ $("buySuccess").classList.add("show"); if(window.showNextSteps)showNextSteps("buySuccess");
  $("buySuccess").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
 });
 
@@ -1174,7 +1186,7 @@ $("quickForm").addEventListener("submit",function(e){
  var btn=$("submitQuick");if(btn.disabled)return;btn.disabled=true;
  logConsult("مشاوره سریع سایت",{name:name,phone:phone});
  trackEvent("quick_consult_submit",{placement:"strip"});
- $("quickSuccess").classList.add("show");
+ $("quickSuccess").classList.add("show"); if(window.showNextSteps)showNextSteps("quickSuccess");
 });
 
 /* consult form */
@@ -1196,7 +1208,7 @@ $("consultForm").addEventListener("submit",function(e){
  var btn=$("submitConsult");if(btn.disabled)return;btn.disabled=true;
  logConsult("سایت");
  trackEvent("consult_submit",{});
- $("sendSuccess").classList.add("show");
+ $("sendSuccess").classList.add("show"); if(window.showNextSteps)showNextSteps("sendSuccess");
  $("sendSuccess").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
 });
 </script>
@@ -1237,6 +1249,20 @@ document.addEventListener('click', function (e) {
     trackEvent('outbound_click', { destination: dest });
   }
 });
+/* post-submit next steps: guide mother to calculator/FAQ/supplements before the call */
+window.showNextSteps=function(sid){
+  var box=document.getElementById('ns-'+sid); if(!box||box.classList.contains('show'))return;
+  box.innerHTML='<h4>تا وقتی تماس می‌گیریم، اینا رو ببین 👇</h4>'
+    +'<p>شرایط رشد قد فرزندت رو بهتر بشناس تا موقع مشاوره، با خیال راحت تصمیم بگیری.</p>'
+    +'<a href="#calculator" data-cta="post-calculator"><span class="ns-ic">📏</span><span>صدک قد فرزندت رو حساب کن<small>ببین از هر ۱۰۰ کودک هم‌سن، چند نفر بلندترن</small></span></a>'
+    +'<a href="#faq" data-cta="post-faq"><span class="ns-ic">❓</span><span>سوالات متداول مادرها<small>عوارض، نتیجه، سن مناسب و هزینه</small></span></a>'
+    +'<a href="#supplements" data-cta="post-supplements"><span class="ns-ic">🌱</span><span>مکمل‌های ما رو بشناس<small>طبیعی و شخصی‌سازی‌شده برای بدن فرزندت</small></span></a>'
+    +'<a href="#course" data-cta="post-course"><span class="ns-ic">🎓</span><span>توضیحات دوره سلنیوم پلاس<small>خواب، تغذیه، ورزش و مکمل در یک دوره</small></span></a>';
+  box.classList.add('show');
+  box.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){trackEvent('post_submit_click',{target:a.getAttribute('data-cta')})})});
+  var pop=document.getElementById('qcPop');
+  if(sid==='popSuccess'&&pop){pop.style.maxHeight='86vh';pop.style.overflowY='auto'}
+};
 /* quick consult popup: once per session, after 45s or 55% scroll */
 (function(){
   var pop=document.getElementById('qcPop'); if(!pop) return;
@@ -1265,8 +1291,8 @@ document.addEventListener('click', function (e) {
     var btn=document.getElementById('submitPop'); if(btn.disabled)return; btn.disabled=true;
     if(window.logConsult) logConsult('مشاوره سریع سایت',{name:name,phone:phone});
     trackEvent('quick_consult_submit',{placement:'popup'});
-    document.getElementById('popSuccess').classList.add('show');
-    setTimeout(function(){pop.classList.remove('show')},3500);
+    document.getElementById('popSuccess').classList.add('show'); if(window.showNextSteps)showNextSteps('popSuccess');
+    /* stay open so mother can read next steps; close button dismisses */
   });
 })();
 </script>
