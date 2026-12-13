@@ -87,7 +87,7 @@ body{font-family:Vazirmatn,Tahoma,Arial,sans-serif;background:var(--cream);color
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-section{padding:64px 0 8px;scroll-margin-top:92px}
+section{padding:46px 0 6px;scroll-margin-top:92px}
 /* ---------- header ---------- */
 header{position:sticky;top:0;z-index:80;background:rgba(11,61,46,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(227,197,101,.45);box-shadow:0 12px 30px rgba(11,61,46,.28)}
 .nav{display:flex;align-items:center;gap:18px;padding:13px 0;color:#FFF8E6}
@@ -141,7 +141,7 @@ body.drawer-open .side-drawer{transform:translateX(0)}
  radial-gradient(520px 420px at 4% 108%,rgba(43,179,163,.28),transparent 62%),
  radial-gradient(340px 260px at 62% 112%,rgba(255,122,89,.20),transparent 62%),
  linear-gradient(165deg,#082E22 0%,var(--emerald) 46%,#0F5240 100%);
- color:#FFF8E6;padding:58px 0 74px;overflow:hidden}
+ color:#FFF8E6;padding:46px 0 64px;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -10% -120px -10%;height:180px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(227,197,101,.65);color:var(--goldsoft);background:rgba(255,248,230,.07);border-radius:999px;padding:5px 18px;font-weight:800;font-size:14px}
@@ -192,13 +192,26 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
 .tl-lic{background:#EEF6F0;color:var(--emerald);border:1.5px solid #BFE0CD}
 .tl-tel{background:#FBF0CC;color:#7A5E08;border:1.5px solid #E7D48F;direction:ltr}
 
+
+.ic-svg{width:1.15em;height:1.15em;flex:0 0 auto;vertical-align:-.22em}
+.ic .ic-svg,.ig-ic .ic-svg{width:26px;height:26px;vertical-align:0}
+.expbtn .ic .ic-svg{width:34px;height:34px}
+.get .ic .ic-svg{width:34px;height:34px}
+.logo .mark .ic-svg,.drawer-head .mark .ic-svg{width:24px;height:24px;color:var(--gold2)}
+.drawer-links a .ic .ic-svg{width:22px;height:22px;color:var(--emerald)}
+.side-rail a .ic .ic-svg{width:22px;height:22px}
+.tstat .ic .ic-svg{width:26px;height:26px;color:var(--emerald)}
+.why-card .ic .ic-svg,.chem-card .ic .ic-svg{width:28px;height:28px;color:var(--emerald)}
+.socbtn .ic .ic-svg{width:26px;height:26px;color:#fff}
+.ns-ic .ic-svg{width:24px;height:24px;color:var(--emerald)}
+.eyebrow .ic-svg{width:17px;height:17px}
 </style>
 </head>
 <body>
 
 <header><div class="wrap nav">
   <button class="burger" id="burgerBtn" type="button" aria-label="باز کردن منوی کناری" aria-expanded="false" aria-controls="sideDrawer"><span></span><span></span><span></span></button>
-  <a class="logo" href="#top"><span class="mark">🌱</span><span>کلینیک رشد<small>افزایش قد کودک ۲ تا ۱۸ سال</small></span></a>
+  <a class="logo" href="#top"><span class="mark"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg></span><span>کلینیک رشد<small>افزایش قد کودک ۲ تا ۱۸ سال</small></span></a>
   <nav>
     <a href="#course">دوره</a>
     <a href="#faq">سوالات متداول</a>
@@ -212,50 +225,50 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="side-drawer" id="sideDrawer" aria-hidden="true" aria-label="منوی کناری">
   <div class="drawer-head">
-    <span class="mark">🌱</span>
+    <span class="mark"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg></span>
     <span><b>کلینیک رشد</b><small>افزایش قد کودک ۲ تا ۱۸ سال</small></span>
     <button class="drawer-close" id="drawerClose" type="button" aria-label="بستن منو">✕</button>
   </div>
   <nav class="drawer-links">
-    <a class="hot" href="#buy"><span class="ic">🛒</span><span>تهیه دوره<small>دوره‌های سلنیوم پلاس</small></span></a>
-    <a href="#supplements"><span class="ic">🍬</span><span>مکمل‌ها<small>توضیحات مکمل‌های غذایی</small></span></a>
-    <a href="#faq"><span class="ic">❓</span><span>سوالات متداول<small>جواب سوال‌های پرتکرار</small></span></a>
-    <a href="#calculator"><span class="ic">📏</span><span>ماشین‌حساب قد<small>قد بچه‌ام نسبت به میانگین؟</small></span></a>
-    <a href="#results"><span class="ic">💬</span><span>رضایت مادران<small>تجربه خانواده‌های کلینیک</small></span></a>
-    <a href="#support"><span class="ic">🎧</span><span>پشتیبانی<small>واتساپ، بله، روبیکا و ایتا</small></span></a>
-    <a href="#consult"><span class="ic">🩺</span><span>مشاوره رایگان<small>فرم مشاوره را پر کنید</small></span></a>
-    <a href="#articles"><span class="ic">📚</span><span>مقاله‌ها<small>مطالب آموزشی رشد قد</small></span></a>
+    <a class="hot" href="#buy"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span><span>تهیه دوره<small>دوره‌های سلنیوم پلاس</small></span></a>
+    <a href="#supplements"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg></span><span>مکمل‌ها<small>توضیحات مکمل‌های غذایی</small></span></a>
+    <a href="#faq"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span><span>سوالات متداول<small>جواب سوال‌های پرتکرار</small></span></a>
+    <a href="#calculator"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v3.8M15 9v3M19 9v3.8"/></svg></span><span>ماشین‌حساب قد<small>قد بچه‌ام نسبت به میانگین؟</small></span></a>
+    <a href="#results"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span><span>رضایت مادران<small>تجربه خانواده‌های کلینیک</small></span></a>
+    <a href="#support"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/><path d="M20 20a3 3 0 0 1-3 2h-3"/></svg></span><span>پشتیبانی<small>واتساپ، بله، روبیکا و ایتا</small></span></a>
+    <a href="#consult"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a4.5 4.5 0 0 0 9 0V3"/><path d="M9.5 12.5V16a4.5 4.5 0 0 0 9 0v-1.5"/><circle cx="18.5" cy="11" r="2.3"/><path d="M4 3h2M12 3h2"/></svg></span><span>مشاوره رایگان<small>فرم مشاوره را پر کنید</small></span></a>
+    <a href="#articles"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5M20 18H6.5"/></svg></span><span>مقاله‌ها<small>مطالب آموزشی رشد قد</small></span></a>
   </nav>
   <div class="drawer-phone">
-    <a href="tel:+989333118571">📞 <span class="num">09333118571</span></a>
+    <a href="tel:+989333118571"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg> <span class="num">09333118571</span></a>
     <p>پشتیبانی کلینیک رشد؛ برای مشاوره و تهیه دوره</p>
   </div>
 </aside>
 <nav class="side-rail" aria-label="منوی کناری سریع">
-  <a href="#buy"><span class="ic">🛒</span>تهیه دوره</a>
-  <a href="#supplements"><span class="ic">🍬</span>مکمل‌ها</a>
-  <a href="#faq"><span class="ic">❓</span>سوالات</a>
-  <a href="#calculator"><span class="ic">📏</span>محاسبه قد</a>
-  <a href="#results"><span class="ic">💬</span>رضایت</a>
-  <a href="#support"><span class="ic">🎧</span>پشتیبانی</a>
-  <a href="#consult"><span class="ic">🩺</span>مشاوره</a>
-  <a href="#articles"><span class="ic">📚</span>مقاله‌ها</a>
+  <a href="#buy"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>تهیه دوره</a>
+  <a href="#supplements"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg></span>مکمل‌ها</a>
+  <a href="#faq"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span>سوالات</a>
+  <a href="#calculator"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v3.8M15 9v3M19 9v3.8"/></svg></span>محاسبه قد</a>
+  <a href="#results"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>رضایت</a>
+  <a href="#support"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.6"/><rect x="17" y="14" width="4" height="6" rx="1.6"/><path d="M20 20a3 3 0 0 1-3 2h-3"/></svg></span>پشتیبانی</a>
+  <a href="#consult"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v5a4.5 4.5 0 0 0 9 0V3"/><path d="M9.5 12.5V16a4.5 4.5 0 0 0 9 0v-1.5"/><circle cx="18.5" cy="11" r="2.3"/><path d="M4 3h2M12 3h2"/></svg></span>مشاوره</a>
+  <a href="#articles"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5M20 18H6.5"/></svg></span>مقاله‌ها</a>
 </nav>
 
 
 <!-- ۲) هیرو -->
 <div class="hero" id="top">
-  <span class="star" style="top:44px;inset-inline-start:6%">✦</span>
-  <span class="star" style="top:150px;inset-inline-end:4%;font-size:19px;color:var(--coral)">✦</span>
+  <span class="star" style="top:44px;inset-inline-start:6%"></span>
+  <span class="star" style="top:150px;inset-inline-end:4%;font-size:19px;color:var(--coral)"></span>
   <span class="blob" style="width:52px;height:52px;background:rgba(255,201,60,.32);bottom:150px;inset-inline-start:3%"></span>
     <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">✦ کلینیک رشد کودک، ۲ تا ۱۸ سال</span>
+      <span class="eyebrow"> کلینیک رشد کودک، ۲ تا ۱۸ سال</span>
       <h1>قد، <span class="gold">صبر نمی‌کنه</span><span class="dot">!</span></h1>
       <p class="subline">افزایش قد فرزندتان با روش <b>طبیعی و شخصی‌سازی‌شده</b>؛ خواب درست، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی — <b>بدون داروی شیمیایی و هورمونی</b>.</p>
       <div class="herobtns">
-        <a class="btn btn-gold" href="#consult">💬 مشاوره رایگان بگیر</a>
-        <a class="btn btn-ghost" href="#buy">🛒 تهیه دوره</a>
+        <a class="btn btn-gold" href="#consult"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> مشاوره رایگان بگیر</a>
+        <a class="btn btn-ghost" href="#buy"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg> تهیه دوره</a>
       </div>
       <p class="heromicro">اول رایگان مشاوره بگیر، شرایط قد فرزندت را بشنو، بعد با خیال راحت تصمیم بگیر.</p>
       <div class="badges">
@@ -267,8 +280,8 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
     </div>
     <div class="arch-wrap">
       <div class="arch"><img src="assets/hero.jpg" alt="مادر و کودک شاد در کلینیک رشد"></div>
-      <div class="float-card fc1">🌙 خواب + تغذیه + ورزش<small>چهار قدم ساده، در خانه</small></div>
-      <div class="float-card fc2">⭐ رضایت مادرها<small>در هایلایت‌های Porkar.kids</small></div>
+      <div class="float-card fc1"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> خواب + تغذیه + ورزش<small>چهار قدم ساده، در خانه</small></div>
+      <div class="float-card fc2"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> رضایت مادرها<small>در هایلایت‌های Porkar.kids</small></div>
     </div>
   </div>
 </div>
@@ -276,74 +289,38 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
 <div class="wrap">
 <!-- ۳) نوار اعتماد -->
 <div class="trust">
-  <div class="tt">🤝 چرا مادرها به کلینیک رشد اعتماد می‌کنن؟</div>
+  <div class="tt"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.7-3.4 3-5 6-5s5.3 1.6 6 5"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M17.8 15.3c1.8.6 2.9 2 3.2 4.2"/></svg> چرا مادرها به کلینیک رشد اعتماد می‌کنن؟</div>
   <div class="trustgrid">
-    <div class="tstat"><div class="ic">🌱</div><b>۸+ سال سابقه</b><span>از سال ۹۷ کنار والدین در مسیر رشد</span></div>
-    <div class="tstat"><div class="ic">👨‍👩‍👧</div><b>۸۰۰۰+ پرونده</b><span>پرونده موفق رشد قد کودکان</span></div>
-    <a class="tstat" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><div class="ic">✅</div><b>سیب سلامت و مجوزات</b><span>مجوزها را در هایلایت «مجوزات» پیج ببینید</span></a>
-    <div class="tstat"><div class="ic">🍬</div><b>بدون داروی شیمیایی و هورمونی</b><span>بدون کورتون؛ فقط مکمل غذایی</span></div>
-    <a class="tstat" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><div class="ic">💬</div><b>رضایت مادران</b><span>هایلایت‌های رضایت و نتایج دوره در Porkar.kids</span></a>
+    <div class="tstat"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg></div><b>۸+ سال سابقه</b><span>از سال ۹۷ کنار والدین در مسیر رشد</span></div>
+    <div class="tstat"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.7-3.4 3-5 6-5s5.3 1.6 6 5"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M17.8 15.3c1.8.6 2.9 2 3.2 4.2"/></svg></div><b>۸۰۰۰+ پرونده</b><span>پرونده موفق رشد قد کودکان</span></div>
+    <a class="tstat" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></div><b>سیب سلامت و مجوزات</b><span>مجوزها را در هایلایت «مجوزات» پیج ببینید</span></a>
+    <div class="tstat"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg></div><b>بدون داروی شیمیایی و هورمونی</b><span>بدون کورتون؛ فقط مکمل غذایی</span></div>
+    <a class="tstat" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><b>رضایت مادران</b><span>هایلایت‌های رضایت و نتایج دوره در Porkar.kids</span></a>
   </div>
   <div class="trustlinks">
-    <a class="tl-ig" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">💬 رضایت مادرها در هایلایت‌های Porkar.kids</a>
-    <a class="tl-lic" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">📜 دیدن مجوزات</a>
-    <a class="tl-tel" href="tel:+989333118571">📞 09333118571</a>
+    <a class="tl-ig" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> رضایت مادرها در هایلایت‌های Porkar.kids</a>
+    <a class="tl-lic" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg> دیدن مجوزات</a>
+    <a class="tl-tel" href="tel:+989333118571"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg> 09333118571</a>
   </div>
 </div>
 
 <!-- مشاوره سریع: فقط اسم و شماره -->
 <section class="quickconsult" id="quick-consult">
-  <h2>نگران قد فرزندتی؟ فقط شماره‌ت رو بذار 📞</h2>
+  <h2>نگران قد فرزندتی؟ فقط شماره‌ت رو بذار <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg></h2>
   <p>مشاوره رایگانه؛ اسم و شماره‌ت رو بنویس، خودمون باهات تماس می‌گیریم و شرایط رشد فرزندت رو بررسی می‌کنیم.</p>
   <form id="quickForm" novalidate>
     <input id="quickName" placeholder="اسمت" autocomplete="name" aria-label="نام">
     <input id="quickPhone" placeholder="شماره موبایل 09xxxxxxxxx" inputmode="tel" autocomplete="tel" aria-label="شماره تماس">
-    <button type="submit" id="submitQuick">تماس بگیرید ☎️</button>
+    <button type="submit" id="submitQuick">تماس بگیرید <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg></button>
   </form>
   <div class="qc-err" id="quickErr"></div>
-  <div class="qc-ok" id="quickSuccess">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+  <div class="qc-ok" id="quickSuccess">ثبت شد <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> به‌زودی باهات تماس می‌گیریم.</div>
     <div class="nextsteps" id="ns-quickSuccess"></div>
 </section>
 
-<!-- آدرس پیج و کانال‌ها -->
-<style>
-.social{margin-top:26px;background:linear-gradient(165deg,#082E22,var(--emerald) 55%,#0F5240);border:1.5px solid rgba(227,197,101,.55);border-radius:42px;padding:38px 34px;box-shadow:var(--shadow);text-align:center;color:#FFF8E6;position:relative;overflow:hidden}
-.social::before{content:"✦";position:absolute;top:18px;inset-inline-start:26px;color:var(--sunny);font-size:24px}
-.social::after{content:"✦";position:absolute;bottom:18px;inset-inline-end:26px;color:var(--coral);font-size:20px}
-.social h2{color:#FFF8E6}
-.social .sub{color:#EFE7CF;margin-inline:auto}
-.social .ig-big{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 18px;max-width:560px;min-height:76px;padding:16px 28px;border-radius:999px;background:linear-gradient(92deg,#833AB4,#FD1D1D 55%,#FCB045);color:#fff;font-weight:900;font-size:clamp(20px,4.6vw,27px);box-shadow:0 20px 42px rgba(253,29,29,.38);transition:transform .16s}
-.social .ig-big:hover{transform:translateY(-3px) scale(1.01)}
-.social .ig-big small{display:block;font-size:15px;font-weight:700;direction:ltr;letter-spacing:.4px}
-.social .ig-ic{flex:0 0 52px;width:52px;height:52px;border-radius:16px;border:3px solid #fff;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.16)}
-.socialgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:0 auto}
-.socbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 12px 16px;border-radius:28px;background:rgba(255,248,230,.08);border:1.5px solid rgba(227,197,101,.45);color:#FFF8E6;font-weight:900;font-size:18px;min-height:118px;justify-content:center;transition:transform .16s,background .16s}
-a.socbtn:hover{transform:translateY(-4px);background:rgba(255,201,60,.16)}
-.socbtn .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;margin-bottom:6px;border:1px solid rgba(255,255,255,.5)}
-.socbtn small{font-size:12px;font-weight:700;color:var(--goldsoft);direction:ltr;line-height:1.7;white-space:nowrap;letter-spacing:-.3px}
-.socbtn .note{font-size:12.5px;font-weight:500;color:#D8E4D2;direction:rtl}
-@media(max-width:640px){.social{padding:32px 18px}.socialgrid{grid-template-columns:repeat(2,1fr)}.socbtn{font-size:16.5px;min-height:112px}}
-</style>
-<section class="social" id="social" style="padding-top:38px">
-  <span class="eyebrow">📱 پیج و کانال‌های کلینیک رشد</span>
-  <h2>ما را در <span class="accent">اینستاگرام</span> دنبال کنید</h2>
-  <p class="sub">آموزش روزانه رشد قد، رضایت مادرها و نتایج دوره در پیج اینستاگرام؛ کانال‌های ما در بله، تلگرام، روبیکا و ایتا هم اینجاست.</p>
-  <a class="ig-big" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">
-    <span class="ig-ic">📷</span>
-    <span>وارد اینستاگرام شو<small>@Porkar.kids</small></span>
-  </a>
-  <div class="socialgrid">
-    <a class="socbtn" href="https://ble.ir/clinicroshdd" target="_blank" rel="noopener"><span class="ic" style="background:#1FA89A">💬</span>کانال بله<small>ble.ir/clinicroshdd</small></a>
-    <a class="socbtn" href="https://t.me/Clinicroshdd" target="_blank" rel="noopener"><span class="ic" style="background:#229ED9">✈️</span>کانال تلگرام<small>@Clinicroshdd</small></a>
-    <a class="socbtn" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener"><span class="ic" style="background:#7B61D6">🟣</span>کانال روبیکا<small>rubika.ir/clinic_roshdd</small></a>
-    <a class="socbtn" href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener"><span class="ic" style="background:#E85D3D">🟠</span>کانال ایتا<small>eitaa.com/Porkarkids</small></a>
-    <div class="socbtn"><span class="ic" style="background:#B04FE0">🎬</span>روبینو<small>Porkarkids</small><span class="note">در اپ روبیکا، بخش روبینو جستجو کنید</span></div>
-    <a class="socbtn" href="https://wa.me/989333118571" target="_blank" rel="noopener"><span class="ic" style="background:#1FAF57">🟢</span>واتساپ پشتیبانی<small>09333118571</small></a>
-  </div>
-</section>
 <style>
 /* ---------- why course ---------- */
-.why{position:relative;background:radial-gradient(440px 280px at 100% 0%,rgba(255,201,60,.34),transparent 62%),radial-gradient(400px 300px at 0% 100%,rgba(43,179,163,.24),transparent 62%),linear-gradient(165deg,#FFFDF6,#FBF3DC);border:1.5px solid #E7D48F;border-radius:42px;padding:42px 38px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
+.why{position:relative;background:radial-gradient(440px 280px at 100% 0%,rgba(255,201,60,.34),transparent 62%),radial-gradient(400px 300px at 0% 100%,rgba(43,179,163,.24),transparent 62%),linear-gradient(165deg,#FFFDF6,#FBF3DC);border:1.5px solid #E7D48F;border-radius:42px;padding:34px 30px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
 .why .sub{margin-inline:auto}
 .whygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 28px;text-align:right}
 .why-card{background:rgba(255,255,255,.94);border:1px solid #EFE3C2;border-radius:28px;padding:29px 20px 24px;box-shadow:inset 0 5px 0 var(--gold2),var(--shadow-sm)}
@@ -359,14 +336,14 @@ a.socbtn:hover{transform:translateY(-4px);background:rgba(255,201,60,.16)}
 @media(max-width:640px){.why{padding:32px 20px;border-radius:34px}.whygrid{grid-template-columns:1fr}.why-card{padding:22px 18px}.whybtns .btn{width:100%}}
 
 /* ---------- explanation buttons / chemical / compare ---------- */
-.explain{margin-top:34px;background:linear-gradient(160deg,#082E22,#104A36 60%,#0F5240);border:1.5px solid rgba(227,197,101,.6);border-radius:42px;padding:36px 30px;box-shadow:0 30px 68px rgba(11,61,46,.34);text-align:center;color:#FFF8E6}
+.explain{margin-top:26px;background:linear-gradient(160deg,#082E22,#104A36 60%,#0F5240);border:1.5px solid rgba(227,197,101,.6);border-radius:42px;padding:30px 26px;box-shadow:0 30px 68px rgba(11,61,46,.34);text-align:center;color:#FFF8E6}
 .explain h2{color:#FFF8E6}.explain h2 .accent,.chem h2 .accent,.compare h2 .accent{white-space:normal}.explain .sub{color:#EFE7CF;margin-inline:auto}
 .expgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
 .expbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(165deg,#FFFDF6,#FBF3DC);color:#104A36;border:2px solid #E7D48F;border-radius:28px;padding:24px 14px;font-weight:900;font-size:18px;line-height:1.7;min-height:132px;box-shadow:0 16px 34px rgba(0,0,0,.25);transition:transform .16s,border-color .16s}
 .expbtn:hover{transform:translateY(-4px);border-color:#C9A227}
 .expbtn .ic{font-size:36px;line-height:1}
 .expbtn small{font-size:13.5px;font-weight:700;color:#5a6b60;line-height:1.7}
-.chem,.compare{position:relative;border-radius:42px;padding:42px 38px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
+.chem,.compare{position:relative;border-radius:42px;padding:34px 30px;box-shadow:var(--shadow);overflow:hidden;text-align:center}
 .chem{background:radial-gradient(440px 280px at 0% 0%,rgba(255,122,89,.22),transparent 62%),linear-gradient(165deg,#FFFDF6,#FFF3E8);border:1.5px solid #F3C6A5}
 .chem .sub,.compare .sub{margin-inline:auto}
 .chemgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 8px;text-align:right}
@@ -392,7 +369,7 @@ table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
  radial-gradient(480px 300px at 100% 0%,rgba(255,201,60,.35),transparent 60%),
  radial-gradient(420px 320px at 0% 100%,rgba(43,179,163,.30),transparent 60%),
  linear-gradient(165deg,#082E22,var(--emerald) 52%,#0F5240);
- border:1px solid rgba(227,197,101,.55);border-radius:42px;padding:44px 38px;color:#FFF8E6;box-shadow:0 34px 75px rgba(11,61,46,.38);overflow:hidden}
+ border:1px solid rgba(227,197,101,.55);border-radius:42px;padding:36px 30px;color:#FFF8E6;box-shadow:0 34px 75px rgba(11,61,46,.38);overflow:hidden}
 .course h2{color:#FFF8E6}
 .course .sub{color:#EFE7CF}
 .course .eyebrow{color:#FFE9A8}
@@ -429,7 +406,7 @@ input:focus,select:focus{outline:3px solid rgba(201,162,39,.35);border-color:var
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
 .box{position:relative;border-radius:32px;padding:34px 20px 28px;color:#fff;text-align:center;transition:transform .16s;box-shadow:var(--shadow);overflow:hidden;min-height:196px}
 .box:hover{transform:translateY(-6px)}
-.box::after{content:"✦";position:absolute;top:14px;inset-inline-end:18px;color:rgba(255,255,255,.75);font-size:19px}
+.box::after{content:"";position:absolute;top:14px;inset-inline-end:18px;color:rgba(255,255,255,.75);font-size:19px}
 .box .ic{font-size:50px;line-height:1.35}
 .box b{display:block;font-size:23px;font-weight:900;margin:6px 0 3px}
 .box p{font-size:14.5px;opacity:.97;line-height:1.85}
@@ -439,7 +416,7 @@ input:focus,select:focus{outline:3px solid rgba(201,162,39,.35);border-color:var
 .b3{background:linear-gradient(155deg,#1FA89A,#146B74)}
 .b4{background:linear-gradient(155deg,#B8911F,var(--gold))}
 /* ---------- faq ---------- */
-.faqwrap{background:linear-gradient(165deg,#FFFDF6,#FBF3DC);border:1.5px solid #E7D48F;border-radius:42px;padding:42px 38px;box-shadow:var(--shadow)}
+.faqwrap{background:linear-gradient(165deg,#FFFDF6,#FBF3DC);border:1.5px solid #E7D48F;border-radius:42px;padding:34px 30px;box-shadow:var(--shadow)}
 .faqchips{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0 24px}
 .faqchips a{background:var(--emerald);color:#FFF3D6;border-radius:999px;padding:12px 22px;font-weight:900;font-size:15.5px;min-height:52px;display:inline-flex;align-items:center;box-shadow:0 12px 26px rgba(11,61,46,.26)}
 .faqchips a:hover{background:var(--emerald3)}
@@ -508,7 +485,7 @@ details p b{color:var(--emerald)}
 .tcard.ig p{color:#EFE7CF;margin:8px 0 18px}
 .fineprint{color:var(--mut);font-size:14px;text-align:center;margin-top:18px}
 /* ---------- support / consult / articles ---------- */
-.support-card{background:linear-gradient(165deg,#082E22,var(--emerald) 55%,#0F5240);border:1px solid rgba(227,197,101,.55);border-radius:42px;padding:42px 38px;color:#FFF8E6;box-shadow:0 30px 68px rgba(11,61,46,.34);text-align:center}
+.support-card{background:linear-gradient(165deg,#082E22,var(--emerald) 55%,#0F5240);border:1px solid rgba(227,197,101,.55);border-radius:42px;padding:34px 30px;color:#FFF8E6;box-shadow:0 30px 68px rgba(11,61,46,.34);text-align:center}
 .support-card h2{color:#FFF8E6}.support-card .sub{color:#EFE7CF;margin-inline:auto}
 .support-card .phone{display:inline-block;font-size:clamp(30px,5vw,42px);font-weight:900;color:#FFE9A8;direction:ltr;margin:14px 0 6px;letter-spacing:1px}
 .msgbtns{display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-top:20px}
@@ -522,7 +499,7 @@ details p b{color:var(--emerald)}
 .art b{color:var(--emerald);font-size:18px;line-height:1.75;display:block}
 .art p{font-size:14.5px;color:var(--mut);margin-top:4px}
 .art .read{color:#8A6D14;font-weight:900;font-size:14.5px;margin-top:10px;display:inline-block}
-footer{background:var(--emerald);color:#EFE7CF;text-align:center;padding:44px 20px 34px;margin-top:70px;border-top:3px solid var(--gold)}
+footer{background:var(--emerald);color:#EFE7CF;text-align:center;padding:36px 20px 30px;margin-top:52px;border-top:3px solid var(--gold)}
 footer .flogo{font-size:24px;font-weight:900;color:#FFF8E6}
 footer a{color:#FFE9A8;font-weight:800}
 /* ---------- sticky ---------- */
@@ -578,8 +555,8 @@ footer a{color:#FFE9A8;font-weight:800}
 @media(max-width:640px){
  .nav nav{display:none}
  .logo{font-size:20px}.nav .buy{margin-inline-start:auto;padding:10px 20px}
- section{padding:48px 0 4px}
- .hero{padding:42px 0 66px}
+ section{padding:34px 0 4px}
+ .hero{padding:36px 0 58px}
  .arch{aspect-ratio:4/4.1}
  .fc1{inset-inline-start:2px}.fc2{inset-inline-end:2px}
  .course,.faqwrap,.support-card{padding:32px 20px;border-radius:34px}
@@ -596,15 +573,15 @@ footer a{color:#FFE9A8;font-weight:800}
 <!-- دکمه‌های توضیحی: همه‌چیز دم دست مادر -->
 <section id="explain">
   <div class="explain">
-    <span class="eyebrow">🧭 قبل از تصمیم، همه توضیحات اینجاست</span>
+    <span class="eyebrow"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-1.8 5.2-5.2 1.8 1.8-5.2z"/></svg> قبل از تصمیم، همه توضیحات اینجاست</span>
     <h2>هر سوالی داری، <span class="accent">با یک ضربه جوابش اینجاست</span></h2>
     <p class="sub">برای اینکه سریع و راحت تصمیم بگیری، دلیل‌های خرید دوره، توضیح داروهای شیمیایی، مقایسه دوره ما، مکمل‌ها و توضیحات کامل دوره را جدا جدا گذاشتیم؛ روی هر دکمه بزن تا همان بخش باز شود.</p>
     <div class="expgrid">
-      <a class="expbtn" href="#why-course"><span class="ic">💛</span>چرا دوره ما رو تهیه کنی؟<small>دلیل‌های روشن خرید دوره</small></a>
-      <a class="expbtn" href="#no-chemical"><span class="ic">🚫</span>چرا داروهای شیمیایی رو مصرف نکنی؟<small>موضع کلینیک، ساده و شفاف</small></a>
-      <a class="expbtn" href="#compare"><span class="ic">⚖️</span>چرا دوره ما بهتره؟<small>مقایسه ساده دو مسیر</small></a>
-      <a class="expbtn" href="#supplements"><span class="ic">🍬</span>توضیحات مکمل‌ها<small>تنقلات ویتامینه، نه دارو</small></a>
-      <a class="expbtn" href="#course"><span class="ic">⭐</span>توضیحات دوره<small>دوره سلنیوم پلاس و قیمت</small></a>
+      <a class="expbtn" href="#why-course"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.3 4 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.6c0 5.7-8 10.9-8 10.9z"/></svg></span>چرا دوره ما رو تهیه کنی؟<small>دلیل‌های روشن خرید دوره</small></a>
+      <a class="expbtn" href="#no-chemical"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg></span>چرا داروهای شیمیایی رو مصرف نکنی؟<small>موضع کلینیک، ساده و شفاف</small></a>
+      <a class="expbtn" href="#compare"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M7 20h10M12 4 5.5 6M12 4l6.5 2"/><path d="m5.5 6-2.3 5a3.4 3.4 0 0 0 4.6 0L5.5 6zM18.5 6l-2.3 5a3.4 3.4 0 0 0 4.6 0L18.5 6z"/></svg></span>چرا دوره ما بهتره؟<small>مقایسه ساده دو مسیر</small></a>
+      <a class="expbtn" href="#supplements"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg></span>توضیحات مکمل‌ها<small>تنقلات ویتامینه، نه دارو</small></a>
+      <a class="expbtn" href="#course"><span class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>توضیحات دوره<small>دوره سلنیوم پلاس و قیمت</small></a>
     </div>
   </div>
 </section>
@@ -612,24 +589,24 @@ footer a{color:#FFE9A8;font-weight:800}
 <!-- چرا دوره ما؟ -->
 <section id="why-course">
   <div class="why">
-    <span class="star" style="top:24px;inset-inline-end:30px">✦</span>
-    <span class="eyebrow dark">💛 قبل از تهیه دوره بخوانید</span>
+    <span class="star" style="top:24px;inset-inline-end:30px"></span>
+    <span class="eyebrow dark"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.3 4 9.6A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.6c0 5.7-8 10.9-8 10.9z"/></svg> قبل از تهیه دوره بخوانید</span>
     <h2>چرا دوره ما رو <span class="accent">تهیه کنی؟</span></h2>
     <p class="sub">چون اینجا نسخه آماده برای همه داده نمی‌شود؛ دوره سلنیوم پلاس برای بدن خود فرزندتان چیده می‌شود و هر چهار بخش رشد، کنار هم و با پشتیبانی جلو می‌رود.</p>
     <div class="whygrid">
-      <div class="why-card"><div class="ic">👅</div><b>مخصوص بدن فرزندتان</b><p>بعد از ثبت‌نام، عکس سطح زبان کودک آنالیز می‌شود و برنامه بر اساس شرایط بدن خودش شخصی‌سازی می‌شود؛ نه یک نسخه ثابت برای همه بچه‌ها.</p></div>
-      <div class="why-card"><div class="ic">🧩</div><b>هر ۴ پارامتر با هم</b><p>خواب، تغذیه، ورزش و مکمل غذایی کنار هم تنظیم می‌شوند تا هیچ بخش مهمی از مسیر رشد جا نماند.</p></div>
-      <div class="why-card"><div class="ic">🍬</div><b>بدون داروی شیمیایی و هورمونی</b><p>در دوره داروی شیمیایی، هورمونی و کورتونی داده نمی‌شود؛ فقط مکمل غذایی شخصی‌سازی‌شده و برنامه خواب، تغذیه و ورزش.</p></div>
-      <div class="why-card"><div class="ic">🏠</div><b>همه‌چیز در خانه و آنلاین</b><p>فیلم حرکات ورزشی افزایش قد در منزل را می‌گیرید، کارها آنلاین انجام می‌شود و مکمل‌ها به سراسر ایران ارسال می‌شوند.</p></div>
-      <div class="why-card"><div class="ic">🍽️</div><b>برنامه کامل، قدم‌به‌قدم</b><p>برنامه غذایی اختصاصی، تنظیم خواب و ۴ تا ۶ نوع مکمل غذایی مخصوص کودک، همراه با دستور مصرف روشن هرکدام.</p></div>
-      <div class="why-card"><div class="ic">🤝</div><b>پشتیبانی و سابقه روشن</b><p>در تمام مدت دوره پشتیبانی کنار شماست؛ با بیش از ۸ سال سابقه، بیش از ۸۰۰۰ پرونده و سیب سلامت و مجوزات.</p></div>
-      <div class="why-card"><div class="ic">📏</div><b>پیگیری قدم‌به‌قدم</b><p>قد فرزندتان در طول دوره اندازه‌گیری و پیگیری می‌شود تا روند رشد را خودتان با عدد ببینید و در هیچ مرحله‌ای تنها نمانید.</p></div>
-      <div class="why-card"><div class="ic">👧</div><b>برای ۲ تا ۱۸ سال</b><p>برنامه بر اساس سن، وزن، طبع و شرایط همان کودک چیده می‌شود؛ از کودک خردسال تا نوجوان، هرکدام برنامه مخصوص خودش را دارد.</p></div>
-      <div class="why-card"><div class="ic">💬</div><b>شروع آسان با مشاوره</b><p>قبل از تهیه دوره می‌توانید مشاوره بگیرید، سوال‌هایتان را بپرسید و با خیال راحت تصمیم بگیرید؛ قیمت دوره هم از همان اول شفاف است.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v7a5 5 0 0 1-10 0z"/><path d="M12 9v7"/></svg></div><b>مخصوص بدن فرزندتان</b><p>بعد از ثبت‌نام، عکس سطح زبان کودک آنالیز می‌شود و برنامه بر اساس شرایط بدن خودش شخصی‌سازی می‌شود؛ نه یک نسخه ثابت برای همه بچه‌ها.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3.2a2.3 2.3 0 1 0 3 2.2H20v6h-3.2a2.3 2.3 0 1 0-2.2 3H9v-3.2a2.3 2.3 0 1 0-3-2.2H4v-6h3.2a2.3 2.3 0 1 0 2.2-3z"/></svg></div><b>هر ۴ پارامتر با هم</b><p>خواب، تغذیه، ورزش و مکمل غذایی کنار هم تنظیم می‌شوند تا هیچ بخش مهمی از مسیر رشد جا نماند.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg></div><b>بدون داروی شیمیایی و هورمونی</b><p>در دوره داروی شیمیایی، هورمونی و کورتونی داده نمی‌شود؛ فقط مکمل غذایی شخصی‌سازی‌شده و برنامه خواب، تغذیه و ورزش.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div><b>همه‌چیز در خانه و آنلاین</b><p>فیلم حرکات ورزشی افزایش قد در منزل را می‌گیرید، کارها آنلاین انجام می‌شود و مکمل‌ها به سراسر ایران ارسال می‌شوند.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg></div><b>برنامه کامل، قدم‌به‌قدم</b><p>برنامه غذایی اختصاصی، تنظیم خواب و ۴ تا ۶ نوع مکمل غذایی مخصوص کودک، همراه با دستور مصرف روشن هرکدام.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.7-3.4 3-5 6-5s5.3 1.6 6 5"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M17.8 15.3c1.8.6 2.9 2 3.2 4.2"/></svg></div><b>پشتیبانی و سابقه روشن</b><p>در تمام مدت دوره پشتیبانی کنار شماست؛ با بیش از ۸ سال سابقه، بیش از ۸۰۰۰ پرونده و سیب سلامت و مجوزات.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v3.8M15 9v3M19 9v3.8"/></svg></div><b>پیگیری قدم‌به‌قدم</b><p>قد فرزندتان در طول دوره اندازه‌گیری و پیگیری می‌شود تا روند رشد را خودتان با عدد ببینید و در هیچ مرحله‌ای تنها نمانید.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8.2 5.2C6.8 7 6.5 9.5 7 12M15.8 5.2c1.4 1.8 1.7 4.3 1.2 7"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></div><b>برای ۲ تا ۱۸ سال</b><p>برنامه بر اساس سن، وزن، طبع و شرایط همان کودک چیده می‌شود؛ از کودک خردسال تا نوجوان، هرکدام برنامه مخصوص خودش را دارد.</p></div>
+      <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><b>شروع آسان با مشاوره</b><p>قبل از تهیه دوره می‌توانید مشاوره بگیرید، سوال‌هایتان را بپرسید و با خیال راحت تصمیم بگیرید؛ قیمت دوره هم از همان اول شفاف است.</p></div>
     </div>
     <div class="whybtns">
-      <a class="btn btn-emerald" href="#course">👀 توضیحات دوره رو ببین</a>
-      <a class="btn btn-gold" href="#buy">🛒 تهیه دوره</a>
+      <a class="btn btn-emerald" href="#course"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> توضیحات دوره رو ببین</a>
+      <a class="btn btn-gold" href="#buy"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg> تهیه دوره</a>
     </div>
   </div>
 </section>
@@ -638,17 +615,17 @@ footer a{color:#FFE9A8;font-weight:800}
 <!-- چرا داروهای شیمیایی نه؟ -->
 <section id="no-chemical">
   <div class="chem">
-    <span class="eyebrow dark">🚫 موضع شفاف کلینیک رشد</span>
+    <span class="eyebrow dark"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg> موضع شفاف کلینیک رشد</span>
     <h2>چرا داروهای شیمیایی رو <span class="accent">مصرف نکنی؟</span></h2>
     <p class="sub">در کلینیک رشد برای رشد قد کودک داروی شیمیایی، هورمونی و کورتونی داده نمی‌شود. مسیر ما خواب درست، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی شخصی‌سازی‌شده است.</p>
     <div class="chemgrid">
-      <div class="chem-card"><div class="ic">💉</div><b>آمپول هورمون، راه میان‌بُر نیست</b><p>آمپول هورمون رشد فقط با نسخه پزشک و برای کمبود اثبات‌شده هورمون یا شرایط خاص، زیر نظر فوق‌تخصص غدد کودکان مطرح است؛ برای کوتاهی قد معمولی، راه حل آماده و همگانی نیست.</p></div>
-      <div class="chem-card"><div class="ic">🧪</div><b>بدون داروی شیمیایی و کورتونی</b><p>در دوره ما هیچ داروی شیمیایی، هورمونی و کورتونی به کودک داده نمی‌شود؛ فقط مکمل غذایی شخصی‌سازی‌شده طبق شرایط بدن خودش، کنار خواب و تغذیه و ورزش.</p></div>
-      <div class="chem-card"><div class="ic">🌱</div><b>رشد از راه طبیعی بدن</b><p>به جای فشار آوردن به بدن با دارو، شرایط رشد را کامل می‌کنیم: خواب عمیق، غذای درست، حرکت و ورزش و مواد مغذی لازم؛ همان چهار پارامتری که بدن کودک برای رشد لازم دارد.</p></div>
+      <div class="chem-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 4 6 6M12.5 5.5l6 6-7.5 7.5H5v-6z"/><path d="m8 16-4.5 4.5"/></svg></div><b>آمپول هورمون، راه میان‌بُر نیست</b><p>آمپول هورمون رشد فقط با نسخه پزشک و برای کمبود اثبات‌شده هورمون یا شرایط خاص، زیر نظر فوق‌تخصص غدد کودکان مطرح است؛ برای کوتاهی قد معمولی، راه حل آماده و همگانی نیست.</p></div>
+      <div class="chem-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4M10.5 3v5.2L5.8 18a2 2 0 0 0 1.8 3h8.8a2 2 0 0 0 1.8-3L13.5 8.2V3"/><path d="M8 14h8"/></svg></div><b>بدون داروی شیمیایی و کورتونی</b><p>در دوره ما هیچ داروی شیمیایی، هورمونی و کورتونی به کودک داده نمی‌شود؛ فقط مکمل غذایی شخصی‌سازی‌شده طبق شرایط بدن خودش، کنار خواب و تغذیه و ورزش.</p></div>
+      <div class="chem-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg></div><b>رشد از راه طبیعی بدن</b><p>به جای فشار آوردن به بدن با دارو، شرایط رشد را کامل می‌کنیم: خواب عمیق، غذای درست، حرکت و ورزش و مواد مغذی لازم؛ همان چهار پارامتری که بدن کودک برای رشد لازم دارد.</p></div>
     </div>
     <div class="cmpbtns">
-      <a class="btn btn-emerald" href="#compare">⚖️ مقایسه دوره ما با مسیر شیمیایی</a>
-      <a class="btn btn-gold" href="#course">⭐ توضیحات دوره رو ببین</a>
+      <a class="btn btn-emerald" href="#compare"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M7 20h10M12 4 5.5 6M12 4l6.5 2"/><path d="m5.5 6-2.3 5a3.4 3.4 0 0 0 4.6 0L5.5 6zM18.5 6l-2.3 5a3.4 3.4 0 0 0 4.6 0L18.5 6z"/></svg> مقایسه دوره ما با مسیر شیمیایی</a>
+      <a class="btn btn-gold" href="#course"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> توضیحات دوره رو ببین</a>
     </div>
   </div>
 </section>
@@ -656,12 +633,12 @@ footer a{color:#FFE9A8;font-weight:800}
 <!-- چرا دوره ما بهتره؟ مقایسه -->
 <section id="compare">
   <div class="compare">
-    <span class="eyebrow dark">⚖️ مقایسه ساده و شفاف</span>
+    <span class="eyebrow dark"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v13M7 20h10M12 4 5.5 6M12 4l6.5 2"/><path d="m5.5 6-2.3 5a3.4 3.4 0 0 0 4.6 0L5.5 6zM18.5 6l-2.3 5a3.4 3.4 0 0 0 4.6 0L18.5 6z"/></svg> مقایسه ساده و شفاف</span>
     <h2>چرا دوره ما <span class="accent">بهتره؟</span></h2>
     <p class="sub">خودتان مقایسه کنید: دوره سلنیوم پلاس برای بدن خود فرزندتان چیده می‌شود و هر چهار پارامتر رشد را با هم جلو می‌برد؛ بدون داروی شیمیایی و هورمونی.</p>
     <div class="cmpwrap">
       <table class="cmp">
-        <thead><tr><th></th><th>⭐ دوره ما (سلنیوم پلاس)</th><th>مسیر شیمیایی</th></tr></thead>
+        <thead><tr><th></th><th><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> دوره ما (سلنیوم پلاس)</th><th>مسیر شیمیایی</th></tr></thead>
         <tbody>
           <tr><th>مبنا</th><td>خواب، تغذیه، ورزش و مکمل غذایی؛ هر ۴ پارامتر با هم</td><td>تکیه بر دارو یا آمپول</td></tr>
           <tr><th>شخصی‌سازی</th><td>برنامه مخصوص بدن همان کودک، با آنالیز عکس سطح زبان</td><td>نسخه دارویی، نه برنامه کامل زندگی کودک</td></tr>
@@ -672,8 +649,8 @@ footer a{color:#FFE9A8;font-weight:800}
       </table>
     </div>
     <div class="cmpbtns">
-      <a class="btn btn-emerald" href="#course">👀 توضیحات دوره رو ببین</a>
-      <a class="btn btn-gold" href="#buy">🛒 تهیه دوره</a>
+      <a class="btn btn-emerald" href="#course"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg> توضیحات دوره رو ببین</a>
+      <a class="btn btn-gold" href="#buy"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg> تهیه دوره</a>
     </div>
   </div>
 </section>
@@ -681,16 +658,16 @@ footer a{color:#FFE9A8;font-weight:800}
 <!-- ۴) دوره، اول و چشمگیر -->
 <section id="course">
   <div class="course">
-    <span class="star" style="top:26px;inset-inline-end:34px">✦</span>
-    <span class="eyebrow">⭐ اول از همه: دوره</span>
+    <span class="star" style="top:26px;inset-inline-end:34px"></span>
+    <span class="eyebrow"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> اول از همه: دوره</span>
     <h2>دوره‌های <span class="accent">سلنیوم پلاس</span></h2>
     <p class="sub">با تهیه دوره دقیقاً چی دریافت می‌کنید؟ هر دوره شامل این پنج مورد است؛ همه مخصوص بدن خود فرزندتان، نه یک نسخه آماده برای همه. تمام کارها آنلاین انجام می‌شود و مکمل‌های دوره به سراسر ایران ارسال می‌شوند.</p>
     <div class="gets">
-      <div class="get"><div class="ic">🏃</div><b>فیلم حرکات ورزشی</b><p>حرکات ورزشی افزایش قد در منزل</p></div>
-      <div class="get"><div class="ic">🌙</div><b>تنظیم خواب + مکمل</b><p>تنظیم خواب کودک همراه با مکمل مخصوص خودش</p></div>
-      <div class="get"><div class="ic">🍽️</div><b>برنامه غذایی اختصاصی</b><p>برنامه غذایی مخصوص بدن خود کودک</p></div>
-      <div class="get"><div class="ic">🍬</div><b>۴ تا ۶ نوع مکمل غذایی</b><p>شخصی‌سازی‌شده، با دستور مصرف هرکدام</p></div>
-      <div class="get"><div class="ic">💬</div><b>پشتیبانی دوره</b><p>در تمام مدت دوره کنار شما هستیم</p></div>
+      <div class="get"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="1.8"/><path d="m13 8-3 3 2.5 3L11 20M10 11l-3.5 2M12.5 14l3.5 1.5L18 20M13 8l3 1.5 3 .5"/></svg></div><b>فیلم حرکات ورزشی</b><p>حرکات ورزشی افزایش قد در منزل</p></div>
+      <div class="get"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></div><b>تنظیم خواب + مکمل</b><p>تنظیم خواب کودک همراه با مکمل مخصوص خودش</p></div>
+      <div class="get"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg></div><b>برنامه غذایی اختصاصی</b><p>برنامه غذایی مخصوص بدن خود کودک</p></div>
+      <div class="get"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg></div><b>۴ تا ۶ نوع مکمل غذایی</b><p>شخصی‌سازی‌شده، با دستور مصرف هرکدام</p></div>
+      <div class="get"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div><b>پشتیبانی دوره</b><p>در تمام مدت دوره کنار شما هستیم</p></div>
     </div>
     <div class="steps">
       <div class="step" style="background:linear-gradient(155deg,#6C5CE7,#4A3FA3)"><span class="n">۱</span><br>خواب<small>تنظیم خواب عمیق، ۹ تا ۱۰ ساعت</small></div>
@@ -705,9 +682,9 @@ footer a{color:#FFE9A8;font-weight:800}
       <span class="tag">بعد از آن مکمل نمی‌خواهد</span>
       <span class="tag">یعنی روزی حدود ۱۵۳ هزار تومان برای رشد فرزندتان</span>
     </div>
-    <button class="buybtn" id="buy" type="button" aria-expanded="false" aria-controls="buyform">می‌خوام دوره رو تهیه کنم ✅</button>
+    <button class="buybtn" id="buy" type="button" aria-expanded="false" aria-controls="buyform">می‌خوام دوره رو تهیه کنم <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></button>
     <p style="text-align:center;margin-top:12px"><a href="#consult" style="color:#FFE9A8;font-weight:800">هنوز مطمئن نیستی؟ اول مشاوره رایگان بگیر، بعد تصمیم بگیر ←</a></p>
-    <div class="microtrust"><span>✅ سیب سلامت و مجوزات</span><span>🍬 بدون داروی شیمیایی و هورمونی</span><span>💬 پشتیبانی واقعی: 09333118571</span><span>👨‍👩‍👧 بیش از ۸۰۰۰ پرونده موفق</span></div>
+    <div class="microtrust"><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> سیب سلامت و مجوزات</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg> بدون داروی شیمیایی و هورمونی</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> پشتیبانی واقعی: 09333118571</span><span><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.7-3.4 3-5 6-5s5.3 1.6 6 5"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M17.8 15.3c1.8.6 2.9 2 3.2 4.2"/></svg> بیش از ۸۰۰۰ پرونده موفق</span></div>
     <form class="buyform" id="buyform" novalidate>
       <div class="stmt">تمام توضیحات دوره را خواندم، می‌خواهم دوره را تهیه کنم</div>
       <div class="form-err" id="buyErr"></div>
@@ -716,31 +693,17 @@ footer a{color:#FFE9A8;font-weight:800}
       <label for="buyPhone">شماره تماس</label>
       <input id="buyPhone" required inputmode="tel" placeholder="09xxxxxxxxx" autocomplete="tel">
       <button class="btn btn-coral" type="submit" id="submitBuy">ثبت درخواست خرید دوره</button>
-      <div class="form-msg" id="buySuccess" style="margin-top:16px">درخواست خرید دوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+      <div class="form-msg" id="buySuccess" style="margin-top:16px">درخواست خرید دوره‌ت ثبت شد <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> به‌زودی باهات تماس می‌گیریم.</div>
     <div class="nextsteps" id="ns-buySuccess"></div>
     </form>
   </div>
 </section>
 
-<!-- ۵) چهار باکس بزرگ -->
-<section id="quick">
-  <div class="center">
-    <span class="eyebrow dark">دسترسی سریع</span>
-    <h2>دنبال چی هستید؟ <span class="accent">یک ضربه تا جواب</span></h2>
-    <div class="gold-rule"></div>
-  </div>
-  <div class="four">
-    <a class="box b1" href="#buy"><div class="ic">🛒</div><b>تهیه دوره</b><p>مستقیم و بدون معطلی، همین حالا شروع کنید</p><span class="go">شروع کنید ←</span></a>
-    <a class="box b2" href="#supplements"><div class="ic">🍬</div><b>مکمل‌ها</b><p>توضیحات کامل مکمل‌های غذایی دوره</p><span class="go">ببینید ←</span></a>
-    <a class="box b3" href="#faq"><div class="ic">❓</div><b>سوالات متداول</b><p>جواب سوال‌های پرتکرار والدین، همین‌جا و همین لحظه</p><span class="go">جواب‌ها ←</span></a>
-    <a class="box b4" href="#support"><div class="ic">💬</div><b>پشتیبانی</b><p>سوالی دارید؟ اینجاییم، پیام بدید</p><span class="go">پیام بدید ←</span></a>
-  </div>
-</section>
 
 <!-- ۶) سوالات متداول -->
 <section id="faq">
   <div class="faqwrap">
-    <span class="eyebrow dark">❓ حتماً بخوانید</span>
+    <span class="eyebrow dark"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg> حتماً بخوانید</span>
     <h2>سوالات <span class="accent">متداول</span></h2>
     <p class="sub">سوال‌های پرتکرار والدین قبل از تهیه دوره؛ روی هر سوال بزنید تا جواب کوتاه و شفافش همان‌جا باز شود.</p>
     <div class="faqchips">
@@ -762,7 +725,7 @@ footer a{color:#FFE9A8;font-weight:800}
 <!-- ۷) ماشین‌حساب میانگین هم‌سن -->
 <section id="calculator">
   <div class="center">
-    <span class="eyebrow dark">✦ همین حالا امتحان کنید</span>
+    <span class="eyebrow dark"> همین حالا امتحان کنید</span>
     <h2>قد فرزندتان نسبت به <span class="accent">میانگین هم‌سن‌ها</span> چطوره؟</h2>
     <p class="sub">کمتر از یک دقیقه طول می‌کشد؛ جنسیت، تاریخ تولد، قد و وزن را وارد کنید.</p>
     <div class="gold-rule"></div>
@@ -772,8 +735,8 @@ footer a{color:#FFE9A8;font-weight:800}
       <div>
         <label>جنسیت فرزندتان</label>
         <div class="seg" id="calcGenderSeg">
-          <button type="button" data-gender="boy" aria-pressed="false">👦 پسر</button>
-          <button type="button" data-gender="girl" aria-pressed="false">👧 دختر</button>
+          <button type="button" data-gender="boy" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg> پسر</button>
+          <button type="button" data-gender="girl" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8.2 5.2C6.8 7 6.5 9.5 7 12M15.8 5.2c1.4 1.8 1.7 4.3 1.2 7"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg> دختر</button>
         </div>
       </div>
       <div>
@@ -789,7 +752,7 @@ footer a{color:#FFE9A8;font-weight:800}
       <div><label for="calcWeight">وزن فعلی (کیلوگرم)</label><input id="calcWeight" inputmode="decimal" placeholder="مثلاً ۲۴"></div>
     </div>
     <div class="form-err" id="calcErr"></div>
-    <button class="btn btn-emerald" id="calcBtn" type="button" style="width:100%">محاسبه میانگین هم‌سن‌ها ✨</button>
+    <button class="btn btn-emerald" id="calcBtn" type="button" style="width:100%">محاسبه میانگین هم‌سن‌ها <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></svg></button>
     <div class="result" id="calcResult" aria-live="polite"></div>
   </div>
 </section>
@@ -802,11 +765,11 @@ footer a{color:#FFE9A8;font-weight:800}
       <h2>مکمل‌های ما؛ <span class="accent">تنقلات ویتامینه، نه دارو</span></h2>
       <p class="sub">بیش از ۱۵۰ نوع مکمل غذایی، همه شبیه تنقلات و کاملاً شخصی‌سازی‌شده طبق شرایط بدنی هر کودک؛ کودک حس نمی‌کند دارد «دارو» می‌خورد، ولی بدنش مواد مغذی لازم برای رشد را دریافت می‌کند.</p>
       <div class="chips">
-        <span class="chip">🚚 ارسال به سراسر ایران</span>
-        <span class="chip">✅ سیب سلامت</span>
-        <span class="chip">📜 پروانه بهداشت و تاییدیه سازمان غذا و دارو</span>
-        <span class="chip">🔬 عبور از بالای ۱۲۰ فیلتر بهداشتی</span>
-        <span class="chip">👧 مناسب ۲ تا ۱۸ سال</span>
+        <span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg> ارسال به سراسر ایران</span>
+        <span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> سیب سلامت</span>
+        <span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg> پروانه بهداشت و تاییدیه سازمان غذا و دارو</span>
+        <span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18a5 5 0 1 1 4-8.9V4h3v3.1A5 5 0 0 1 10 18z"/><path d="M7 21h10"/></svg> عبور از بالای ۱۲۰ فیلتر بهداشتی</span>
+        <span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8.2 5.2C6.8 7 6.5 9.5 7 12M15.8 5.2c1.4 1.8 1.7 4.3 1.2 7"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg> مناسب ۲ تا ۱۸ سال</span>
       </div>
       <div class="supp-note">
         <b>شخصی‌سازی مکمل‌ها با عکس سطح زبان فرزندتان</b>
@@ -814,23 +777,23 @@ footer a{color:#FFE9A8;font-weight:800}
       </div>
     </div>
     <div class="supp-photos">
-      <figure><img src="assets/photo-2.jpg" alt="پروتئین بارهای کلینیک رشد"></figure>
-      <figure><img src="assets/photo-4.jpg" alt="پاستیل‌های ویتامینه کلینیک رشد"></figure>
-      <figure><img src="assets/photo-3.jpg" alt="پودرهای گیاهی کلینیک رشد"></figure>
+      <figure><img loading="lazy" src="assets/photo-2.jpg" alt="پروتئین بارهای کلینیک رشد"></figure>
+      <figure><img loading="lazy" src="assets/photo-4.jpg" alt="پاستیل‌های ویتامینه کلینیک رشد"></figure>
+      <figure><img loading="lazy" src="assets/photo-3.jpg" alt="پودرهای گیاهی کلینیک رشد"></figure>
     </div>
   </div>
   <div class="whygrid" style="margin-top:34px">
-    <div class="why-card"><div class="ic">🍫</div><b>پروتئین‌بارها</b><p>یکی از مکمل‌های غذایی دوره، در طعم‌های مختلف و بر اساس ذائقه هر کودک انتخاب می‌شود؛ بعد از ثبت‌نام و ارسال عکس زبان، مکمل موردنیاز فرزندتان مشخص و ارسال می‌شود. طعم‌هایی مثل شکلات، نعنا، گردو، بادام‌زمینی، ماچا و قهوه تا کودک با علاقه میل کند.</p></div>
-    <div class="why-card"><div class="ic">🥣</div><b>پودرهای گیاهی</b><p>پودرهایی با ترکیبات گیاهی که متناسب با شرایط کودک انتخاب می‌شوند تا هضم و جذب در بدن بهتر انجام شود؛ دارای فیبر طبیعی، کربوهیدرات پیچیده، پروتئین، ویتامین و مواد معدنی طبیعی. اثر آن بر وزن‌گیری یا کاهش وزن به شرایط فرزندتان بستگی دارد.</p></div>
-    <div class="why-card"><div class="ic">🍬</div><b>پاستیل‌های ویتامینه‌شده</b><p>پاستیل‌های ویتامینه با مواد مغذی و گیاهی، برای تقویت استخوان و تحریک صفحه رشد و کمک به غضروف‌سازی استخوان؛ در طعم‌های شکلاتی، میوه‌ای، خرما، کنجد، مغز گردو، زعفران، هل و گل محمدی تا بچه‌ها دوستش داشته باشند.</p></div>
-    <div class="why-card"><div class="ic">🥤</div><b>نوشیدنی ایزوتونیک NeuroGro+</b><p>نوشیدنی تخصصی رشد کلینیک با طعم لیمو؛ مولتی‌ویتامین بسیار کم‌کالری با ۱۰ نوع ویتامین و ۸ نوع املاح معدنی، شیرین‌شده با گیاه طبیعی استویا به‌جای شکر، برای تقویت صفحه رشد، استخوان‌بندی و سیستم ایمنی کودک و نوجوان.</p></div>
-    <div class="why-card"><div class="ic">🌿</div><b>شیرین، اما بدون شکر</b><p>در مکمل‌های ما به‌جای شکر از گیاه استویا استفاده می‌شود؛ شیرین‌کننده طبیعی و کم‌کالری، تا مکمل برای کودک خوش‌طعم باشد بدون اینکه قند اضافه وارد بدنش شود.</p></div>
-    <div class="why-card"><div class="ic">🛡️</div><b>مجوزها و خیال راحت مادر</b><p>تک‌تک محصولات دارای مجوزهای سیب سلامت، پروانه بهداشت و تاییدیه سازمان غذا و دارو هستند و از بالای ۱۲۰ فیلتر بهداشتی عبور کرده‌اند. داخل این مکمل‌ها به هیچ وجه کورتون یا ترکیبات هورمونی نیست؛ دست‌ساز هم نیستند و در محیط آزمایشگاه طراحی و وکیوم شده‌اند.</p></div>
+    <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M5 9.3h14M5 14.6h14M12 4v16"/></svg></div><b>پروتئین‌بارها</b><p>یکی از مکمل‌های غذایی دوره، در طعم‌های مختلف و بر اساس ذائقه هر کودک انتخاب می‌شود؛ بعد از ثبت‌نام و ارسال عکس زبان، مکمل موردنیاز فرزندتان مشخص و ارسال می‌شود. طعم‌هایی مثل شکلات، نعنا، گردو، بادام‌زمینی، ماچا و قهوه تا کودک با علاقه میل کند.</p></div>
+    <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8.5c1-1.5 3-1.5 4 0M13 8.5c1-1.5 3-1.5 4 0"/></svg></div><b>پودرهای گیاهی</b><p>پودرهایی با ترکیبات گیاهی که متناسب با شرایط کودک انتخاب می‌شوند تا هضم و جذب در بدن بهتر انجام شود؛ دارای فیبر طبیعی، کربوهیدرات پیچیده، پروتئین، ویتامین و مواد معدنی طبیعی. اثر آن بر وزن‌گیری یا کاهش وزن به شرایط فرزندتان بستگی دارد.</p></div>
+    <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M8.6 9.4 4 6l1.2 4.2L4 14.4l4.6-3.4M15.4 9.4 20 6l-1.2 4.2L20 14.4l-4.6-3.4"/></svg></div><b>پاستیل‌های ویتامینه‌شده</b><p>پاستیل‌های ویتامینه با مواد مغذی و گیاهی، برای تقویت استخوان و تحریک صفحه رشد و کمک به غضروف‌سازی استخوان؛ در طعم‌های شکلاتی، میوه‌ای، خرما، کنجد، مغز گردو، زعفران، هل و گل محمدی تا بچه‌ها دوستش داشته باشند.</p></div>
+    <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l-1.4 16a2 2 0 0 1-2 1.8h-5.2a2 2 0 0 1-2-1.8z"/><path d="M6.6 9h10.8M13 4l1.5-2"/></svg></div><b>نوشیدنی ایزوتونیک NeuroGro+</b><p>نوشیدنی تخصصی رشد کلینیک با طعم لیمو؛ مولتی‌ویتامین بسیار کم‌کالری با ۱۰ نوع ویتامین و ۸ نوع املاح معدنی، شیرین‌شده با گیاه طبیعی استویا به‌جای شکر، برای تقویت صفحه رشد، استخوان‌بندی و سیستم ایمنی کودک و نوجوان.</p></div>
+    <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-14 15"/><path d="M5 19c2-6 6-10 11-12"/></svg></div><b>شیرین، اما بدون شکر</b><p>در مکمل‌های ما به‌جای شکر از گیاه استویا استفاده می‌شود؛ شیرین‌کننده طبیعی و کم‌کالری، تا مکمل برای کودک خوش‌طعم باشد بدون اینکه قند اضافه وارد بدنش شود.</p></div>
+    <div class="why-card"><div class="ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8z"/><path d="m9 11.8 2.2 2.2 4-4.2"/></svg></div><b>مجوزها و خیال راحت مادر</b><p>تک‌تک محصولات دارای مجوزهای سیب سلامت، پروانه بهداشت و تاییدیه سازمان غذا و دارو هستند و از بالای ۱۲۰ فیلتر بهداشتی عبور کرده‌اند. داخل این مکمل‌ها به هیچ وجه کورتون یا ترکیبات هورمونی نیست؛ دست‌ساز هم نیستند و در محیط آزمایشگاه طراحی و وکیوم شده‌اند.</p></div>
   </div>
   <div class="supp-note" style="margin-top:26px">
     <b>نکات مهمی که باید بدانید</b>
     <p>پکیج‌های غذایی ما شامل تنقلات ویتامینه‌شده با بیس کاملاً ارگانیک است و هیچ دوز شیمیایی داخلشان به‌کار نرفته؛ طبق شرایط بدنی هر کودک کاملاً شخصی‌سازی می‌شود. مجموعه ما بیش از ۱۵۰ نوع مکمل غذایی دارد که همه به شکل تنقلات و با طعم و مزه‌های جذاب برای بچه‌ها هستند و مناسب ذائقه کودکان و نوجوانان ۲ تا ۱۸ سال داده می‌شوند. تعداد معقولی از مکمل‌ها خدمتتان عرضه می‌شود تا خیالتان از نظر مکمل‌ها راحت باشد.</p>
-    <p style="margin-top:14px"><a class="btn btn-gold" href="#course">🛒 تهیه دوره</a> <a class="btn btn-emerald" href="#consult">مشاوره رایگان</a></p>
+    <p style="margin-top:14px"><a class="btn btn-gold" href="#course"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg> تهیه دوره</a> <a class="btn btn-emerald" href="#consult">مشاوره رایگان</a></p>
   </div>
 </section>
 
@@ -844,19 +807,20 @@ footer a{color:#FFE9A8;font-weight:800}
   </div>
   <div class="testi">
     <div class="tcard">
-      <div class="who">👧 دختر ۸ ساله</div><div class="when">در شش ماه</div>
+      <div class="who"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8.2 5.2C6.8 7 6.5 9.5 7 12M15.8 5.2c1.4 1.8 1.7 4.3 1.2 7"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg> دختر ۸ ساله</div><div class="when">در شش ماه</div>
       <div class="nums">۱۱۸ <span class="arrow">←</span> ۱۲۶</div>
       <div class="when">سانتی‌متر</div>
       <p style="margin-top:12px"><span class="gain">۸ سانتی‌متر رشد</span></p>
     </div>
     <div class="tcard">
-      <div class="who">👦 پسر ۱۸ ساله</div><div class="when">در شش ماه</div>
+      <div class="who"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg> پسر ۱۸ ساله</div><div class="when">در شش ماه</div>
       <div class="nums">۱۷۲ <span class="arrow">←</span> ۱۷۷</div>
       <div class="when">سانتی‌متر</div>
       <p style="margin-top:12px"><span class="gain">۵ سانتی‌متر رشد</span></p>
     </div>
     <div class="tcard ig">
-      <div class="who">💬 هایلایت‌های رضایت و نتایج دوره</div>
+      <img src="assets/jenab-porkar.jpg" alt="جناب پرکار، متخصص رشد قد کودکان" loading="lazy" style="width:100%;height:210px;object-fit:cover;object-position:center 22%;border-radius:22px;margin-bottom:16px;border:2px solid rgba(227,197,101,.55)">
+      <div class="who"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> هایلایت‌های رضایت و نتایج دوره</div>
       <p>رضایت مادرها و نتیجه‌های بیشتر را در هایلایت‌های پیج <b dir="ltr">porkar.kids</b> ببینید.</p>
       <a class="btn btn-gold" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">دیدن هایلایت‌های رضایت پیج</a>
     </div>
@@ -867,7 +831,7 @@ footer a{color:#FFE9A8;font-weight:800}
 <!-- ۱۰) پشتیبانی -->
 <section id="support">
   <div class="support-card">
-    <span class="eyebrow">💬 پشتیبانی؛ اگر سوال دارید، اینجاییم</span>
+    <span class="eyebrow"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> پشتیبانی؛ اگر سوال دارید، اینجاییم</span>
     <h2>هر سوالی دارید، <span class="accent">در دسترسیم</span></h2>
     <p class="sub">درباره دوره‌های سلنیوم پلاس، هزینه، مدت دوره یا شرایط فرزندتان سوال دارید؟ در پیام‌رسانی که راحت‌ترید به همین شماره پیام بدهید تا پشتیبانی جواب سوال‌تان را بدهد.</p>
     <a class="phone" href="tel:+989333118571">09333118571</a>
@@ -898,8 +862,8 @@ footer a{color:#FFE9A8;font-weight:800}
       <div>
         <label>جنسیت فرزندتان</label>
         <div class="seg" id="formGenderSeg">
-          <button type="button" data-gender="boy" aria-pressed="false">👦 پسر</button>
-          <button type="button" data-gender="girl" aria-pressed="false">👧 دختر</button>
+          <button type="button" data-gender="boy" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg> پسر</button>
+          <button type="button" data-gender="girl" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M8.2 5.2C6.8 7 6.5 9.5 7 12M15.8 5.2c1.4 1.8 1.7 4.3 1.2 7"/><path d="M5 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg> دختر</button>
         </div>
       </div>
       <div>
@@ -915,10 +879,48 @@ footer a{color:#FFE9A8;font-weight:800}
       <div><label for="fWeight">وزن فعلی (کیلوگرم)</label><input id="fWeight" required inputmode="decimal" placeholder="مثلاً ۲۴"></div>
     </div>
     <button class="btn btn-emerald" id="submitConsult" type="submit" style="width:100%;margin-top:8px">ثبت مشاوره رایگان</button>
-    <p style="text-align:center;color:var(--mut);font-size:13.5px;margin-top:10px">🔒 شماره‌ت فقط برای تماس مشاوره‌ست؛ به هیچ‌کس داده نمی‌شه.</p>
-    <div class="form-msg" id="sendSuccess" style="margin-top:16px">درخواست مشاوره‌ت ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+    <p style="text-align:center;color:var(--mut);font-size:13.5px;margin-top:10px"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> شماره‌ت فقط برای تماس مشاوره‌ست؛ به هیچ‌کس داده نمی‌شه.</p>
+    <div class="form-msg" id="sendSuccess" style="margin-top:16px">درخواست مشاوره‌ت ثبت شد <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> به‌زودی باهات تماس می‌گیریم.</div>
     <div class="nextsteps" id="ns-sendSuccess"></div>
   </form>
+</section>
+
+<!-- پیج و کانال‌ها (منتقل‌شده به پایین صفحه) -->
+<!-- آدرس پیج و کانال‌ها -->
+<style>
+.social{margin-top:26px;background:linear-gradient(165deg,#082E22,var(--emerald) 55%,#0F5240);border:1.5px solid rgba(227,197,101,.55);border-radius:42px;padding:38px 34px;box-shadow:var(--shadow);text-align:center;color:#FFF8E6;position:relative;overflow:hidden}
+.social::before{content:"";position:absolute;top:18px;inset-inline-start:26px;color:var(--sunny);font-size:24px}
+.social::after{content:"";position:absolute;bottom:18px;inset-inline-end:26px;color:var(--coral);font-size:20px}
+.social h2{color:#FFF8E6}
+.social .sub{color:#EFE7CF;margin-inline:auto}
+.social .ig-big{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto 18px;max-width:560px;min-height:76px;padding:16px 28px;border-radius:999px;background:linear-gradient(92deg,#833AB4,#FD1D1D 55%,#FCB045);color:#fff;font-weight:900;font-size:clamp(20px,4.6vw,27px);box-shadow:0 20px 42px rgba(253,29,29,.38);transition:transform .16s}
+.social .ig-big:hover{transform:translateY(-3px) scale(1.01)}
+.social .ig-big small{display:block;font-size:15px;font-weight:700;direction:ltr;letter-spacing:.4px}
+.social .ig-ic{flex:0 0 52px;width:52px;height:52px;border-radius:16px;border:3px solid #fff;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.16)}
+.socialgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:0 auto}
+.socbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 12px 16px;border-radius:28px;background:rgba(255,248,230,.08);border:1.5px solid rgba(227,197,101,.45);color:#FFF8E6;font-weight:900;font-size:18px;min-height:118px;justify-content:center;transition:transform .16s,background .16s}
+a.socbtn:hover{transform:translateY(-4px);background:rgba(255,201,60,.16)}
+.socbtn .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:27px;margin-bottom:6px;border:1px solid rgba(255,255,255,.5)}
+.socbtn small{font-size:12px;font-weight:700;color:var(--goldsoft);direction:ltr;line-height:1.7;white-space:nowrap;letter-spacing:-.3px}
+.socbtn .note{font-size:12.5px;font-weight:500;color:#D8E4D2;direction:rtl}
+@media(max-width:640px){.social{padding:32px 18px}.socialgrid{grid-template-columns:repeat(2,1fr)}.socbtn{font-size:16.5px;min-height:112px}}
+</style>
+<section class="social" id="social" style="padding-top:38px">
+  <span class="eyebrow"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7 10 4.5h4L15.5 7"/></svg> پیج و کانال‌های کلینیک رشد</span>
+  <h2>ما را در <span class="accent">اینستاگرام</span> دنبال کنید</h2>
+  <p class="sub">آموزش روزانه رشد قد، رضایت مادرها و نتایج دوره در پیج اینستاگرام؛ کانال‌های ما در بله، تلگرام، روبیکا و ایتا هم اینجاست.</p>
+  <a class="ig-big" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">
+    <span class="ig-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7 10 4.5h4L15.5 7"/></svg></span>
+    <span>وارد اینستاگرام شو<small>@Porkar.kids</small></span>
+  </a>
+  <div class="socialgrid">
+    <a class="socbtn" href="https://ble.ir/clinicroshdd" target="_blank" rel="noopener"><span class="ic" style="background:#1FA89A"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>کانال بله<small>ble.ir/clinicroshdd</small></a>
+    <a class="socbtn" href="https://t.me/Clinicroshdd" target="_blank" rel="noopener"><span class="ic" style="background:#229ED9"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg></span>کانال تلگرام<small>@Clinicroshdd</small></a>
+    <a class="socbtn" href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener"><span class="ic" style="background:#7B61D6"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>کانال روبیکا<small>rubika.ir/clinic_roshdd</small></a>
+    <a class="socbtn" href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener"><span class="ic" style="background:#E85D3D"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>کانال ایتا<small>eitaa.com/Porkarkids</small></a>
+    <div class="socbtn"><span class="ic" style="background:#B04FE0"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 5 2.5-5 2.5z"/></svg></span>روبینو<small>Porkarkids</small><span class="note">در اپ روبیکا، بخش روبینو جستجو کنید</span></div>
+    <a class="socbtn" href="https://wa.me/989333118571" target="_blank" rel="noopener"><span class="ic" style="background:#1FAF57"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>واتساپ پشتیبانی<small>09333118571</small></a>
+  </div>
 </section>
 
 <!-- ۱۲) مقاله‌ها -->
@@ -941,23 +943,23 @@ footer a{color:#FFE9A8;font-weight:800}
 </div><!-- /wrap -->
 
 <footer>
-  <div class="flogo">🌱 کلینیک رشد</div>
+  <div class="flogo"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg> کلینیک رشد</div>
   <p>افزایش قد کودک ۲ تا ۱۸ سال — خواب، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی؛<br>بدون داروی شیمیایی، هورمونی و کورتون.</p>
   <p style="margin-top:12px"><b>قد، صبر نمی‌کنه!</b> &nbsp;•&nbsp; <a href="tel:+989333118571" dir="ltr">09333118571</a></p>
   <p style="margin-top:10px;line-height:2.3">
-    📷 اینستاگرام: <a href="https://instagram.com/porkar.kids" target="_blank" rel="noopener" dir="ltr">@Porkar.kids</a><br>
-    💬 بله: <a href="https://ble.ir/clinicroshdd" target="_blank" rel="noopener" dir="ltr">ble.ir/clinicroshdd</a> &nbsp;•&nbsp;
-    ✈️ تلگرام: <a href="https://t.me/Clinicroshdd" target="_blank" rel="noopener" dir="ltr">@Clinicroshdd</a><br>
-    🟣 روبیکا: <a href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener" dir="ltr">rubika.ir/clinic_roshdd</a> &nbsp;•&nbsp;
-    🟠 ایتا: <a href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener" dir="ltr">eitaa.com/Porkarkids</a> &nbsp;•&nbsp;
-    🎬 روبینو: <span dir="ltr">Porkarkids</span>
+    <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7 10 4.5h4L15.5 7"/></svg> اینستاگرام: <a href="https://instagram.com/porkar.kids" target="_blank" rel="noopener" dir="ltr">@Porkar.kids</a><br>
+    <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> بله: <a href="https://ble.ir/clinicroshdd" target="_blank" rel="noopener" dir="ltr">ble.ir/clinicroshdd</a> &nbsp;•&nbsp;
+    <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg> تلگرام: <a href="https://t.me/Clinicroshdd" target="_blank" rel="noopener" dir="ltr">@Clinicroshdd</a><br>
+    <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> روبیکا: <a href="https://rubika.ir/clinic_roshdd" target="_blank" rel="noopener" dir="ltr">rubika.ir/clinic_roshdd</a> &nbsp;•&nbsp;
+    <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> ایتا: <a href="https://eitaa.com/Porkarkids" target="_blank" rel="noopener" dir="ltr">eitaa.com/Porkarkids</a> &nbsp;•&nbsp;
+    <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10.5 9.5 5 2.5-5 2.5z"/></svg> روبینو: <span dir="ltr">Porkarkids</span>
   </p>
 </footer>
 
 <!-- ۱۳) نوار چسبان پایین -->
 <div class="qcpop" id="qcPop" role="dialog" aria-label="مشاوره سریع">
   <button class="qc-close" id="qcClose" type="button" aria-label="بستن">✕</button>
-  <h3>قبل از رفتن، یه مشاوره رایگان بگیر 📞</h3>
+  <h3>قبل از رفتن، یه مشاوره رایگان بگیر <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg></h3>
   <p>فقط اسم و شماره‌ت رو بذار؛ خودمون تماس می‌گیریم و شرایط قد فرزندت رو بررسی می‌کنیم.</p>
   <form id="popForm" novalidate>
     <input id="popName" placeholder="اسمت" autocomplete="name" aria-label="نام">
@@ -965,13 +967,13 @@ footer a{color:#FFE9A8;font-weight:800}
     <button type="submit" id="submitPop">تماس بگیرید</button>
   </form>
   <div class="qc-err" id="popErr"></div>
-  <div class="qc-ok" id="popSuccess">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+  <div class="qc-ok" id="popSuccess">ثبت شد <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg> به‌زودی باهات تماس می‌گیریم.</div>
     <div class="nextsteps" id="ns-popSuccess"></div>
 </div>
 <div class="sticky">
-  <a class="s1" href="#consult">💬 مشاوره رایگان</a>
-  <a class="s2" href="#faq">❓ سوالات متداول</a>
-  <a class="s3" href="#buy">🛒 تهیه دوره</a>
+  <a class="s1" href="#consult"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> مشاوره رایگان</a>
+  <a class="s2" href="#faq"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg> سوالات متداول</a>
+  <a class="s3" href="#buy"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg> تهیه دوره</a>
 </div>
 
 <script>
@@ -1252,12 +1254,12 @@ document.addEventListener('click', function (e) {
 /* post-submit next steps: guide mother to calculator/FAQ/supplements before the call */
 window.showNextSteps=function(sid){
   var box=document.getElementById('ns-'+sid); if(!box||box.classList.contains('show'))return;
-  box.innerHTML='<h4>تا وقتی تماس می‌گیریم، اینا رو ببین 👇</h4>'
+  box.innerHTML='<h4>تا وقتی تماس می‌گیریم، اینا رو ببین </h4>'
     +'<p>شرایط رشد قد فرزندت رو بهتر بشناس تا موقع مشاوره، با خیال راحت تصمیم بگیری.</p>'
-    +'<a href="#calculator" data-cta="post-calculator"><span class="ns-ic">📏</span><span>صدک قد فرزندت رو حساب کن<small>ببین از هر ۱۰۰ کودک هم‌سن، چند نفر بلندترن</small></span></a>'
-    +'<a href="#faq" data-cta="post-faq"><span class="ns-ic">❓</span><span>سوالات متداول مادرها<small>عوارض، نتیجه، سن مناسب و هزینه</small></span></a>'
-    +'<a href="#supplements" data-cta="post-supplements"><span class="ns-ic">🌱</span><span>مکمل‌های ما رو بشناس<small>طبیعی و شخصی‌سازی‌شده برای بدن فرزندت</small></span></a>'
-    +'<a href="#course" data-cta="post-course"><span class="ns-ic">🎓</span><span>توضیحات دوره سلنیوم پلاس<small>خواب، تغذیه، ورزش و مکمل در یک دوره</small></span></a>';
+    +'<a href="#calculator" data-cta="post-calculator"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v3.8M15 9v3M19 9v3.8"/></svg></span><span>صدک قد فرزندت رو حساب کن<small>ببین از هر ۱۰۰ کودک هم‌سن، چند نفر بلندترن</small></span></a>'
+    +'<a href="#faq" data-cta="post-faq"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span><span>سوالات متداول مادرها<small>عوارض، نتیجه، سن مناسب و هزینه</small></span></a>'
+    +'<a href="#supplements" data-cta="post-supplements"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg></span><span>مکمل‌های ما رو بشناس<small>طبیعی و شخصی‌سازی‌شده برای بدن فرزندت</small></span></a>'
+    +'<a href="#course" data-cta="post-course"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5 10 4.5L12 14 2 9.5z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5M22 9.5V15"/></svg></span><span>توضیحات دوره سلنیوم پلاس<small>خواب، تغذیه، ورزش و مکمل در یک دوره</small></span></a>';
   box.classList.add('show');
   box.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){trackEvent('post_submit_click',{target:a.getAttribute('data-cta')})})});
   var pop=document.getElementById('qcPop');
