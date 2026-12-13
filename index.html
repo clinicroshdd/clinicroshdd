@@ -41,6 +41,9 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-F6VMRVSKF7');
+  window.trackEvent = function (name, params) {
+    try { gtag('event', name, params || {}); } catch (e) {}
+  };
   window.addEventListener('hashchange', function () {
     gtag('event', 'page_view', {
       page_path: location.pathname + location.hash,
@@ -233,9 +236,10 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
       <h1>قد، <span class="gold">صبر نمی‌کنه</span><span class="dot">!</span></h1>
       <p class="subline">افزایش قد فرزندتان با روش <b>طبیعی و شخصی‌سازی‌شده</b>؛ خواب درست، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی — <b>بدون داروی شیمیایی و هورمونی</b>.</p>
       <div class="herobtns">
-        <a class="btn btn-gold" href="#buy">🛒 تهیه دوره</a>
-        <a class="btn btn-ghost" href="#faq">❓ سوالات متداول</a>
+        <a class="btn btn-gold" href="#consult">💬 مشاوره رایگان بگیر</a>
+        <a class="btn btn-ghost" href="#buy">🛒 تهیه دوره</a>
       </div>
+      <p class="heromicro">اول رایگان مشاوره بگیر، شرایط قد فرزندت را بشنو، بعد با خیال راحت تصمیم بگیر.</p>
       <div class="badges">
         <span>✓ بیش از ۸ سال سابقه</span>
         <span>✓ بیش از ۸۰۰۰ پرونده موفق</span>
@@ -268,6 +272,19 @@ a.tstat:hover{transform:translateY(-4px);border-color:var(--gold2)}
     <a class="tl-tel" href="tel:+989333118571">📞 09333118571</a>
   </div>
 </div>
+
+<!-- مشاوره سریع: فقط اسم و شماره -->
+<section class="quickconsult" id="quick-consult">
+  <h2>نگران قد فرزندتی؟ فقط شماره‌ت رو بذار 📞</h2>
+  <p>مشاوره رایگانه؛ اسم و شماره‌ت رو بنویس، خودمون باهات تماس می‌گیریم و شرایط رشد فرزندت رو بررسی می‌کنیم.</p>
+  <form id="quickForm" novalidate>
+    <input id="quickName" placeholder="اسمت" autocomplete="name" aria-label="نام">
+    <input id="quickPhone" placeholder="شماره موبایل 09xxxxxxxxx" inputmode="tel" autocomplete="tel" aria-label="شماره تماس">
+    <button type="submit" id="submitQuick">تماس بگیرید ☎️</button>
+  </form>
+  <div class="qc-err" id="quickErr"></div>
+  <div class="qc-ok" id="quickSuccess">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+</section>
 
 <!-- آدرس پیج و کانال‌ها -->
 <style>
@@ -495,6 +512,18 @@ footer a{color:#FFE9A8;font-weight:800}
 .sticky .s1{background:linear-gradient(92deg,#F0D47E,var(--gold));color:#2A2003;flex:1.15}
 .sticky .s2{background:#EEF6F0;color:var(--emerald);border:1.5px solid #BFE0CD}
 .sticky .s3{background:var(--emerald);color:#FFE9A8;flex:1.15}
+/* ---------- quick consult strip ---------- */
+.heromicro{margin-top:14px;color:#E9DFC2;font-size:15px}
+.quickconsult{margin-top:26px;background:linear-gradient(120deg,#FFF3D6,#FFE9A8);border:1.5px solid #E3C565;border-radius:34px;padding:26px 28px;box-shadow:var(--shadow);text-align:center}
+.quickconsult h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:6px}
+.quickconsult p{color:#5A4A12;margin-bottom:16px}
+.quickconsult form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.quickconsult input{flex:1 1 200px;max-width:300px;padding:15px 18px;border-radius:999px;border:1.5px solid #D9BE6A;font:inherit;font-size:16px;background:#FFFDF6;color:var(--ink)}
+.quickconsult button{flex:0 1 auto;padding:15px 30px;border-radius:999px;border:0;background:var(--emerald);color:#FFE9A8;font:inherit;font-weight:900;font-size:16.5px;cursor:pointer;min-height:54px}
+.quickconsult .qc-err{display:none;color:#B3261E;font-weight:700;margin-top:10px}
+.quickconsult .qc-err.show{display:block}
+.quickconsult .qc-ok{display:none;color:var(--emerald);font-weight:900;margin-top:12px;font-size:17px}
+.quickconsult .qc-ok.show{display:block}
 /* ---------- responsive ---------- */
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}
@@ -994,6 +1023,7 @@ $("calcBtn").addEventListener("click",function(){
  if(b.ageYears<1.8||b.ageYears>18.9)return fail("این محاسبه برای سن ۲ تا ۱۸ سال است.");
  if(!h||h<60||h>210)return fail("قد را به سانتی‌متر وارد کنید (مثلاً ۱۲۵).");
  if(!w||w<8||w>120)return fail("وزن را به کیلوگرم وارد کنید (مثلاً ۲۴).");
+ trackEvent("calculator_result",{});
  var avgH=median(b.ageYears,WHO[g].h),avgW=median(b.ageYears,WHO[g].w);
  var diff=h-avgH,diffW=w-avgW,below=diff<-0.5;
  var diffTxt=(diff>=0?faNum(diff)+" سانتی‌متر بالاتر از میانگین":faNum(Math.abs(diff))+" سانتی‌متر پایین‌تر از میانگین");
@@ -1067,6 +1097,7 @@ function logConsult(source,override){
 }
 /* buy mini-form */
 $("buy").addEventListener("click",function(){
+ trackEvent("buy_open",{});
  var form=$("buyform"),open=form.classList.toggle("open");
  this.setAttribute("aria-expanded",open?"true":"false");
  if(open){form.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});$("buyName").focus()}
@@ -1082,8 +1113,22 @@ $("buyform").addEventListener("submit",function(e){
  if(!/^09\d{9}$/.test(phone)){err.textContent="شماره تماس معتبر وارد کنید؛ موبایل ۱۱ رقمی با ۰۹ (مثلاً ۰۹۱۲۳۴۵۶۷۸۹).";err.classList.add("show");$("buyPhone").focus();return}
  var btn=$("submitBuy");if(btn.disabled)return;btn.disabled=true;
  logConsult("خرید دوره — توضیحات دوره را خواندم، می‌خواهم دوره را تهیه کنم",{name:name,phone:phone});
+ trackEvent("buy_submit",{});
  $("buySuccess").classList.add("show");
  $("buySuccess").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+});
+
+/* quick consult form: name + phone only */
+$("quickForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var err=$("quickErr");err.classList.remove("show");
+ var name=$("quickName").value.trim(),phone=normalizePhone($("quickPhone").value);
+ if(!name){err.textContent="اسمت را بنویس.";err.classList.add("show");$("quickName").focus();return}
+ if(!/^09\d{9}$/.test(phone)){err.textContent="شماره موبایل معتبر بنویس؛ ۱۱ رقمی با ۰۹.";err.classList.add("show");$("quickPhone").focus();return}
+ var btn=$("submitQuick");if(btn.disabled)return;btn.disabled=true;
+ logConsult("مشاوره سریع سایت",{name:name,phone:phone});
+ trackEvent("quick_consult_submit",{});
+ $("quickSuccess").classList.add("show");
 });
 
 /* consult form */
@@ -1104,6 +1149,7 @@ $("consultForm").addEventListener("submit",function(e){
  updateFormAge();
  var btn=$("submitConsult");if(btn.disabled)return;btn.disabled=true;
  logConsult("سایت");
+ trackEvent("consult_submit",{});
  $("sendSuccess").classList.add("show");
  $("sendSuccess").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
 });
@@ -1129,5 +1175,22 @@ $("consultForm").addEventListener("submit",function(e){
 })();
 </script>
 
+<script>
+/* funnel tracking: CTA + outbound clicks */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a') : null;
+  if (!a) return;
+  var href = a.getAttribute('href') || '';
+  if (href === '#consult') trackEvent('cta_click', { cta: 'consult' });
+  else if (href === '#buy') trackEvent('cta_click', { cta: 'buy' });
+  else if (href === '#calculator') trackEvent('cta_click', { cta: 'calculator' });
+  else if (href === '#faq') trackEvent('cta_click', { cta: 'faq' });
+  else if (href.indexOf('tel:') === 0) trackEvent('call_click', {});
+  else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
+    var dest = href.indexOf('instagram') > -1 ? 'instagram' : href.indexOf('ble.ir') > -1 ? 'bale' : href.indexOf('t.me') > -1 ? 'telegram' : href.indexOf('rubika') > -1 ? 'rubika' : href.indexOf('eitaa') > -1 ? 'eitaa' : href.indexOf('wa.me') > -1 ? 'whatsapp' : 'other';
+    trackEvent('outbound_click', { destination: dest });
+  }
+});
+</script>
 </body>
 </html>
