@@ -1333,5 +1333,99 @@ window.showNextSteps=function(sid){
   });
 })();
 </script>
+<style>
+/* MotionSites scroll-story layer 2026-12-15 — pinned height ruler, section reveals, hero parallax. Lightweight, no external assets. */
+.ruler{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:65;width:26px;height:min(52vh,420px);pointer-events:none;opacity:0;transition:opacity .5s ease}
+.ruler.on{opacity:1}
+.ruler .track{position:absolute;left:50%;top:0;bottom:0;width:4px;transform:translateX(-50%);border-radius:99px;background:rgba(11,61,46,.16)}
+.ruler .fill{position:absolute;left:50%;bottom:0;width:4px;height:0%;transform:translateX(-50%);border-radius:99px;background:linear-gradient(to top,var(--emerald3),var(--gold2))}
+.ruler .tick{position:absolute;left:50%;width:14px;height:2px;transform:translateX(-50%);background:rgba(11,61,46,.35);border-radius:99px}
+.ruler .tick.major{width:22px;background:rgba(201,162,39,.8)}
+.ruler .sprout{position:absolute;left:50%;bottom:0;width:26px;height:26px;transform:translate(-50%,50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFF3C4,#E9D48A);border:1.5px solid var(--gold2);display:grid;place-items:center;box-shadow:0 6px 16px rgba(11,61,46,.28)}
+.ruler .sprout svg{width:15px;height:15px;color:var(--emerald)}
+.ruler .chap{position:absolute;left:32px;bottom:0;transform:translateY(50%);white-space:nowrap;background:rgba(11,61,46,.92);color:#FFE9A8;font-size:12px;font-weight:800;border-radius:999px;padding:3px 12px;opacity:0;transition:opacity .35s ease}
+.ruler .chap.show{opacity:1}
+@media(max-width:760px){.ruler{left:4px;width:20px;height:min(44vh,340px)}.ruler .chap{display:none}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv-d1{transition-delay:.08s}.rv-d2{transition-delay:.16s}.rv-d3{transition-delay:.24s}.rv-d4{transition-delay:.32s}
+.hero .arch img{will-change:transform;transform:scale(1.12)}
+.float-card{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+ .rv{opacity:1;transform:none;transition:none}
+ .ruler{display:none}
+ .hero .arch img{transform:none}
+}
+</style>
+<div class="ruler" id="ruler" aria-hidden="true">
+  <div class="track"></div><div class="fill" id="rulerFill"></div>
+  <div class="sprout" id="rulerSprout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg></div>
+  <div class="chap" id="rulerChap"></div>
+</div>
+<script>
+/* MotionSites scroll-story: reveals + pinned ruler + hero parallax (transform/opacity only) */
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* --- section reveals with stagger --- */
+  var sel='section > .wrap > h2, section > .wrap > .sub, section > .wrap > .eyebrow, .why-card, .chem-card, .expbtn, .get, .step, .tstat, .tcard, .art, .box, .trust, .quickconsult, .explain, .course, .faqwrap, .support-card, .card';
+  var els=document.querySelectorAll(sel);
+  if(reduced||!('IntersectionObserver' in window)){
+    els.forEach(function(e){e.classList.add('in')});
+  }else{
+    els.forEach(function(e){e.classList.add('rv')});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var sibs=en.target.parentElement?Array.prototype.indexOf.call(en.target.parentElement.children,en.target):0;
+          en.target.style.transitionDelay=Math.min(sibs,4)*0.08+'s';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+    /* failsafe: never leave content hidden */
+    setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},6000);
+  }
+  if(reduced)return;
+  /* --- pinned height ruler: grows with scroll, chapter label per section --- */
+  var ruler=document.getElementById('ruler'),fill=document.getElementById('rulerFill'),
+      sprout=document.getElementById('rulerSprout'),chap=document.getElementById('rulerChap');
+  for(var i=1;i<10;i++){var t=document.createElement('div');t.className='tick'+(i%3===0?' major':'');t.style.bottom=(i*10)+'%';ruler.appendChild(t)}
+  var chapters=[
+    ['top','قد، صبر نمی‌کنه'],['explain','توضیحات'],['why-course','چرا دوره ما؟'],
+    ['no-chemical','بدون داروی شیمیایی'],['course','دوره سلنیوم پلاس'],['faq','سؤالات مادرها'],
+    ['calculator','ماشین‌حساب قد'],['supplements','مکمل‌ها'],['results','رضایت مادرها'],
+    ['consult','مشاوره رایگان'],['articles','مقاله‌ها']
+  ].map(function(c){return{el:document.getElementById(c[0]),label:c[1]}}).filter(function(c){return c.el});
+  var heroImg=document.querySelector('.hero .arch img'),
+      fc1=document.querySelector('.fc1'),fc2=document.querySelector('.fc2'),
+      ticking=false,lastChap='';
+  function frame(){
+    ticking=false;
+    var d=document.documentElement,max=d.scrollHeight-window.innerHeight,
+        p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    ruler.classList.toggle('on',window.scrollY>window.innerHeight*0.55);
+    fill.style.height=(p*100)+'%';
+    sprout.style.bottom=(p*100)+'%';
+    chap.style.bottom=(p*100)+'%';
+    var mid=window.scrollY+window.innerHeight*0.45,cur='';
+    for(var j=0;j<chapters.length;j++){if(chapters[j].el.offsetTop<=mid)cur=chapters[j].label}
+    if(cur&&cur!==lastChap){lastChap=cur;chap.textContent=cur;chap.classList.add('show');
+      clearTimeout(chap._t);chap._t=setTimeout(function(){chap.classList.remove('show')},2200)}
+    /* hero parallax while hero on screen */
+    if(window.scrollY<window.innerHeight*1.2){
+      var y=window.scrollY;
+      if(heroImg)heroImg.style.transform='scale(1.12) translateY('+(y*0.06)+'px)';
+      if(fc1)fc1.style.transform='translateY('+(-y*0.05)+'px)';
+      if(fc2)fc2.style.transform='translateY('+(y*0.04)+'px)';
+    }
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(frame)}
+  },{passive:true});
+  frame();
+})();
+</script>
 </body>
 </html>
