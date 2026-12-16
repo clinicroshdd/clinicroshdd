@@ -525,6 +525,21 @@ details p b{color:var(--emerald)}
 .next-steps{text-align:right;max-width:640px;margin:16px auto;background:rgba(255,255,255,.75);border:1px solid #EFE3C2;border-radius:22px;padding:16px 20px}
 .next-steps b{color:var(--emerald)} .next-steps ol{margin:8px 18px 0;padding:0;line-height:2;color:var(--mut);font-weight:700}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.urgency{max-width:640px;margin:16px auto;background:linear-gradient(135deg,#7A2E12,#B34A1F);color:#FFF3E2;border-radius:22px;padding:18px 20px;line-height:2;font-weight:800}
+.urgency b{color:#FFD98A;font-size:19px}
+.result.ok .urgency{background:linear-gradient(135deg,#0E3B2A,#177E74);color:#EAF7EF}
+.calc-lead{max-width:640px;margin:18px auto 4px;background:#fff;border:2px solid var(--gold2);border-radius:26px;padding:22px 20px;box-shadow:var(--shadow-sm)}
+.calc-lead h3{color:var(--emerald);font-size:clamp(19px,3vw,24px);font-weight:900;line-height:1.7;margin-bottom:4px}
+.calc-lead p{margin:0 auto 14px;font-weight:700}
+.calc-lead form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.calc-lead input{flex:1 1 190px;max-width:280px;padding:15px 18px;border-radius:999px;border:1.5px solid #D9BE6A;font:inherit;font-size:16px;background:#FFFDF6;color:var(--ink)}
+.calc-lead button[type=submit]{flex:1 1 220px;max-width:340px;padding:15px 24px;border-radius:999px;border:0;background:linear-gradient(92deg,#F27059,#D94F30);color:#fff;font:inherit;font-weight:900;font-size:17px;cursor:pointer;min-height:56px;box-shadow:0 14px 30px rgba(217,79,48,.35)}
+.calc-lead .cl-err{display:none;color:#B3261E;font-weight:800;margin-top:10px}
+.calc-lead .cl-err.show{display:block}
+.calc-lead .cl-ok{display:none;color:var(--emerald);font-weight:900;margin-top:12px;font-size:17px;line-height:1.9}
+.calc-lead .cl-ok.show{display:block}
+.calc-buy{width:100%;max-width:640px;margin-top:14px}
+.calc-full{display:inline-block;margin-top:12px;color:var(--emerald);font-weight:900;text-decoration:underline}
 /* ---------- supplements ---------- */
 .supp-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;align-items:center;margin-top:8px}
 .supp-photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
@@ -1187,12 +1202,18 @@ $("calcBtn").addEventListener("click",function(){
  var sd=median(b.ageYears,SD[g]),pct=Math.max(1,Math.min(99,Math.round(normCdf(diff/sd)*100)));
  var taller=100-pct,shorter=pct;
  var html="";
- if(below){
+ if(pct<=10){
   html+='<div class="r-title">قد، صبر نمی‌کنه!</div>';
-  html+="<p>فرزندتان ("+ageText(b)+") از میانگین هم‌سن‌هایش کوتاه‌تر است. دوره طلایی رشد محدود است؛ هرچه زودتر مسیر رشد اصلاح شود، جبرانش راحت‌تر است. همین حالا اقدام کنید، عقبش نندازید!</p>";
+  html+="<p>فرزندتان ("+ageText(b)+") از بیشتر هم‌سن‌هایش کوتاه‌تر است و این فاصله را نباید به امید «خودش درست می‌شود» رها کرد. پنجره رشد تا پایان بلوغ باز است و هرچه زودتر مسیر خواب، تغذیه و فعالیت اصلاح شود، فرصت جبران بیشتر است. همین امروز اقدام کنید.</p>";
+ }else if(pct<=25){
+  html+='<div class="r-title">قد، صبر نمی‌کنه!</div>';
+  html+="<p>فرزندتان ("+ageText(b)+") از میانگین هم‌سن‌هایش کوتاه‌تر است. هنوز فرصت جبران هست، اما پنجره رشد همیشگی نیست؛ هرچه زودتر شرایطش دقیق بررسی و مسیر رشد اصلاح شود، بهتر است. همین حالا اقدام کنید، عقبش نندازید.</p>";
+ }else if(pct<50){
+  html+='<div class="r-title">کمی پایین‌تر از میانگین؛ وقت اقدام است</div>';
+  html+="<p>قد فرزندتان ("+ageText(b)+") کمی پایین‌تر از میانگین هم‌سن‌هاست. الان بهترین وقت است که با خواب، تغذیه و ورزش درست این فاصله بیشتر نشود و مسیر رشدش تقویت شود.</p>";
  }else{
   html+='<div class="r-title">وضعیت رشد فرزندتان خوب است</div>';
-  html+="<p>قد فرزندتان ("+ageText(b)+") در محدوده میانگین هم‌سن‌هاست. با خواب، تغذیه و ورزش درست، همین مسیر خوب را حفظ کنید.</p>";
+  html+="<p>قد فرزندتان ("+ageText(b)+") در محدوده میانگین هم‌سن‌ها یا بالاتر است. با خواب، تغذیه و ورزش درست، همین مسیر خوب را حفظ کنید تا در سال‌های رشد از آن عقب نیفتد.</p>";
  }
  html+='<div class="pct-big">از هر ۱۰۰ کودک هم‌سن، <b>'+fa(taller)+' نفر</b> از فرزند شما بلندترند'+(below?"؛ یعنی فرزندتان در صدک تقریبی "+fa(pct)+" قرار دارد.":" و فرزندتان در صدک تقریبی "+fa(pct)+" است.")+'</div>';
  html+='<div class="gauge" aria-label="صدک تقریبی '+fa(pct)+'"><div class="gauge-track"><div class="gauge-dot" style="right:'+pct+'%"></div></div>'
@@ -1203,23 +1224,41 @@ $("calcBtn").addEventListener("click",function(){
   +'<div class="r-num"><div class="v">'+faNum(avgW)+' کیلوگرم</div><div class="k">میانگین وزن هم‌سن‌ها</div></div></div>';
  html+='<div class="r-diff '+(below?"down":"up")+'">اختلاف قد: '+diffTxt+"</div>";
  html+="<p>اختلاف وزن: "+(diffW>=0?faNum(diffW)+" کیلوگرم بالاتر":faNum(Math.abs(diffW))+" کیلوگرم پایین‌تر")+" از میانگین</p>";
- if(below){
-  html+='<div class="next-steps"><b>حالا چه کار کنید؟</b><ol>'
-   +'<li>همین حالا فرم مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه) را پر کنید تا وضعیت فرزندتان دقیق بررسی شود.</li>'
-   +'<li>خواب زود و کافی، صبحانه کامل و ورزش روزانه را از امروز شروع کنید.</li>'
-   +'<li>برای جبران عقب‌ماندگی، دوره سلنیوم پلاس متناسب با بدن فرزندتان آماده می‌شود؛ توضیحات دوره را ببینید.</li></ol></div>';
- }else{
-  html+='<div class="next-steps"><b>برای حفظ این مسیر:</b><ol>'
-   +'<li>خواب زود و کافی، صبحانه کامل و ورزش روزانه را ادامه دهید.</li>'
-   +'<li>قد فرزندتان را هر چند ماه یک‌بار اندازه بگیرید.</li>'
-   +'<li>اگر سؤالی دارید، مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه) بگیرید.</li></ol></div>';
- }
- html+='<div class="cta-row"><button class="btn '+(below?"btn-coral":"btn-emerald")+'" id="calcToForm" type="button">'
-  +(below?"همین حالا مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه) بگیرید":"دریافت برنامه رشد اختصاصی")+'</button>'
-  +'<a class="btn btn-gold" href="#course">توضیحات دوره رو ببین</a></div>';
+ var lateWindow=b.ageYears>=12;
+ html+='<div class="urgency"><b>'+(below?"پنجره رشد همیشگی نیست":"این مسیر خوب را حفظ کنید")+'</b><br>'
+  +(below
+    ? (lateWindow
+        ? "فرزندتان به سال‌های پایانی رشد نزدیک‌تر است؛ برای بررسی دقیق شرایطش همین حالا شماره‌تان را بگذارید تا قبل از بسته شدن پنجره رشد راهنمایی‌تان کنیم."
+        : "سال‌های طلایی رشد همین حالاست؛ برای بررسی دقیق شرایط فرزندتان همین حالا شماره‌تان را بگذارید تا مسیر درست را از امروز شروع کنید.")
+    : "رشد تا پایان بلوغ ادامه دارد؛ اگر می‌خواهید مطمئن شوید خواب، تغذیه و فعالیت فرزندتان درست است، شماره‌تان را بگذارید تا راهنمایی‌تان کنیم.")
+  +'</div>';
+ html+='<div class="calc-lead"><h3>مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه)</h3>'
+  +'<p>فقط اسم و شماره‌ت رو بذار؛ خودمون تماس می‌گیریم و با همین نتیجه ماشین‌حساب راهنماییت می‌کنیم.</p>'
+  +'<form id="calcLeadForm" novalidate>'
+  +'<input id="calcLeadName" placeholder="اسمت" autocomplete="name" aria-label="نام">'
+  +'<input id="calcLeadPhone" placeholder="شماره موبایل 09xxxxxxxxx" inputmode="tel" autocomplete="tel" aria-label="شماره تماس">'
+  +'<button type="submit" id="calcLeadSubmit">ثبت شماره برای مشاوره</button></form>'
+  +'<div class="cl-err" id="calcLeadErr"></div>'
+  +'<div class="cl-ok" id="calcLeadOk">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div></div>';
+ html+='<button class="buybtn calc-buy" id="calcBuyBtn" type="button">من دوره را می‌خواهم تهیه کنم</button>';
+ html+='<a class="calc-full" href="#consult" id="calcToForm">یا فرم کامل مشاوره را پر کنید</a>';
  res.className="result show "+(below?"warn":"ok");res.innerHTML=html;
- $("calcToForm").addEventListener("click",function(){syncCalcToForm();
+ $("calcToForm").addEventListener("click",function(e){e.preventDefault();syncCalcToForm();
   document.getElementById("consult").scrollIntoView({behavior:reduced?"auto":"smooth"})});
+ $("calcBuyBtn").addEventListener("click",function(){syncCalcToForm();
+  trackEvent("buy_open",{placement:"calculator"});openBuyPanel(true)});
+ $("calcLeadForm").addEventListener("submit",function(e){
+  e.preventDefault();syncCalcToForm();
+  var errEl=$("calcLeadErr");errEl.classList.remove("show");
+  var name=$("calcLeadName").value.trim(),phone=normalizePhone($("calcLeadPhone").value);
+  if(!name){errEl.textContent="اسمت را بنویس.";errEl.classList.add("show");$("calcLeadName").focus();return}
+  if(!/^09\d{9}$/.test(phone)){errEl.textContent="شماره موبایل معتبر بنویس؛ ۱۱ رقمی با ۰۹.";errEl.classList.add("show");$("calcLeadPhone").focus();return}
+  var btn=$("calcLeadSubmit");if(btn.disabled)return;btn.disabled=true;
+  logConsult("مشاوره سریع سایت",{name:name,phone:phone,gender:(g==="boy"?"پسر":"دختر"),birth:b.jy+"/"+b.jm+"/"+b.jd,birthObj:b,age:ageText(b),height:h,weight:w});
+  trackEvent("quick_consult_submit",{placement:"calculator"});
+  $("calcLeadOk").classList.add("show");
+  $("calcLeadOk").scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+ });
  res.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
 });
 
