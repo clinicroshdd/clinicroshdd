@@ -433,6 +433,26 @@ table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
 .price .tag{background:rgba(255,248,230,.14);border:1px solid rgba(227,197,101,.5);color:#FFF3D6;border-radius:999px;padding:6px 18px;font-weight:800;font-size:14.5px}
 .buybtn{display:block;width:100%;text-align:center;background:linear-gradient(92deg,#F0D47E,var(--gold) 55%,#B8911F);color:#2A2003;font-size:clamp(21px,3.6vw,29px);font-weight:900;padding:20px 16px;border-radius:999px;border:none;cursor:pointer;font-family:inherit;box-shadow:0 20px 44px rgba(201,162,39,.45);min-height:70px;transition:transform .16s}
 .buybtn:hover{transform:scale(1.015)}
+.buypanel{display:none;background:var(--cream2);color:var(--ink);border-radius:30px;padding:26px 22px;margin-top:22px;border:2px solid var(--gold2);scroll-margin-top:110px}
+.buypanel.open{display:block}
+.buypanel h3{color:var(--emerald);font-size:clamp(20px,3vw,26px);font-weight:900;text-align:center;margin-bottom:6px}
+.buypanel .lead{text-align:center;color:var(--mut);font-weight:700;margin-bottom:18px;line-height:1.9}
+.buypaths{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.buypath{display:block;width:100%;text-align:center;border-radius:22px;padding:20px 14px;font-family:inherit;font-size:19px;font-weight:900;line-height:1.7;cursor:pointer;text-decoration:none;border:2px solid var(--emerald)}
+.buypath small{display:block;font-size:14px;font-weight:700;opacity:.9}
+.buypath-consult{background:#EEF6F0;color:var(--emerald)}
+.buypath-pay{background:var(--emerald);color:#fff}
+.paybox{margin-top:20px;background:#fff;border:2px dashed var(--gold2);border-radius:24px;padding:22px 18px;text-align:center}
+.paybox[hidden]{display:none}
+.paybox .bank{font-weight:900;color:var(--emerald);font-size:18px}
+.cardnum{direction:ltr;font-size:clamp(19px,5.2vw,34px);font-weight:900;letter-spacing:1px;color:var(--ink);margin:10px 0;white-space:nowrap}
+.paybox .holder{font-weight:800;color:var(--mut);margin-bottom:14px}
+.copycard{background:linear-gradient(92deg,#F0D47E,var(--gold));color:#2A2003;border:none;border-radius:999px;padding:13px 34px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;min-height:52px}
+.paynote{margin:16px 0;font-weight:800;line-height:2;color:var(--ink)}
+.paybtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.paybtns a{display:block;border-radius:18px;padding:15px 10px;color:#fff;font-weight:900;text-decoration:none;font-size:17px;line-height:1.7}
+.paybtns small{display:block;font-size:13.5px;font-weight:700;opacity:.95}
+@media(max-width:640px){.buypaths,.paybtns{grid-template-columns:1fr}}
 .microtrust{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px;font-size:13.5px;font-weight:700;color:#FFF3D6}
 .microtrust span{border:1px solid rgba(227,197,101,.45);border-radius:999px;padding:5px 15px;background:rgba(8,46,34,.4)}
 .buyform{display:none;background:var(--cream2);color:var(--ink);border-radius:30px;padding:28px 24px;margin-top:22px;border:2px dashed var(--gold2);scroll-margin-top:110px}
@@ -731,8 +751,26 @@ footer a{color:#FFE9A8;font-weight:800}
       <span class="tag">بعد از آن مکمل نمی‌خواهد</span>
       <span class="tag">یعنی روزی حدود ۱۵۳ هزار تومان برای رشد فرزندتان</span>
     </div>
-    <button class="buybtn" id="buy" type="button" aria-expanded="false" aria-controls="buyform">می‌خوام دوره رو تهیه کنم <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg></button>
-    <p style="text-align:center;margin-top:12px"><a href="#consult" style="color:#FFE9A8;font-weight:800">هنوز مطمئن نیستی؟ اول مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه) بگیر، بعد تصمیم بگیر ←</a></p>
+    <button class="buybtn" id="buy" type="button" aria-expanded="false" aria-controls="buypanel">من دوره را می‌خواهم تهیه کنم</button>
+    <div class="buypanel" id="buypanel">
+      <h3>چطور می‌خواهید ادامه بدهید؟</h3>
+      <p class="lead">دو راه دارید؛ هر کدام راحت‌تر است انتخاب کنید.</p>
+      <div class="buypaths">
+        <a class="buypath buypath-consult" href="#consult">قبل از تهیه نهایی مشاوره می‌خواهم<small>اول شرایط فرزندتان بررسی می‌شود، بعد تصمیم می‌گیرید</small></a>
+        <button class="buypath buypath-pay" id="payPath" type="button" aria-expanded="false" aria-controls="payBox">می‌خواهم تهیه کنم<small>شماره کارت برای واریز را ببینید</small></button>
+      </div>
+      <div class="paybox" id="payBox" hidden>
+        <div class="bank">بانک سامان</div>
+        <div class="cardnum" id="cardNum">6219 8618 4716 1501</div>
+        <div class="holder">به نام امیرحسین پرکار گشتی</div>
+        <button class="copycard" id="copyCard" type="button">کپی شماره کارت</button>
+        <p class="paynote">مبلغ دوره را به این شماره کارت واریز کنید و عکس فیش واریزی را در بله یا واتساپ به شماره <b dir="ltr">09333118571</b> ارسال کنید تا تهیه دوره‌تان نهایی شود.</p>
+        <div class="paybtns">
+          <a style="background:#1FA89A" href="https://ble.ir/clinic_roshd" target="_blank" rel="noopener">ارسال فیش در بله<small dir="ltr">@clinic_roshd</small></a>
+          <a style="background:#25D366" href="https://wa.me/989333118571" target="_blank" rel="noopener">ارسال فیش در واتساپ<small dir="ltr">09333118571</small></a>
+        </div>
+      </div>
+    </div>
     <div class="microtrust"><span>مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه) قبل از تهیه دوره</span></div>
     <form class="buyform" id="buyform" novalidate>
       <div class="stmt">تمام توضیحات دوره را خواندم، می‌خواهم دوره را تهیه کنم</div>
@@ -1215,15 +1253,30 @@ function logConsult(source,override){
  }catch(e){}
 }
 /* buy mini-form */
+function openBuyPanel(scroll){
+ var panel=$("buypanel");panel.classList.add("open");$("buy").setAttribute("aria-expanded","true");
+ if(scroll)panel.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+}
 $("buy").addEventListener("click",function(){
  trackEvent("buy_open",{});
- var form=$("buyform"),open=form.classList.toggle("open");
+ var panel=$("buypanel"),open=panel.classList.toggle("open");
  this.setAttribute("aria-expanded",open?"true":"false");
- if(open){form.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});$("buyName").focus()}
+ if(open)panel.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
 });
 document.querySelectorAll('a[href="#buy"]').forEach(function(a){
- a.addEventListener("click",function(){
-  var form=$("buyform");form.classList.add("open");$("buy").setAttribute("aria-expanded","true")})});
+ a.addEventListener("click",function(){openBuyPanel(false)})});
+$("payPath").addEventListener("click",function(){
+ trackEvent("buy_pay_path",{});
+ var box=$("payBox");box.hidden=false;this.setAttribute("aria-expanded","true");
+ $("buyform").classList.add("open");
+ box.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+});
+$("copyCard").addEventListener("click",function(){
+ var btn=this,card="6219861847161501";
+ function done(){btn.textContent="شماره کارت کپی شد ✓";setTimeout(function(){btn.textContent="کپی شماره کارت"},2500)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(card).then(done).catch(function(){fallback()})}else fallback();
+ function fallback(){var t=document.createElement("textarea");t.value=card;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){btn.textContent=card}document.body.removeChild(t)}
+});
 $("buyform").addEventListener("submit",function(e){
  e.preventDefault();
  var err=$("buyErr");err.classList.remove("show");
