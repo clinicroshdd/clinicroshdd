@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /preview-drift.html
 
 Sitemap: https://clinicroshd.ir/sitemap.xml
