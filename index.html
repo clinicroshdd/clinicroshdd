@@ -1245,10 +1245,21 @@ function formData(){
  };
 }
 var AUTO_LOG_URL="https://script.google.com/macros/s/AKfycbztRY8wXDpaCNlbVSIkm1m9hvfUGwWNg96F2iaH6C3lHAPI6CHOxE9VCEVIr_MYfxl-/exec";
+function heightPercentileLine(d){
+ try{
+  var g=d.gender==="پسر"?"boy":(d.gender==="دختر"?"girl":null);
+  var ageYears=d.birthObj&&!d.birthObj.invalid?d.birthObj.ageYears:null;
+  if(!g||!ageYears||ageYears<1.8||ageYears>18.9||!d.height)return "";
+  var avg=median(ageYears,WHO[g].h),sd=median(ageYears,SD[g]);
+  var pct=Math.max(1,Math.min(99,Math.round(normCdf((d.height-avg)/sd)*100)));
+  return "صدک قد: حدود "+fa(pct)+" — از هر ۱۰۰ کودک هم‌سن، "+fa(100-pct)+" نفر بلندترند (میانگین هم‌سن‌ها حدود "+faNum(avg)+" سانتی‌متر)";
+ }catch(e){return ""}
+}
 function logConsult(source,override){
  try{
   var d=override||formData();
-  var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:d.gender||"",birth:d.birth||"",age:d.age||"",height:(d.height?d.height+" سانتی‌متر":""),weight:(d.weight?d.weight+" کیلوگرم":""),source:source+(window.leadChannel?" | از: "+window.leadChannel:"")};
+  var pctLine=heightPercentileLine(d);
+  var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:d.gender||"",birth:d.birth||"",age:d.age||"",height:(d.height?d.height+" سانتی‌متر"+(pctLine?"\n"+pctLine:""):""),weight:(d.weight?d.weight+" کیلوگرم":""),percentile:pctLine,source:source+(window.leadChannel?" | از: "+window.leadChannel:"")};
   fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
  }catch(e){}
 }
