@@ -59,7 +59,7 @@
 }
 </script>
 <!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-F6VMRVSKF7"></script>
+<script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-F6VMRVSKF7';document.head.appendChild(s)},1500)})</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -93,9 +93,9 @@
     });
   });
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/hero.webp" as="image" type="image/webp" fetchpriority="high">
+<style>@font-face{font-family:Vazirmatn;font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/Vazirmatn.woff2) format("woff2")}</style>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -323,7 +323,7 @@ body .gold-rule{height:4px;width:84px}
       </div>
     </div>
     <div class="arch-wrap">
-      <div class="arch"><img src="assets/hero.jpg" alt="مادر و کودک شاد در کلینیک رشد"></div>
+      <div class="arch"><img src="assets/hero.webp" width="900" height="600" fetchpriority="high" decoding="async" alt="مادر و کودک شاد در کلینیک رشد"></div>
       <div class="float-card fc1"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> خواب + تغذیه + ورزش<small>چهار قدم ساده، در خانه</small></div>
       <div class="float-card fc2"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> رضایت مادرها<small>در هایلایت‌های Porkar.kids</small></div>
     </div>
@@ -867,9 +867,9 @@ footer a{color:#FFE9A8;font-weight:800}
       </div>
     </div>
     <div class="supp-photos">
-      <figure><img loading="lazy" src="assets/photo-2.jpg" alt="پروتئین بارهای کلینیک رشد"></figure>
-      <figure><img loading="lazy" src="assets/photo-4.jpg" alt="پاستیل‌های ویتامینه کلینیک رشد"></figure>
-      <figure><img loading="lazy" src="assets/photo-3.jpg" alt="پودرهای گیاهی کلینیک رشد"></figure>
+      <figure><img loading="lazy" decoding="async" width="400" height="712" src="assets/photo-2.webp" alt="پروتئین بارهای کلینیک رشد"></figure>
+      <figure><img loading="lazy" decoding="async" width="400" height="712" src="assets/photo-4.webp" alt="پاستیل‌های ویتامینه کلینیک رشد"></figure>
+      <figure><img loading="lazy" decoding="async" width="400" height="712" src="assets/photo-3.webp" alt="پودرهای گیاهی کلینیک رشد"></figure>
     </div>
   </div>
   <div class="whygrid" style="margin-top:34px">
@@ -909,17 +909,17 @@ footer a{color:#FFE9A8;font-weight:800}
       <p style="margin-top:12px"><span class="gain">۵ سانتی‌متر رشد</span></p>
     </div>
     <div class="tcard ig">
-      <img src="assets/jenab-porkar.jpg" alt="جناب پرکار، متخصص رشد قد کودکان" loading="lazy" style="width:100%;height:210px;object-fit:cover;object-position:center 22%;border-radius:22px;margin-bottom:16px;border:2px solid rgba(227,197,101,.55)">
+      <img src="assets/jenab-porkar.webp" alt="جناب پرکار، متخصص رشد قد کودکان" loading="lazy" style="width:100%;height:210px;object-fit:cover;object-position:center 22%;border-radius:22px;margin-bottom:16px;border:2px solid rgba(227,197,101,.55)">
       <div class="who"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> هایلایت‌های رضایت و نتایج دوره</div>
       <p>رضایت مادرها و نتیجه‌های بیشتر را در هایلایت‌های پیج <b dir="ltr">porkar.kids</b> ببینید.</p>
       <a class="btn btn-gold" href="https://instagram.com/porkar.kids" target="_blank" rel="noopener">دیدن هایلایت‌های رضایت پیج</a>
     </div>
   </div>
   <div class="rezgrid">
-    <a href="assets/rezayat/rezayat-01.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-01.jpg" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="540" height="960"></a>
-    <a href="assets/rezayat/rezayat-03.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-03.jpg" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="540" height="960"></a>
-    <a href="assets/rezayat/rezayat-07.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-07.jpg" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="540" height="960"></a>
-    <a href="assets/rezayat/rezayat-11.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-11.jpg" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="540" height="960"></a>
+    <a href="assets/rezayat/rezayat-01.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-01.webp" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="480" height="853" decoding="async"></a>
+    <a href="assets/rezayat/rezayat-03.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-03.webp" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="480" height="853" decoding="async"></a>
+    <a href="assets/rezayat/rezayat-07.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-07.webp" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="480" height="853" decoding="async"></a>
+    <a href="assets/rezayat/rezayat-11.jpg" target="_blank" rel="noopener"><img src="assets/rezayat/rezayat-11.webp" alt="رضایت مادر از دوره رشد قد کلینیک رشد" loading="lazy" width="480" height="853" decoding="async"></a>
   </div>
   <p class="rezcap">این‌ها فقط چند نمونه‌اند؛ روی هر عکس بزنید تا بزرگ ببینید. رضایت‌های بیشتر را در هایلایت «نتایج دوره» پیج <b dir="ltr">porkar.kids</b> ببینید.</p>
   <p class="fineprint">نتیجه هر کودک به سن، وضعیت رشد و همراهی خانواده بستگی دارد؛ در مشاوره، شرایط فرزندتان صادقانه بررسی می‌شود.</p>
