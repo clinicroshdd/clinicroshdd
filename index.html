@@ -596,6 +596,19 @@ footer a{color:#FFE9A8;font-weight:800}
 .sticky .s1{background:linear-gradient(92deg,#F0D47E,var(--gold));color:#2A2003;flex:1.15}
 .sticky .s2{background:#EEF6F0;color:var(--emerald);border:1.5px solid #BFE0CD}
 .sticky .s3{background:var(--emerald);color:#FFE9A8;flex:1.15}
+/* ---------- floating support button ---------- */
+.supfab{position:fixed;inset-inline-start:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:95;width:68px;height:68px;border-radius:50%;border:2px solid var(--gold2);background:linear-gradient(150deg,var(--emerald3),var(--emerald));color:#FFE9A8;font:inherit;font-weight:900;font-size:11.5px;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 14px 34px rgba(11,61,46,.38);padding:0}
+.supfab svg{width:24px;height:24px}
+.supfab::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(201,162,39,.55);animation:suppulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes suppulse{0%{transform:scale(.86);opacity:.9}70%{transform:scale(1.12);opacity:0}100%{transform:scale(1.12);opacity:0}}
+.supfab .dot{position:absolute;top:3px;inset-inline-end:5px;width:13px;height:13px;border-radius:50%;background:#2ECC71;border:2px solid #FFFDF6}
+.suppanel{position:fixed;inset-inline-start:14px;bottom:calc(172px + env(safe-area-inset-bottom));z-index:96;width:min(300px,calc(100vw - 28px));background:rgba(255,253,246,.98);backdrop-filter:blur(10px);border:1.5px solid #E7D48F;border-radius:26px;padding:18px;box-shadow:0 24px 60px rgba(11,61,46,.35);transform:translateY(14px) scale(.97);opacity:0;pointer-events:none;transition:.28s}
+.suppanel.show{transform:none;opacity:1;pointer-events:auto}
+.suppanel h3{font-size:18px;margin-bottom:3px;color:var(--ink)}
+.suppanel p{color:var(--mut);font-size:14px;margin-bottom:12px}
+.suppanel a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 16px;margin-top:9px;color:#fff;font-weight:900;font-size:15px;text-decoration:none;min-height:50px}
+.suppanel a small{font-weight:700;opacity:.9;font-size:12.5px}
+@media(prefers-reduced-motion:reduce){.supfab::after{animation:none;display:none}}
 /* ---------- quick consult strip ---------- */
 .heromicro{margin-top:14px;color:#E9DFC2;font-size:15px}
 .quickconsult{margin-top:26px;background:linear-gradient(120deg,#FFF3D6,#FFE9A8);border:1.5px solid #E3C565;border-radius:34px;padding:26px 28px;box-shadow:var(--shadow);text-align:center}
@@ -1092,6 +1105,17 @@ a.socbtn:hover{transform:translateY(-4px);background:rgba(255,201,60,.16)}
   <a class="s2" href="#faq"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg> سوالات متداول</a>
   <a class="s3" href="#buy"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg> تهیه دوره</a>
 </div>
+<button class="supfab" id="supFab" type="button" aria-label="پشتیبانی ۲۴ ساعته" aria-expanded="false" aria-controls="supPanel">
+  <span class="dot" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+  پشتیبانی
+</button>
+<div class="suppanel" id="supPanel" role="dialog" aria-label="پشتیبانی ۲۴ ساعته">
+  <h3>پشتیبانی ۲۴ ساعته 🌿</h3>
+  <p>هر سوالی داری همین حالا به بات پیام بده، جواب می‌دیم.</p>
+  <a style="background:#1FA89A" href="https://ble.ir/clinicroshddbot" target="_blank" rel="noopener">بات بله <small dir="ltr">@clinicroshddbot</small></a>
+  <a style="background:#229ED9" href="https://t.me/Clinicroshddbot" target="_blank" rel="noopener">بات تلگرام <small dir="ltr">@Clinicroshddbot</small></a>
+</div>
 
 <script>
 "use strict";
@@ -1557,6 +1581,20 @@ window.showNextSteps=function(sid){
     if(!ticking){ticking=true;requestAnimationFrame(frame)}
   },{passive:true});
   frame();
+})();
+/* floating support button */
+(function(){
+  var fab=document.getElementById('supFab'),panel=document.getElementById('supPanel');
+  if(!fab||!panel)return;
+  function set(open){panel.classList.toggle('show',open);fab.setAttribute('aria-expanded',open?'true':'false')}
+  fab.addEventListener('click',function(e){e.stopPropagation();set(!panel.classList.contains('show'))});
+  panel.addEventListener('click',function(e){e.stopPropagation()});
+  document.addEventListener('click',function(){set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){
+    if(typeof trackEvent==='function')trackEvent('support_fab_click',{target:a.href});
+    set(false);
+  })});
 })();
 </script>
 </body>
