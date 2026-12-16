@@ -1215,7 +1215,7 @@ $("calcBtn").addEventListener("click",function(){
   html+='<div class="r-title">وضعیت رشد فرزندتان خوب است</div>';
   html+="<p>قد فرزندتان ("+ageText(b)+") در محدوده میانگین هم‌سن‌ها یا بالاتر است. با خواب، تغذیه و ورزش درست، همین مسیر خوب را حفظ کنید تا در سال‌های رشد از آن عقب نیفتد.</p>";
  }
- html+='<div class="pct-big">از هر ۱۰۰ کودک هم‌سن، <b>'+fa(taller)+' نفر</b> از فرزند شما بلندترند'+(below?"؛ یعنی فرزندتان در صدک تقریبی "+fa(pct)+" قرار دارد.":" و فرزندتان در صدک تقریبی "+fa(pct)+" است.")+'</div>';
+ html+='<div class="pct-big">میانگین قد هم‌سن‌هاش حدود <b>'+faNum(avgH)+' سانتی‌متره</b>؛ فرزند شما <b>'+faNum(Math.abs(diff))+' سانتی‌متر '+(diff<0?'کوتاه‌تره':'بلندتره')+'</b><br><small>از هر ۱۰۰ کودک هم‌سن، '+fa(taller)+' نفر از فرزند شما بلندترند.</small></div>';
  html+='<div class="gauge" aria-label="صدک تقریبی '+fa(pct)+'"><div class="gauge-track"><div class="gauge-dot" style="right:'+pct+'%"></div></div>'
   +'<div class="gauge-labels"><span>کوتاه‌تر</span><span>صدک '+fa(pct)+' (تقریبی)</span><span>بلندتر</span></div></div>';
  html+='<div class="r-nums">'
@@ -1291,7 +1291,7 @@ function heightPercentileLine(d){
   if(!g||!ageYears||ageYears<1.8||ageYears>18.9||!d.height)return "";
   var avg=median(ageYears,WHO[g].h),sd=median(ageYears,SD[g]);
   var pct=Math.max(1,Math.min(99,Math.round(normCdf((d.height-avg)/sd)*100)));
-  return "صدک قد: حدود "+fa(pct)+" — از هر ۱۰۰ کودک هم‌سن، "+fa(100-pct)+" نفر بلندترند (میانگین هم‌سن‌ها حدود "+faNum(avg)+" سانتی‌متر)";
+  var d=d.height-avg;return "میانگین قد هم‌سن‌هاش حدود "+faNum(avg)+" سانتی‌متره؛ فرزند شما "+faNum(Math.abs(d))+" سانتی‌متر "+(d<0?"کوتاه‌تره":"بلندتره")+" (از هر ۱۰۰ کودک هم‌سن، "+fa(100-pct)+" نفر بلندترند)";
  }catch(e){return ""}
 }
 function logConsult(source,override){
