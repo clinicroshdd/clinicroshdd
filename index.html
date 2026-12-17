@@ -667,6 +667,11 @@ footer a{color:#FFE9A8;font-weight:800}
 .nextsteps a{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;color:var(--ink);font-weight:800;text-decoration:none}
 .nextsteps a small{display:block;color:var(--mut);font-weight:600;font-size:13px;margin-top:2px}
 .nextsteps a .ns-ic{font-size:24px}
+.nextsteps .ns-need{background:linear-gradient(135deg,#104A36,#0B3D2E);color:#FFF8E6;border-radius:18px;padding:16px 18px;margin:12px 0 14px;line-height:2}
+.nextsteps .ns-need b{color:#FFD95E;font-size:17px}
+.nextsteps .ns-need .ns-detail{display:block;margin-top:6px;background:rgba(255,248,230,.14);border:1px solid rgba(255,217,94,.45);border-radius:12px;padding:8px 12px;font-weight:800}
+.nextsteps a.ns-primary{background:linear-gradient(120deg,#FFD95E,#E9B93B);border-color:#C9A227;color:#3B2E05;box-shadow:0 10px 24px rgba(201,162,39,.35)}
+.nextsteps a.ns-primary small{color:#5A4A12}
 /* ---------- responsive ---------- */
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}
@@ -994,6 +999,7 @@ footer a{color:#FFE9A8;font-weight:800}
       <input id="isoPhone" required inputmode="tel" placeholder="09xxxxxxxxx" autocomplete="tel">
       <button class="btn btn-coral" type="submit" id="submitIso">ثبت درخواست خرید نوشیدنی ISO</button>
       <div class="form-msg" id="isoSuccess" style="margin-top:16px">درخواست خرید نوشیدنی ISO ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div>
+    <div class="nextsteps" id="ns-isoSuccess"></div>
     </form>
   </div>
 </section>
@@ -1346,7 +1352,7 @@ $("calcBtn").addEventListener("click",function(){
   +'<input id="calcLeadPhone" placeholder="شماره موبایل 09xxxxxxxxx" inputmode="tel" autocomplete="tel" aria-label="شماره تماس">'
   +'<button type="submit" id="calcLeadSubmit">ثبت شماره برای مشاوره</button></form>'
   +'<div class="cl-err" id="calcLeadErr"></div>'
-  +'<div class="cl-ok" id="calcLeadOk">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div></div>';
+  +'<div class="cl-ok" id="calcLeadOk">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div><div class="nextsteps" id="ns-calcLeadOk"></div></div>';
  html+='<button class="buybtn calc-buy" id="calcBuyBtn" type="button">من دوره را می‌خواهم تهیه کنم</button>';
  html+='<p style="text-align:center;margin:8px 0 0;font-size:14px;opacity:.85">دوره سلنیوم پلاس از ۹٬۲۰۰٬۰۰۰ تومان، حداقل ۲ ماه؛ روزی حدود ۱۵۳ هزار تومان</p>';
  html+='<a class="calc-full" href="#consult" id="calcToForm">یا فرم کامل مشاوره را پر کنید</a>';
@@ -1365,6 +1371,7 @@ $("calcBtn").addEventListener("click",function(){
   logConsult("مشاوره سریع سایت",{name:name,phone:phone,gender:(g==="boy"?"پسر":"دختر"),birth:b.jy+"/"+b.jm+"/"+b.jd,birthObj:b,age:ageText(b),height:h,weight:w});
   trackEvent("quick_consult_submit",{placement:"calculator"});
   $("calcLeadOk").classList.add("show");
+  if(window.showNextSteps)showNextSteps("calcLeadOk","میانگین قد هم‌سن‌هاش حدود "+faNum(avgH)+" سانتی‌متره؛ فرزند شما "+faNum(Math.abs(diff))+" سانتی‌متر "+(diff<0?"کوتاه‌تره":"بلندتره")+" (از هر ۱۰۰ کودک هم‌سن، "+fa(taller)+" نفر بلندترند).");
   $("calcLeadOk").scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
  });
  res.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
@@ -1473,7 +1480,7 @@ $("isoForm").addEventListener("submit",function(e){
  var btn=$("submitIso");if(btn.disabled)return;btn.disabled=true;
  logConsult("خرید نوشیدنی ISO — بسته ۱۲ تایی، ۳٬۹۸۰٬۰۰۰ تومان",{name:name,phone:phone});
  trackEvent("iso_buy_submit",{});
- $("isoSuccess").classList.add("show");
+ $("isoSuccess").classList.add("show"); if(window.showNextSteps)showNextSteps("isoSuccess");
  $("isoSuccess").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
 });
 
@@ -1509,7 +1516,7 @@ $("consultForm").addEventListener("submit",function(e){
  var btn=$("submitConsult");if(btn.disabled)return;btn.disabled=true;
  logConsult("سایت");
  trackEvent("consult_submit",{});
- $("sendSuccess").classList.add("show"); if(window.showNextSteps)showNextSteps("sendSuccess");
+ $("sendSuccess").classList.add("show"); if(window.showNextSteps)showNextSteps("sendSuccess",heightPercentileLine(formData()));
  $("sendSuccess").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
 });
 </script>
@@ -1552,16 +1559,20 @@ document.addEventListener('click', function (e) {
   }
 });
 /* post-submit next steps: guide mother to calculator/FAQ/supplements before the call */
-window.showNextSteps=function(sid){
+window.showNextSteps=function(sid,detail){
   var box=document.getElementById('ns-'+sid); if(!box||box.classList.contains('show'))return;
-  box.innerHTML='<h4>تا وقتی تماس می‌گیریم، اینا رو ببین </h4>'
-    +'<p>شرایط رشد قد فرزندت رو بهتر بشناس تا موقع مشاوره، با خیال راحت تصمیم بگیری.</p>'
-    +'<a href="#calculator" data-cta="post-calculator"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v3.8M15 9v3M19 9v3.8"/></svg></span><span>صدک قد فرزندت رو حساب کن<small>ببین از هر ۱۰۰ کودک هم‌سن، چند نفر بلندترن</small></span></a>'
-    +'<a href="#faq" data-cta="post-faq"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span><span>سوالات متداول مادرها<small>عوارض، نتیجه، سن مناسب و هزینه</small></span></a>'
-    +'<a href="#supplements" data-cta="post-supplements"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 4.2 2.5 7 7 6z"/><path d="M12 11c0-3.2 2.4-5.4 6-5.4 0 3.8-2.2 6-6 5.4z"/></svg></span><span>مکمل‌های ما رو بشناس<small>طبیعی و شخصی‌سازی‌شده برای بدن فرزندت</small></span></a>'
-    +'<a href="#course" data-cta="post-course"><span class="ns-ic"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5 10 4.5L12 14 2 9.5z"/><path d="M6.5 11.5V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-4.5M22 9.5V15"/></svg></span><span>توضیحات دوره سلنیوم پلاس<small>خواب، تغذیه، ورزش و مکمل در یک دوره</small></span></a>';
+  box.innerHTML='<h4>مامان عزیز، شماره‌ت ثبت شد 🌿</h4>'
+    +'<div class="ns-need"><b>قد، صبر نمی‌کنه.</b><br>پنجره رشد فرزندت تا پایان بلوغ بازه و هر ماهی که بدون برنامه درست بگذره، از همین فرصت کم می‌شه. برای همین تا وقتی تماس می‌گیریم، اول با روش ما آشنا شو تا موقع مشاوره با خیال راحت تصمیم بگیری.'
+    +(detail?'<span class="ns-detail">'+detail+'</span>':'')
+    +'</div>'
+    +'<p>از اینجا شروع کن؛ توضیحات کامل کلینیک، دوره و مکمل‌ها جدا جدا آماده است:</p>'
+    +'<a class="ns-primary" href="#explain" data-cta="post-explain"><span class="ns-ic">👈</span><span>اول توضیحات رو ببین و با ما آشنا شو<small>چرا دوره ما؟ مکمل‌ها چیه؟ دوره سلنیوم پلاس چطور کار می‌کنه؟</small></span></a>'
+    +'<a href="#course" data-cta="post-course"><span class="ns-ic">🎓</span><span>توضیحات دوره سلنیوم پلاس<small>خواب، تغذیه شخصی، ورزش خانه و مکمل در یک دوره</small></span></a>'
+    +'<a href="#iso-drink" data-cta="post-iso"><span class="ns-ic">🥤</span><span>شربت افزایش قد Dynamin ISO<small>بدون شکر، بدون کافئین، بدون داروی شیمیایی</small></span></a>'
+    +(sid==='calcLeadOk'?'':'<a href="#calculator" data-cta="post-calculator"><span class="ns-ic">📏</span><span>قد فرزندت رو با هم‌سن‌هاش مقایسه کن<small>ببین میانگین قد هم‌سن‌هاش چقدره و فرزندت کجای این مقایسه است</small></span></a>')
+    +'<a href="#faq" data-cta="post-faq"><span class="ns-ic">❓</span><span>سوالات متداول مادرها<small>عوارض، نتیجه، سن مناسب و هزینه</small></span></a>';
   box.classList.add('show');
-  box.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){trackEvent('post_submit_click',{target:a.getAttribute('data-cta')})})});
+  box.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){trackEvent('post_submit_click',{target:a.getAttribute('data-cta')});var pop=document.getElementById('qcPop');if(pop)pop.classList.remove('show')})});
   var pop=document.getElementById('qcPop');
   if(sid==='popSuccess'&&pop){pop.style.maxHeight='86vh';pop.style.overflowY='auto'}
 };
