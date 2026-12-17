@@ -187,7 +187,11 @@ body.drawer-open .side-drawer{transform:translateX(0)}
 .hero .subline{font-size:clamp(17px,2.4vw,20px);color:#F1EAD3;max-width:560px}
 .hero .subline b{color:#fff}
 .btn-calc{background:#fff;color:var(--emerald);border:2px solid var(--emerald)}
-.herobtns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.herobtns{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px;max-width:560px}
+.herobtns .btn{flex-direction:column;gap:7px;border-radius:26px;padding:20px 12px 16px;min-height:128px;font-size:16.5px;line-height:1.6}
+.herobtns .btn .ic-svg{width:30px;height:30px}
+.herobtns .btn small{font-size:12.5px;font-weight:700;opacity:.85;line-height:1.5}
+.btn-drink{background:linear-gradient(145deg,#2BB3A3,#0E7A6B);color:#fff;border:1.5px solid rgba(255,248,230,.55);box-shadow:0 16px 34px rgba(43,179,163,.38)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:15px 34px;font-weight:900;font-size:17.5px;min-height:56px;border:none;cursor:pointer;font-family:inherit;transition:transform .16s,box-shadow .16s;text-align:center}
 .btn:hover{transform:translateY(-2px)}
 .btn-gold{background:linear-gradient(135deg,#F0D47E,var(--gold));color:#2A2003;box-shadow:0 16px 34px rgba(201,162,39,.42)}
@@ -322,10 +326,10 @@ body .gold-rule{height:4px;width:84px}
       <h1>قد، <span class="gold">صبر نمی‌کنه</span><span class="dot">!</span></h1>
       <p class="subline">افزایش قد فرزندتان با روش <b>طبیعی و شخصی‌سازی‌شده</b>؛ خواب درست، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی — <b>بدون داروی شیمیایی و هورمونی</b>.</p>
       <div class="herobtns">
-        <a class="btn btn-gold" href="#consult"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg> مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه) بگیر</a>
-        <a class="btn btn-ghost" href="#buy"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg> تهیه دوره</a>
-        <a class="btn btn-calc" href="#calculator"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v3.8M15 9v3M19 9v3.8"/></svg> قد فرزندت رو حساب کن</a>
-        <a class="btn btn-ig" href="https://instagram.com/porkar.kids?utm_source=site&utm_medium=button" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".7" fill="currentColor"/></svg> ورود به پیج اینستاگرام</a>
+        <a class="btn btn-gold" href="#consult"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>مشاوره تخصصی افزایش قد فرزندتون</span><small>(رایگان انجام میشه)</small></a>
+        <a class="btn btn-drink" href="#iso-drink"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5h4M10.5 2.5v4L8 10v9.5A2.5 2.5 0 0 0 10.5 22h3A2.5 2.5 0 0 0 16 19.5V10l-2.5-3.5v-4"/><path d="M8 14h8"/></svg><span>تهیه شربت افزایش قد</span><small>Dynamin ISO</small></a>
+        <a class="btn btn-ghost" href="#buy"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><span>تهیه دوره</span><small>دوره‌های سلنیوم پلاس</small></a>
+        <a class="btn btn-calc" href="#calculator"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1.5"/><path d="M7 9v3M11 9v3.8M15 9v3M19 9v3.8"/></svg><span>قد فرزندت رو حساب کن</span><small>مقایسه با هم‌سن‌هاش</small></a>
       </div>
       <p class="heromicro">اول رایگان مشاوره بگیر، شرایط قد فرزندت را بشنو، بعد با خیال راحت تصمیم بگیر.</p>
       <div class="badges">
@@ -653,7 +657,7 @@ footer a{color:#FFE9A8;font-weight:800}
 /* ---------- responsive ---------- */
 @media(max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center}
- .hero .subline{margin-inline:auto}.herobtns,.badges{justify-content:center}
+ .hero .subline{margin-inline:auto}.herobtns{margin-inline:auto}.badges{justify-content:center}
  .trustgrid{grid-template-columns:repeat(2,1fr)}.trustgrid .tstat:last-child{grid-column:span 2}
  .gets{grid-template-columns:repeat(2,1fr)}.gets .get:last-child{grid-column:span 2}
  .steps,.four{grid-template-columns:1fr 1fr}
@@ -1528,6 +1532,7 @@ document.addEventListener('click', function (e) {
   if (href === '#consult') trackEvent('cta_click', { cta: 'consult' });
   else if (href === '#buy') trackEvent('cta_click', { cta: 'buy' });
   else if (href === '#calculator') trackEvent('cta_click', { cta: 'calculator' });
+  else if (href === '#iso-drink') trackEvent('cta_click', { cta: 'iso-drink' });
   else if (href === '#faq') trackEvent('cta_click', { cta: 'faq' });
   else if (href.indexOf('tel:') === 0) trackEvent('call_click', {});
   else if (/^https?:\/\//.test(href) && href.indexOf(location.host) === -1) {
