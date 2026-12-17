@@ -569,6 +569,20 @@ details p b{color:var(--emerald)}
 .calc-lead .cl-ok.show{display:block}
 .calc-buy{width:100%;max-width:640px;margin-top:14px}
 .calc-full{display:inline-block;margin-top:12px;color:var(--emerald);font-weight:900;text-decoration:underline}
+.calc-explain{max-width:640px;margin:18px auto;text-align:right;background:#fff;border:1.5px solid #E7D48F;border-radius:24px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.calc-explain h3{color:var(--emerald);font-size:20px;font-weight:900;margin-bottom:6px}
+.calc-explain p{margin:6px 0;max-width:none;text-align:right}
+.calc-explain ul{margin:10px 20px 4px;padding:0;color:var(--mut);line-height:2;font-weight:700}
+.calc-explain b{color:var(--emerald)}
+.calc-need{max-width:640px;margin:16px auto;text-align:right;background:linear-gradient(145deg,#FFF7E6,#FFE9D6);border:2px solid #FFC4AC;border-radius:24px;padding:20px 22px}
+.result.ok .calc-need{background:linear-gradient(145deg,#EEF8F1,#FBF6EA);border-color:#BFE0CD}
+.calc-need h3{color:#B34A1F;font-size:21px;font-weight:900;margin-bottom:6px}
+.result.ok .calc-need h3{color:var(--emerald)}
+.calc-need p{margin:6px 0;max-width:none;text-align:right}
+.calc-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.calc-steps span{background:rgba(255,255,255,.82);border:1px solid #EFE3C2;border-radius:16px;padding:11px 13px;color:var(--emerald);font-weight:900;text-align:center}
+.calc-consult-push{display:block;width:100%;max-width:640px;margin:16px auto 0;padding:17px 22px;border:0;border-radius:999px;background:linear-gradient(92deg,#F27059,#D94F30);color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 14px 30px rgba(217,79,48,.32)}
+@media(max-width:520px){.calc-steps{grid-template-columns:1fr}.calc-explain,.calc-need{padding:18px 16px}}
 /* ---------- supplements ---------- */
 .supp-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;align-items:center;margin-top:8px}
 .supp-photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
@@ -1329,14 +1343,36 @@ $("calcBtn").addEventListener("click",function(){
   html+="<p>قد فرزندتان ("+ageText(b)+") در محدوده میانگین هم‌سن‌ها یا بالاتر است. با خواب، تغذیه و ورزش درست، همین مسیر خوب را حفظ کنید تا در سال‌های رشد از آن عقب نیفتد.</p>";
  }
  html+='<div class="pct-big">میانگین قد هم‌سن‌هاش حدود <b>'+faNum(avgH)+' سانتی‌متره</b>؛ فرزند شما <b>'+faNum(Math.abs(diff))+' سانتی‌متر '+(diff<0?'کوتاه‌تره':'بلندتره')+'</b><br><small>از هر ۱۰۰ کودک هم‌سن، '+fa(taller)+' نفر از فرزند شما بلندترند.</small></div>';
- html+='<div class="gauge" aria-label="صدک تقریبی '+fa(pct)+'"><div class="gauge-track"><div class="gauge-dot" style="right:'+pct+'%"></div></div>'
-  +'<div class="gauge-labels"><span>کوتاه‌تر</span><span>صدک '+fa(pct)+' (تقریبی)</span><span>بلندتر</span></div></div>';
+ html+='<div class="gauge" aria-label="جای تقریبی فرزند شما بین هم‌سن‌ها"><div class="gauge-track"><div class="gauge-dot" style="right:'+pct+'%"></div></div>'
+  +'<div class="gauge-labels"><span>کوتاه‌تر از بیشتر هم‌سن‌ها</span><span>جای فرزند شما</span><span>بلندتر از بیشتر هم‌سن‌ها</span></div></div>';
  html+='<div class="r-nums">'
+  +'<div class="r-num"><div class="v">'+faNum(h)+' سانتی‌متر</div><div class="k">قد فعلی فرزند شما</div></div>'
   +'<div class="r-num"><div class="v">'+faNum(avgH)+' سانتی‌متر</div><div class="k">میانگین قد هم‌سن‌ها</div></div>'
-  +'<div class="r-num"><div class="v">'+fa(pct)+'</div><div class="k">صدک تقریبی قد</div></div>'
+  +'<div class="r-num"><div class="v">'+faNum(w)+' کیلوگرم</div><div class="k">وزن فعلی فرزند شما</div></div>'
   +'<div class="r-num"><div class="v">'+faNum(avgW)+' کیلوگرم</div><div class="k">میانگین وزن هم‌سن‌ها</div></div></div>';
  html+='<div class="r-diff '+(below?"down":"up")+'">اختلاف قد: '+diffTxt+"</div>";
  html+="<p>اختلاف وزن: "+(diffW>=0?faNum(diffW)+" کیلوگرم بالاتر":faNum(Math.abs(diffW))+" کیلوگرم پایین‌تر")+" از میانگین</p>";
+ var weightExplain=Math.abs(diffW)<1
+   ? "وزنش نزدیک میانگین هم‌سن‌هاست؛ پس برای فهمیدن علت فاصله قد، فقط وزن کافی نیست و خواب، اشتها، کیفیت غذا، فعالیت و سرعت رشد ماه‌های گذشته هم باید بررسی شود."
+   : (diffW<0
+     ? "وزنش از میانگین هم‌سن‌ها پایین‌تر است؛ این می‌تواند کنار قد کوتاه‌تر مهم باشد، چون بدن برای رشد به انرژی و مواد مغذی کافی نیاز دارد. اما از روی یک عدد نمی‌شود علت را قطعی گفت؛ اشتها، هضم، خواب و کیفیت وعده‌ها باید کنار هم دیده شود."
+     : "وزنش از میانگین هم‌سن‌ها بالاتر است؛ وزن بیشتر به‌تنهایی یعنی رشد قد بهتر نیست. کیفیت غذا، خواب، تحرک و زمان‌بندی بلوغ تعیین می‌کند این انرژی چطور به رشد قد کمک کند.");
+ var heightExplain=pct<=25
+   ? "یعنی فاصله‌اش با بیشتر هم‌سن‌ها محسوس است. این نتیجه تشخیص بیماری نیست، ولی یک علامت مهم است که نباید فقط منتظر بمانید تا خودش جبران شود؛ اول باید معلوم شود خواب، تغذیه، فعالیت، کمبودها یا نزدیک شدن بلوغ کدام بخش مسیر رشد را کند کرده است."
+   : (pct<50
+     ? "یعنی کمی پایین‌تر از میانگین است و هنوز می‌شود زود جلوی بیشتر شدن فاصله را گرفت. نکته مهم سرعت رشد در ماه‌های آینده است، نه فقط قد امروز؛ برای همین شرایطش باید دقیق‌تر بررسی شود."
+     : "یعنی امروز در محدوده میانگین یا بالاتر است. هدف حالا حفظ همین مسیر تا پایان بلوغ است؛ خواب دیر، غذای ضعیف یا کم‌تحرکی می‌تواند در سال‌های بعدی این جایگاه را پایین بیاورد.");
+ html+='<div class="calc-explain"><h3>این نتیجه یعنی چی؟</h3>'
+  +'<p><b>قد:</b> '+heightExplain+'</p>'
+  +'<p><b>وزن:</b> '+weightExplain+'</p>'
+  +'<p>ماشین‌حساب فقط قد و وزن امروز را با هم‌سن‌ها مقایسه می‌کند؛ علت را مشخص نمی‌کند. در مشاوره، همین نتیجه کنار سن، خواب، اشتها، تغذیه، فعالیت و سابقه رشد بررسی می‌شود تا قدم بعدی برای بدن خود فرزندتان روشن شود.</p></div>';
+ html+='<div class="calc-need"><h3>'+(below?'چرا نباید این نتیجه را رها کنید؟':'چرا همین مسیر خوب باید مراقبت شود؟')+'</h3>'
+  +'<p>'+(below
+      ? 'پنجره رشد تا پایان بلوغ باز است و قد، صبر نمی‌کنه. هر ماهی که بدون شناخت علت و برنامه درست بگذرد، از فرصت جبران کم می‌شود؛ مخصوصاً وقتی فاصله با هم‌سن‌ها همین حالا دیده می‌شود.'
+      : 'رشد تا پایان بلوغ ادامه دارد و جایگاه امروز تضمین فردا نیست. با بررسی زودهنگام، خواب، تغذیه و فعالیت درست می‌ماند و فرزندتان از مسیر رشدش عقب نمی‌افتد.')
+  +'</p><p><b>روش کلینیک چهار قدم دارد:</b></p><div class="calc-steps"><span>۱) خواب درست</span><span>۲) تغذیه شخصی</span><span>۳) ورزش خانگی رشد قد</span><span>۴) مکمل شخصی‌سازی‌شده</span></div>'
+  +'<button class="calc-consult-push" id="calcConsultPush" type="button">همین نتیجه را برای مشاوره تخصصی بفرست</button>'
+  +'<p style="text-align:center;font-weight:800">مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه)؛ فقط اسم و شماره‌ت را در فرم زیر بذار.</p></div>';
  var lateWindow=b.ageYears>=12;
  html+='<div class="urgency"><b>'+(below?"پنجره رشد همیشگی نیست":"این مسیر خوب را حفظ کنید")+'</b><br>'
   +(below
@@ -1357,6 +1393,9 @@ $("calcBtn").addEventListener("click",function(){
  html+='<p style="text-align:center;margin:8px 0 0;font-size:14px;opacity:.85">دوره سلنیوم پلاس از ۹٬۲۰۰٬۰۰۰ تومان، حداقل ۲ ماه؛ روزی حدود ۱۵۳ هزار تومان</p>';
  html+='<a class="calc-full" href="#consult" id="calcToForm">یا فرم کامل مشاوره را پر کنید</a>';
  res.className="result show "+(below?"warn":"ok");res.innerHTML=html;
+ $("calcConsultPush").addEventListener("click",function(){syncCalcToForm();trackEvent("cta_click",{cta:"calculator_consult_push"});
+  document.querySelector(".calc-lead").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  setTimeout(function(){$("calcLeadName").focus()},reduced?0:450)});
  $("calcToForm").addEventListener("click",function(e){e.preventDefault();syncCalcToForm();
   document.getElementById("consult").scrollIntoView({behavior:reduced?"auto":"smooth"})});
  $("calcBuyBtn").addEventListener("click",function(){syncCalcToForm();
