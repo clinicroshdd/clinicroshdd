@@ -1269,6 +1269,7 @@ $("calcBtn").addEventListener("click",function(){
   +'<div class="cl-err" id="calcLeadErr"></div>'
   +'<div class="cl-ok" id="calcLeadOk">ثبت شد ✅ به‌زودی باهات تماس می‌گیریم.</div></div>';
  html+='<button class="buybtn calc-buy" id="calcBuyBtn" type="button">من دوره را می‌خواهم تهیه کنم</button>';
+ html+='<p style="text-align:center;margin:8px 0 0;font-size:14px;opacity:.85">دوره سلنیوم پلاس از ۹٬۲۰۰٬۰۰۰ تومان، حداقل ۲ ماه؛ روزی حدود ۱۵۳ هزار تومان</p>';
  html+='<a class="calc-full" href="#consult" id="calcToForm">یا فرم کامل مشاوره را پر کنید</a>';
  res.className="result show "+(below?"warn":"ok");res.innerHTML=html;
  $("calcToForm").addEventListener("click",function(e){e.preventDefault();syncCalcToForm();
@@ -1327,7 +1328,7 @@ function logConsult(source,override){
   var d=override||formData();
   var pctLine=heightPercentileLine(d);
   var payload={name:d.name||"",family:d.family||"",phone:(d.phone?"'"+d.phone:""),gender:d.gender||"",birth:d.birth||"",age:d.age||"",height:(d.height?d.height+" سانتی‌متر"+(pctLine?"\n"+pctLine:""):""),weight:(d.weight?d.weight+" کیلوگرم":""),percentile:pctLine,source:source+(window.leadChannel?" | از: "+window.leadChannel:"")};
-  fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
+  try{localStorage.setItem('leadDone','1')}catch(e){} fetch(AUTO_LOG_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).catch(function(){});
  }catch(e){}
 }
 /* buy mini-form */
@@ -1462,16 +1463,16 @@ window.showNextSteps=function(sid){
   function done(){ try{return sessionStorage.getItem('qcDone')==='1'}catch(e){return false} }
   function mark(){ try{sessionStorage.setItem('qcDone','1')}catch(e){} }
   function show(){
-    if(shown||done())return; shown=true; mark();
+    if(shown||done())return; try{if(localStorage.getItem('leadDone')==='1')return}catch(e){} var ae=document.activeElement; if(ae&&(ae.tagName==='INPUT'||ae.tagName==='SELECT'||ae.tagName==='TEXTAREA'))return; shown=true; mark();
     pop.classList.add('show'); trackEvent('popup_show',{});
   }
   document.getElementById('qcClose').addEventListener('click',function(){
     pop.classList.remove('show'); trackEvent('popup_close',{});
   });
-  setTimeout(show,45000);
+  setTimeout(show,75000);
   window.addEventListener('scroll',function(){
     var d=document.documentElement;
-    if(d.scrollHeight>0 && (window.scrollY+window.innerHeight)/d.scrollHeight>0.55) show();
+    if(d.scrollHeight>0 && (window.scrollY+window.innerHeight)/d.scrollHeight>0.70) show();
   },{passive:true});
   document.getElementById('popForm').addEventListener('submit',function(e){
     e.preventDefault();
