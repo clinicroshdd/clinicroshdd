@@ -23,6 +23,8 @@
 - چطور ثبت‌نام کنم؟ اول مشاوره رایگان در سایت، بعد ثبت‌نام دوره.
 - نتیجه تضمین شده است؟ تضمین عددی داده نمی‌شود؛ قد کودک قدم‌به‌قدم اندازه‌گیری و پیگیری می‌شود.
 
+- [متن کامل مقاله‌ها و پاسخ‌ها برای موتورهای پاسخ](https://clinicroshd.ir/llms-full.txt)
+
 ## مقاله‌ها
 - https://clinicroshd.ir/maghaleha/afzayesh-ghad-koodakan.html
 - https://clinicroshd.ir/maghaleha/afzayesh-vazn-koodak-laghar.html

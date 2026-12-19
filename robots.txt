@@ -4,4 +4,64 @@ Disallow: /preview-drift.html
 Disallow: /preview-v2/
 Disallow: /preview-v3/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
 Sitemap: https://clinicroshd.ir/sitemap.xml
