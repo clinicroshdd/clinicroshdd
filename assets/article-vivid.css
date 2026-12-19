@@ -65,3 +65,22 @@ summary{color:var(--emerald)!important}
 footer{background:linear-gradient(160deg,var(--emerald),#06231A)!important;border-top:4px solid var(--gold)}
 .sticky-bar{background:rgba(255,249,238,.95)!important;border-top:3px solid var(--gold)!important}
 @media(max-width:640px){.article-wrap{border-radius:24px;padding:20px 16px;margin:14px 10px 0!important;width:auto}.wrap{padding:0 10px}.article-wrap h2{font-size:1.28rem!important}#toc{top:66px}.article-wrap p{font-size:1rem}}
+
+/* Easy Table of Contents (2026-12-19) */
+#toc.easy-toc{position:static;display:block;overflow:visible;margin:22px 0 8px;padding:0;background:#fffdfa;border:2px solid #EADFC4;border-top:5px solid #C9A227;border-radius:20px;box-shadow:0 14px 34px -20px rgba(11,61,46,.35)}
+#toc .toc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(135deg,#0B3D2E,#14532d);color:#FBF6EA;border:0;border-radius:15px 15px 0 0;padding:14px 18px;cursor:pointer;font-family:inherit}
+#toc.toc-closed .toc-head{border-radius:15px}
+#toc .toc-title{font-weight:900;font-size:1.08rem}
+#toc .toc-toggle{flex:none;font-size:.85rem;font-weight:800;color:#F3E5B8;border:1px solid rgba(243,229,184,.6);border-radius:999px;padding:4px 12px}
+#toc .toc-list{list-style:none;margin:0;padding:12px 14px 14px}
+#toc.toc-closed .toc-list{display:none}
+#toc .toc-list li{margin:2px 0}
+#toc a{display:flex;align-items:center;gap:10px;flex:none;min-height:42px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:#1E2B25;font-weight:800;font-size:.98rem;text-decoration:none;line-height:1.7}
+#toc a:hover{background:#F3E5B8}
+#toc a.toc-active{background:#0B3D2E;color:#F3E5B8}
+#toc .toc-num{flex:none;width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,#C9A227,#E3B93B);color:#0B3D2E;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:900}
+#toc .toc-sub{list-style:none;margin:0 42px 6px 0;padding:0;border-right:2px dashed #EADFC4}
+#toc .toc-sub a{min-height:36px;padding:5px 12px;font-weight:600;font-size:.92rem;color:#3D4F45}
+#toc .toc-sub a.toc-active{color:#F3E5B8}
+html{scroll-behavior:smooth}
+.article-wrap h2,.article-wrap h3{scroll-margin-top:96px}
