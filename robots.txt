@@ -64,4 +64,28 @@ Disallow: /preview-drift.html
 Disallow: /preview-v2/
 Disallow: /preview-v3/
 
+User-agent: Perplexity-User
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: meta-webindexer
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: meta-externalfetcher
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /preview-drift.html
+Disallow: /preview-v2/
+Disallow: /preview-v3/
+
 Sitemap: https://clinicroshd.ir/sitemap.xml
