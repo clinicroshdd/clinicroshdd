@@ -283,6 +283,7 @@ body.drawer-open .side-drawer{transform:translateX(0)}
  .side-rail a:hover{background:rgba(255,201,60,.18);color:#fff}
 }
 @media(max-width:640px){.logo small{display:none}.nav{gap:8px}.nav .buy{padding:10px 13px;font-size:14px}.logo{font-size:18px}.logo .mark{width:38px;height:38px;flex-basis:38px}.burger{padding:0 10px;gap:7px}.burger-label b{font-size:15px}.burger-label small{font-size:10px}}
+@media(max-width:380px){.nav{gap:6px}.logo{font-size:15px;gap:6px}.logo .mark{width:32px;height:32px;flex-basis:32px}.burger{padding:0 8px;gap:5px}.burger-label small{display:none}.nav .buy{padding:9px 10px;font-size:13px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:
@@ -536,7 +537,21 @@ table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
 .cmpbtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .cmpbtns .btn{min-width:min(320px,100%)}
 @media(max-width:900px){.expgrid{grid-template-columns:repeat(2,1fr)}.expgrid .expbtn:last-child{grid-column:span 2}.chemgrid{grid-template-columns:1fr}}
-@media(max-width:640px){.explain,.chem,.compare{padding:32px 20px;border-radius:34px}.expbtn{font-size:17px;min-height:120px}.cmpbtns .btn{width:100%}}
+@media(max-width:640px){.explain,.chem,.compare{padding:32px 20px;border-radius:34px}.expbtn{font-size:17px;min-height:120px}.cmpbtns .btn{width:100%}
+ /* all text fully visible on phones: compare table stacks, no sideways scroll */
+ .cmpwrap{overflow-x:visible}
+ table.cmp{min-width:0}
+ table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:100%}
+ table.cmp thead{display:none}
+ table.cmp tbody th{white-space:normal;background:#EAF5EE;border-bottom:0;padding:14px 18px 4px;font-size:17px}
+ table.cmp td{border-bottom:0;padding:6px 18px}
+ table.cmp td:nth-of-type(1)::before{content:"دوره ما (سلنیوم پلاس): ";font-weight:900;color:#104A36}
+ table.cmp td:nth-of-type(2){border-bottom:1.5px solid #E6EFE8;padding-bottom:16px}
+ table.cmp td:nth-of-type(2)::before{content:"مسیر شیمیایی: ";font-weight:900;color:#9A3B17}
+ h2 .accent{white-space:normal}
+ .socbtn small{white-space:normal;overflow-wrap:anywhere}
+ .sticky a{white-space:normal;line-height:1.5}
+}
 
 /* ---------- course ---------- */
 .course{position:relative;background:
