@@ -462,6 +462,17 @@ body .gold-rule{height:4px;width:84px}
 </div>
 
 <div class="wrap">
+<!-- مسیر شروع مادر تازه‌وارد -->
+<section class="startpath" id="start-here" aria-label="از کجا شروع کنم؟">
+  <h2>تازه اومدی؟ از اینجا شروع کن</h2>
+  <p class="sp-sub">لازم نیست همه‌چیز رو همین الان بدونی؛ این سه قدم به ترتیب، راه رو نشونت می‌ده.</p>
+  <div class="sp-grid">
+    <a class="sp-card" href="#calculator"><span class="sp-num">۱</span><span><b>اول ببین قد فرزندت نسبت به هم‌سن‌هاش چطوره</b><span>سن، قد و وزنش رو وارد کن تا با میانگین هم‌سن‌هاش مقایسه بشه؛ همین‌جا، بدون ثبت‌نام.</span><span class="sp-go">قد فرزندت رو حساب کن ←</span></span></a>
+    <a class="sp-card" href="#quick-consult"><span class="sp-num">۲</span><span><b>بعد شرایط رشدش رو با مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه) بررسی کن</b><span>فقط اسم و شماره‌ت رو بذار؛ خودمون تماس می‌گیریم و می‌گیم اصلاً نیاز به اقدام هست یا نه.</span><span class="sp-go">شماره‌م رو می‌ذارم ←</span></span></a>
+    <a class="sp-card" href="#course"><span class="sp-num">۳</span><span><b>اگه لازم بود، تازه اون‌وقت دوره رو بشناس</b><span>خواب، تغذیه اختصاصی، ورزش خانگی و مکمل غذایی؛ بدون داروی شیمیایی و هورمونی.</span><span class="sp-go">توضیحات دوره‌های سلنیوم پلاس ←</span></span></a>
+  </div>
+</section>
+
 <!-- ۳) نوار اعتماد -->
 <div class="trust">
   <div class="tt"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20c.7-3.4 3-5 6-5s5.3 1.6 6 5"/><path d="M16 5.4a3.5 3.5 0 0 1 0 6.2M17.8 15.3c1.8.6 2.9 2 3.2 4.2"/></svg> چرا مادرها به کلینیک رشد اعتماد می‌کنن؟</div>
@@ -764,6 +775,17 @@ footer a{color:#FFE9A8;font-weight:800}
 .suppanel a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 16px;margin-top:9px;color:#fff;font-weight:900;font-size:15px;text-decoration:none;min-height:50px}
 .suppanel a small{font-weight:700;opacity:.9;font-size:12.5px}
 @media(prefers-reduced-motion:reduce){.supfab::after{animation:none;display:none}}
+/* ---------- new-mother start path (SXO) ---------- */
+.startpath{margin-top:26px;text-align:center}
+.startpath h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:6px}
+.startpath .sp-sub{color:var(--mut);margin-bottom:18px}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:start}
+.sp-card{display:flex;gap:14px;align-items:flex-start;background:#FFFDF6;border:1.5px solid #E7D48F;border-radius:26px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);min-height:96px}
+.sp-num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--emerald);color:#FFE9A8;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center}
+.sp-card b{display:block;font-size:17px;line-height:1.7;margin-bottom:3px}
+.sp-card span{color:var(--mut);font-size:14.5px;line-height:1.9}
+.sp-card .sp-go{display:block;color:var(--emerald);font-weight:900;font-size:14.5px;margin-top:6px}
+@media(max-width:760px){.sp-grid{grid-template-columns:1fr}}
 /* ---------- quick consult strip ---------- */
 .heromicro{margin-top:14px;color:#E9DFC2;font-size:15px}
 .quickconsult{margin-top:26px;background:linear-gradient(120deg,#FFF3D6,#FFE9A8);border:1.5px solid #E3C565;border-radius:34px;padding:26px 28px;box-shadow:var(--shadow);text-align:center}
