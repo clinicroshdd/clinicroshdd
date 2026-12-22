@@ -390,6 +390,18 @@ body .gold-rule{height:4px;width:84px}
 :focus-visible{outline:3px solid #8A6D14;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
 </style>
+<style>/* mobile scroll-bug kill-switch 2026-12-22 */
+html,body{width:100%;max-width:100%;overflow-x:clip!important}
+@media(max-width:900px){
+ html{scroll-behavior:auto}
+ .ruler,.quickrail,.progress-rail{display:none!important}
+ .rv{opacity:1!important;transform:none!important;transition:none!important}
+ .hero .arch img,.fc1,.fc2{transform:none!important}
+ .side-drawer{left:auto;right:0}
+ .suppanel{max-width:calc(100vw - 28px)}
+ section,.wrap,header,footer{max-width:100%}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#quick-consult">پرش به فرم مشاوره رایگان</a>
@@ -1877,7 +1889,7 @@ window.showNextSteps=function(sid,detail){
     /* failsafe: never leave content hidden */
     setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},6000);
   }
-  if(reduced)return;
+  if(reduced||window.innerWidth<=900)return;
   /* --- pinned height ruler: grows with scroll, chapter label per section --- */
   var ruler=document.getElementById('ruler'),fill=document.getElementById('rulerFill'),
       sprout=document.getElementById('rulerSprout'),chap=document.getElementById('rulerChap');
