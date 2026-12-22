@@ -385,6 +385,11 @@ body .gold-rule{height:4px;width:84px}
 @media(max-width:640px){body section{padding:42px 0 8px}}
 @media(prefers-reduced-motion:reduce){body .btn{transition:none}}
 </style>
+<style>/* mobile+a11y hardening 2026-12-22 (frontend-design/accessibility skills) */
+@media(max-width:640px){.wrap{padding:0 14px}img,table,video{max-width:100%}button,a.btn,.nav .buy{min-height:44px}.burger{min-height:48px}.supfab{width:62px;height:62px}.side-drawer{width:min(320px,88vw)}h1{font-size:clamp(28px,8vw,40px)}}
+:focus-visible{outline:3px solid #8A6D14;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#quick-consult">پرش به فرم مشاوره رایگان</a>
