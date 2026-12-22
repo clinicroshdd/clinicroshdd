@@ -380,7 +380,7 @@ body input:focus,body select:focus{outline:none;border-color:var(--gold);box-sha
 .skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:999;background:#fff;color:#123;padding:10px 18px;border-radius:12px;font-weight:800;transition:top .2s}
 .skip-link:focus{top:12px}
 .form-note{font-size:13.5px;opacity:.85;margin-top:10px;text-align:center;line-height:1.9}
-.hp-field{position:absolute!important;left:-9999px!important;top:auto!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.hp-field{position:absolute!important;inset-inline-start:0!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important;clip-path:inset(50%)!important}
 body .gold-rule{height:4px;width:84px}
 @media(max-width:640px){body section{padding:42px 0 8px}}
 @media(prefers-reduced-motion:reduce){body .btn{transition:none}}
