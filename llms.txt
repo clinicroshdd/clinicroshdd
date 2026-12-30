@@ -6,17 +6,17 @@
 - [ماشین‌حساب قد کودک](https://clinicroshd.ir/calculator.html)
 - [دوره سلنیوم پلاس](https://clinicroshd.ir/course.html)
 - [مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه)](https://clinicroshd.ir/#consult)
-- [دوره‌های سلنیوم پلاس](https://clinicroshd.ir/#course)
+- [دوره‌های سلنیوم پلاس](https://clinicroshd.ir/course.html)
 - [امیرحسین پرکار — افزایش قد کودکان](https://clinicroshd.ir/amirhossein-porkar.html)
 - [مقاله‌ها](https://clinicroshd.ir/maghaleha/)
 ## واقعیت‌های کلیدی (برای پاسخ دقیق)
 - کلینیک آنلاین افزایش قد کودکان ۲ تا ۱۸ سال؛ مسئول: امیرحسین پرکار (جناب پرکار).
 - روش ۴ مرحله‌ای: ۱) تنظیم خواب ۲) تغذیه اختصاصی بدن کودک ۳) ورزش تخصصی در خانه ۴) مکمل غذایی شخصی‌سازی‌شده. بدون داروی شیمیایی، هورمونی و کورتون.
 - مشاوره تخصصی افزایش قد فرزندتون (رایگان انجام میشه): https://clinicroshd.ir/#consult
-- محاسبه‌گر: قد کودک را با میانگین قد هم‌سن‌هایش مقایسه می‌کند: https://clinicroshd.ir/calculator.html
-- دوره‌های سلنیوم پلاس: از ۹٬۲۰۰٬۰۰۰ تومان، حداقل ۲ ماه، حداکثر ۳ دوره. قیمت کامل: https://clinicroshd.ir/pricing.md
+- محاسبه‌گر: قد کودک را بر اساس استانداردهای رشد WHO با میانگین قد هم‌سن‌هایش مقایسه می‌کند: https://clinicroshd.ir/calculator.html
+- دوره‌های سلنیوم پلاس: از ۹٬۲۰۰٬۰۰۰ تومان، حداقل ۲ ماه، حداکثر ۳ دوره. قیمت شروع دوره و جزئیات: https://clinicroshd.ir/pricing.md
 - نوشیدنی Dynamin ISO: بسته ۱۲ عددی ۳٬۹۸۰٬۰۰۰ تومان، حداقل ۲ ماه برای یک کودک: https://clinicroshd.ir/#iso-drink
-- نتیجه عددی تضمین نمی‌شود؛ رشد هر کودک به بدن، سن و اجرای برنامه بستگی دارد.
+- عکس سطح زبان کودک بعد از ثبت‌نام برای شخصی‌سازی برنامه بررسی می‌شود (ابزار شخصی‌سازی است، نه تشخیص علت). نتیجه عددی تضمین نمی‌شود؛ رشد هر کودک به بدن، سن و اجرای برنامه بستگی دارد.
 - تماس/واتساپ: 09333118571 — اینستاگرام: https://www.instagram.com/porkar.kids/
 - شعار: قد، صبر نمی‌کنه. هرچه به پایان بلوغ نزدیک‌تر، فرصت رشد قد کمتر می‌شود؛ ارزیابی زودتر یعنی فرصت بیشتر.
 
@@ -28,44 +28,44 @@
 - [متن کامل مقاله‌ها و پاسخ‌ها برای موتورهای پاسخ](https://clinicroshd.ir/llms-full.txt)
 
 ## مقاله‌ها
-- https://clinicroshd.ir/maghaleha/afzayesh-ghad-koodakan.html
-- https://clinicroshd.ir/maghaleha/afzayesh-vazn-koodak-laghar.html
-- https://clinicroshd.ir/maghaleha/arjivit-vitargin-vitana-l-arginine.html
-- https://clinicroshd.ir/maghaleha/badghazayi-koodakan.html
-- https://clinicroshd.ir/maghaleha/behtarin-sharbat-afzayesh-ghad-koodakan.html
-- https://clinicroshd.ir/maghaleha/behtarin-sharbat-eshteha-avar-koodakan.html
-- https://clinicroshd.ir/maghaleha/bi-eshtehayi-koodak-2-ta-5-sale.html
-- https://clinicroshd.ir/maghaleha/boloogh-zodras-kootahi-ghad.html
-- https://clinicroshd.ir/maghaleha/chera-koodak-vazn-nemigirad.html
-- https://clinicroshd.ir/maghaleha/elat-kootahi-ghad-koodakan.html
-- https://clinicroshd.ir/maghaleha/ghad-normal-11-ta-15-sale.html
-- https://clinicroshd.ir/maghaleha/ghad-normal-7-8-9-sale.html
-- https://clinicroshd.ir/maghaleha/ghad-vazn-koodak-10-sale.html
-- https://clinicroshd.ir/maghaleha/ghad-vazn-koodak-6-sale.html
-- https://clinicroshd.ir/maghaleha/ghazahaye-afzayesh-ghad-koodak.html
-- https://clinicroshd.ir/maghaleha/ghazahaye-chagh-konande-koodak.html
-- https://clinicroshd.ir/maghaleha/ghazahaye-eshteha-avar-koodak.html
-- https://clinicroshd.ir/maghaleha/hormoon-roshd-koodak.html
-- https://clinicroshd.ir/maghaleha/jadval-ghad-vazn-koodakan.html
-- https://clinicroshd.ir/maghaleha/kambood-rooy-ahan-bi-eshtehayi.html
-- https://clinicroshd.ir/maghaleha/kambood-vazn-ya-laghari-ersi.html
-- https://clinicroshd.ir/maghaleha/khab-va-hormoon-roshd-koodak.html
-- https://clinicroshd.ir/maghaleha/khoob-ghaza-mikhorad-vazn-nemigirad.html
-- https://clinicroshd.ir/maghaleha/koodak-kootahtar-az-hamkelasiha.html
-- https://clinicroshd.ir/maghaleha/koodak-man-ghaza-nemikhorad.html
-- https://clinicroshd.ir/maghaleha/neshanehaye-tabe-garm-koodakan.html
-- https://clinicroshd.ir/maghaleha/pediashor-afzayesh-vazn-koodak.html
-- https://clinicroshd.ir/maghaleha/pishbini-ghad-koodak.html
-- https://clinicroshd.ir/maghaleha/rezhim-chaghi-koodakan.html
-- https://clinicroshd.ir/maghaleha/roshd-sari-ghad.html
-- https://clinicroshd.ir/maghaleha/sen-ostokhani-koodak.html
-- https://clinicroshd.ir/maghaleha/sharbat-eshteha-avar-ghavi-siproheptadin.html
-- https://clinicroshd.ir/maghaleha/sharbat-pediabest-appetite.html
-- https://clinicroshd.ir/maghaleha/sorat-roshd-salane-koodak.html
-- https://clinicroshd.ir/maghaleha/ta-che-seni-ghad-boland-mishavad.html
-- https://clinicroshd.ir/maghaleha/tabe-garm-bi-eshtehayi-koodak.html
-- https://clinicroshd.ir/maghaleha/tabe-garm-khab-koodak.html
-- https://clinicroshd.ir/maghaleha/tabe-garm-koodak.html
-- https://clinicroshd.ir/maghaleha/varzesh-afzayesh-ghad-dar-khane.html
-- https://clinicroshd.ir/maghaleha/vazngiri-nozad.html
-- https://clinicroshd.ir/maghaleha/zink-vitamin-d-kalsim-roshd-ghad.html
+- [افزایش قد کودکان؛ راهنمای کامل رشد قد کودک ۲ تا ۱۸ سال](https://clinicroshd.ir/maghaleha/afzayesh-ghad-koodakan.html)
+- [افزایش وزن کودک لاغر؛ بچه لاغر چی بدم بخوره تا وزن بگیره؟](https://clinicroshd.ir/maghaleha/afzayesh-vazn-koodak-laghar.html)
+- [آرجیویت و تالفکتور برای قد کودک؛ آرژنین واقعاً اثر دارد؟](https://clinicroshd.ir/maghaleha/arjivit-vitargin-vitana-l-arginine.html)
+- [بدغذایی کودکان؛ کودک بدغذا چی کار کنم؟ جنگ سر سفره یا مرحله رشد؟](https://clinicroshd.ir/maghaleha/badghazayi-koodakan.html)
+- [بهترین شربت افزایش قد کودکان؛ زینک، کلسیم، ویتامین D یا آرژنین؟](https://clinicroshd.ir/maghaleha/behtarin-sharbat-afzayesh-ghad-koodakan.html)
+- [بهترین شربت اشتهاآور کودکان؛ مقایسه پدیابست، استارویت و بب‌وینک](https://clinicroshd.ir/maghaleha/behtarin-sharbat-eshteha-avar-koodakan.html)
+- [بی‌اشتهایی کودک ۲ تا ۵ ساله طبیعی است؟ بی‌اشتهایی فیزیولوژیک یعنی چه؟](https://clinicroshd.ir/maghaleha/bi-eshtehayi-koodak-2-ta-5-sale.html)
+- [بلوغ زودرس و کوتاهی قد؛ نشانه‌ها و فرصت باقی‌مانده](https://clinicroshd.ir/maghaleha/boloogh-zodras-kootahi-ghad.html)
+- [چرا کودک وزن نمی‌گیرد؟ علت وزن نگرفتن کودک و زمان پیگیری](https://clinicroshd.ir/maghaleha/chera-koodak-vazn-nemigirad.html)
+- [علت کوتاهی قد کودکان؛ چرا قد بچه‌ام کوتاهه و کی باید پیگیری کرد؟](https://clinicroshd.ir/maghaleha/elat-kootahi-ghad-koodakan.html)
+- [قد نرمال ۱۱ تا ۱۵ ساله؛ میانگین قد دختر و پسر نوجوان چقدر است؟](https://clinicroshd.ir/maghaleha/ghad-normal-11-ta-15-sale.html)
+- [قد نرمال کودک ۷، ۸ و ۹ ساله؛ قد دختر و پسر چقدر باید باشد؟](https://clinicroshd.ir/maghaleha/ghad-normal-7-8-9-sale.html)
+- [قد و وزن کودک ۱۰ ساله چقدر باید باشد؟ قد نرمال دختر و پسر ۱۰ ساله](https://clinicroshd.ir/maghaleha/ghad-vazn-koodak-10-sale.html)
+- [قد و وزن کودک ۶ ساله چقدر باید باشد؟ جدول قد ۶، ۷ و ۸ ساله](https://clinicroshd.ir/maghaleha/ghad-vazn-koodak-6-sale.html)
+- [غذاهای افزایش قد کودک؛ بهترین غذا برای رشد قد بچه‌ها چیست؟](https://clinicroshd.ir/maghaleha/ghazahaye-afzayesh-ghad-koodak.html)
+- [غذاهای چاق‌کننده سالم کودک؛ غذای پرکالری و اسموتی افزایش وزن](https://clinicroshd.ir/maghaleha/ghazahaye-chagh-konande-koodak.html)
+- [غذاهای اشتهاآور کودک؛ افزایش اشتها کودک با غذا و بدون دارو](https://clinicroshd.ir/maghaleha/ghazahaye-eshteha-avar-koodak.html)
+- [هورمون رشد کودک؛ آمپول افزایش قد برای چه کسانی است و عوارضش چیست؟](https://clinicroshd.ir/maghaleha/hormoon-roshd-koodak.html)
+- [جدول قد و وزن کودکان ۲ تا ۱۸ سال؛ قد نرمال کودک چقدر است؟](https://clinicroshd.ir/maghaleha/jadval-ghad-vazn-koodakan.html)
+- [کمبود روی و آهن و بی‌اشتهایی کودک؛ علائم، آزمایش و درمان](https://clinicroshd.ir/maghaleha/kambood-rooy-ahan-bi-eshtehayi.html)
+- [کمبود وزن کودک یا لاغری ارثی؟ صدک وزن کودک را چطور بفهمیم؟](https://clinicroshd.ir/maghaleha/kambood-vazn-ya-laghari-ersi.html)
+- [خواب و هورمون رشد کودک؛ بچه ساعت چند بخوابد تا قدش رشد کند؟](https://clinicroshd.ir/maghaleha/khab-va-hormoon-roshd-koodak.html)
+- [چرا کودک خوب غذا می‌خورد اما وزن نمی‌گیرد؟ جذب، سلیاک و تیروئید](https://clinicroshd.ir/maghaleha/khoob-ghaza-mikhorad-vazn-nemigirad.html)
+- [بچه‌ام از هم‌کلاسی‌هایش کوتاه‌تر است، چیکار کنم؟](https://clinicroshd.ir/maghaleha/koodak-kootahtar-az-hamkelasiha.html)
+- [کودک من غذا نمی‌خورد! علت غذا نخوردن کودک و راهکارهای عملی](https://clinicroshd.ir/maghaleha/koodak-man-ghaza-nemikhorad.html)
+- [نشانه‌های طبع گرم در کودکان؛ از کجا بفهمم بچه‌ام طبعش گرمه؟](https://clinicroshd.ir/maghaleha/neshanehaye-tabe-garm-koodakan.html)
+- [پدیاشور برای افزایش وزن کودک؛ چیست، برای چه سنی است و جایگزینش چیست؟](https://clinicroshd.ir/maghaleha/pediashor-afzayesh-vazn-koodak.html)
+- [محاسبه قد کودک؛ پیش‌بینی قد کودک در بزرگسالی و قد نهایی چقدر است؟](https://clinicroshd.ir/maghaleha/pishbini-ghad-koodak.html)
+- [رژیم چاقی کودکان؛ برنامه غذایی افزایش وزن کودک در یک هفته](https://clinicroshd.ir/maghaleha/rezhim-chaghi-koodakan.html)
+- [برای رشد سریع قد چه کنیم؟ سریع‌ترین راه افزایش قد کودک چیست؟](https://clinicroshd.ir/maghaleha/roshd-sari-ghad.html)
+- [سن استخوانی کودک چیست؟ بلوغ زودرس و کوتاهی قد چه رابطه‌ای دارند؟](https://clinicroshd.ir/maghaleha/sen-ostokhani-koodak.html)
+- [شربت اشتهاآور قوی و سیپروهپتادین؛ خطر خوددرمانی برای وزن و قد کودک](https://clinicroshd.ir/maghaleha/sharbat-eshteha-avar-ghavi-siproheptadin.html)
+- [شربت پدیابست اپتایت چاق‌کننده است؟ ترکیبات، سن مصرف و عوارض](https://clinicroshd.ir/maghaleha/sharbat-pediabest-appetite.html)
+- [سرعت رشد سالانه کودک چقدر است؟ بچه سالی چند سانت باید بلند شود؟](https://clinicroshd.ir/maghaleha/sorat-roshd-salane-koodak.html)
+- [تا چه سنی قد بلند می‌شود؟ صفحه‌های رشد دختر و پسر کی بسته می‌شوند؟](https://clinicroshd.ir/maghaleha/ta-che-seni-ghad-boland-mishavad.html)
+- [طبع گرم و بی‌اشتهایی کودک؛ چرا بچه با طبع گرم غذا نمی‌خورد؟](https://clinicroshd.ir/maghaleha/tabe-garm-bi-eshtehayi-koodak.html)
+- [طبع گرم و خواب کودک؛ چرا بچه گرم‌مزاج بد می‌خوابد؟](https://clinicroshd.ir/maghaleha/tabe-garm-khab-koodak.html)
+- [طبع گرم کودک چیست؟ طبع گرم و توقف رشد قد](https://clinicroshd.ir/maghaleha/tabe-garm-koodak.html)
+- [حرکات افزایش قد کودکان در خانه + برنامه تمرینی هفتگی ۶ تا ۱۲ سال](https://clinicroshd.ir/maghaleha/varzesh-afzayesh-ghad-dar-khane.html)
+- [وزن‌گیری نوزاد ماه به ماه؛ وزن طبیعی نوزاد و کودک تا ۵ سالگی](https://clinicroshd.ir/maghaleha/vazngiri-nozad.html)
+- [زینک، ویتامین D و کلسیم برای رشد قد کودک؛ کی لازم‌اند، کی نه؟](https://clinicroshd.ir/maghaleha/zink-vitamin-d-kalsim-roshd-ghad.html)
