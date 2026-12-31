@@ -804,3 +804,14 @@ table.cmp tbody th,table.cmp tbody td,table.avg tbody td{border-color:rgba(255,2
 .calc-result{display:none;background:#D9F2EC;border:2px solid #12907F;border-radius:20px;padding:20px 22px;margin-top:20px;line-height:2}
 .calc-result.show{display:block}
 @media(max-width:640px){.calc-standalone .calc-grid{grid-template-columns:1fr}}
+
+/* Morph: native cross-document View Transitions (no library) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:morph-out .26s ease both}
+::view-transition-new(root){animation:morph-in .34s ease both}
+@keyframes morph-out{to{opacity:0;transform:translateY(8px)}}
+@keyframes morph-in{from{opacity:0;transform:translateY(12px)}}
+.topbar .brand{view-transition-name:site-logo}
+.top-cta{view-transition-name:consult-cta}
+::view-transition-group(site-logo),::view-transition-group(consult-cta){animation-duration:.35s;animation-timing-function:ease}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

@@ -562,3 +562,14 @@ a.socbtn:hover{transform:translateY(-4px);background:rgba(255,201,60,.16)}
  .ruler{display:none}
  .hero .arch img{transform:none}
 }
+
+/* Morph: native cross-document View Transitions (no library) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:morph-out .26s ease both}
+::view-transition-new(root){animation:morph-in .34s ease both}
+@keyframes morph-out{to{opacity:0;transform:translateY(8px)}}
+@keyframes morph-in{from{opacity:0;transform:translateY(12px)}}
+.logo{view-transition-name:site-logo}
+.nav .buy{view-transition-name:consult-cta}
+::view-transition-group(site-logo),::view-transition-group(consult-cta){animation-duration:.35s;animation-timing-function:ease}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
